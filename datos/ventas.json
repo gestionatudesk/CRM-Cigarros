@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-05T16:14:44.268Z",
-  "pub": "2026-12-05T16:14:44.268Z",
+  "exportado": "2026-12-05T20:59:47.434Z",
+  "pub": "2026-12-05T20:59:47.434Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -2125,6 +2125,24 @@
       "src": "efb",
       "mon": "BS",
       "u": 1796430575979
+    },
+    {
+      "id": "mxap26mo2y65",
+      "f": "2026-12-01T16:00:00.000Z",
+      "m": 10767.07,
+      "c": "Compra de dólares en binance",
+      "src": "pm",
+      "mon": "BS",
+      "u": 1796492181264
+    },
+    {
+      "id": "mxavzqdog0g8",
+      "f": "2026-12-05T20:50:24.203Z",
+      "m": 600,
+      "c": "Completar para un refresco",
+      "src": "pm",
+      "mon": "BS",
+      "u": 1796503824204
     }
   ],
   "repo": [
