@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-05T20:59:47.434Z",
-  "pub": "2026-12-05T20:59:47.434Z",
+  "exportado": "2026-12-06T15:53:57.971Z",
+  "pub": "2026-12-06T15:53:57.971Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -48,7 +48,8 @@
     "mx8z8y4a3d3y",
     "mx8z8y3iev56",
     "mx9nyk93ynd7",
-    "mx9otk817keg"
+    "mx9otk817keg",
+    "mxc0l6r6fp27"
   ],
   "alias": {
     "mway0iee4nbs": "mwapl6pmws6z",
@@ -2143,6 +2144,24 @@
       "src": "pm",
       "mon": "BS",
       "u": 1796503824204
+    },
+    {
+      "id": "mxbzvlfnat1y",
+      "f": "2026-12-06T15:26:55.811Z",
+      "m": 640,
+      "c": "Pasajes metrobus",
+      "src": "pm",
+      "mon": "BS",
+      "u": 1796570815811
+    },
+    {
+      "id": "mxc0oyx56322",
+      "f": "2026-12-06T15:49:46.313Z",
+      "m": 3451.76,
+      "c": "Compra para casa jenny mama",
+      "src": "pm",
+      "mon": "BS",
+      "u": 1796572186313
     }
   ],
   "repo": [
