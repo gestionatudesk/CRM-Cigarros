@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-05T20:59:47.434Z",
-  "pub": "2026-12-05T20:59:47.434Z",
+  "exportado": "2026-12-06T15:53:57.971Z",
+  "pub": "2026-12-06T15:53:57.971Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -48,7 +48,8 @@
     "mx8z8y4a3d3y",
     "mx8z8y3iev56",
     "mx9nyk93ynd7",
-    "mx9otk817keg"
+    "mx9otk817keg",
+    "mxc0l6r6fp27"
   ],
   "alias": {
     "mway0iee4nbs": "mwapl6pmws6z",
@@ -68,8 +69,13 @@
       "id": "rates",
       "oficial": 935.48,
       "binance": 1080.67,
-      "fecha": "2026-12-05",
+      "fecha": "2026-12-06",
       "hist": [
+        {
+          "f": "2026-12-06",
+          "oficial": 935.48,
+          "binance": 1080.67
+        },
         {
           "f": "2026-12-05",
           "oficial": 935.48,
@@ -281,7 +287,7 @@
           "binance": 1077.97
         }
       ],
-      "u": 1796487341167
+      "u": 1796570717951
     },
     {
       "id": "clas",
