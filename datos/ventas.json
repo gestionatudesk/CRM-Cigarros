@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-06T23:31:49.558Z",
-  "pub": "2026-12-06T23:31:49.558Z",
+  "exportado": "2026-12-07T00:38:21.118Z",
+  "pub": "2026-12-07T00:38:21.118Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -49,7 +49,10 @@
     "mx8z8y3iev56",
     "mx9nyk93ynd7",
     "mx9otk817keg",
-    "mxc0l6r6fp27"
+    "mxc0l6r6fp27",
+    "mxc0oyx56322",
+    "mxbzvlfnat1y",
+    "mxavzqdog0g8"
   ],
   "alias": {
     "mway0iee4nbs": "mwapl6pmws6z",
@@ -2006,6 +2009,39 @@
       "tv": 1008.075,
       "anu": false,
       "u": 1796599879191
+    },
+    {
+      "id": "mxcjjs3bip3l",
+      "cod": "V000056",
+      "f": "2026-12-07T00:37:35.977Z",
+      "cid": "mwb7w3kf1b6x",
+      "cn": "Zulay EDF 3",
+      "items": [
+        {
+          "pid": "mwapl6ptqdrd",
+          "n": "belmont",
+          "pres": "u",
+          "q": 2,
+          "units": 2,
+          "pr": 200,
+          "pn": 200,
+          "dc": 0,
+          "cb": 237.33600000000024
+        }
+      ],
+      "total": 400,
+      "cb": 237.33600000000024,
+      "cr": false,
+      "pay": [],
+      "to": 935.48,
+      "tb": 1080.67,
+      "tv": 1008.075,
+      "anu": false,
+      "pt": "pm",
+      "mon": "BS",
+      "mo": 400,
+      "tc": 1008.075,
+      "u": 1796603856887
     }
   ],
   "cli": [
@@ -2164,33 +2200,6 @@
       "src": "pm",
       "mon": "BS",
       "u": 1796492181264
-    },
-    {
-      "id": "mxavzqdog0g8",
-      "f": "2026-12-05T20:50:24.203Z",
-      "m": 600,
-      "c": "Completar para un refresco",
-      "src": "pm",
-      "mon": "BS",
-      "u": 1796503824204
-    },
-    {
-      "id": "mxbzvlfnat1y",
-      "f": "2026-12-06T15:26:55.811Z",
-      "m": 640,
-      "c": "Pasajes metrobus",
-      "src": "pm",
-      "mon": "BS",
-      "u": 1796570815811
-    },
-    {
-      "id": "mxc0oyx56322",
-      "f": "2026-12-06T15:49:46.313Z",
-      "m": 3451.76,
-      "c": "Compra para casa jenny mama",
-      "src": "pm",
-      "mon": "BS",
-      "u": 1796572186313
     }
   ],
   "repo": [
