@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-08T00:28:33.138Z",
-  "pub": "2026-12-08T00:28:33.138Z",
+  "exportado": "2026-12-08T01:04:50.540Z",
+  "pub": "2026-12-08T01:04:50.540Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -52,7 +52,13 @@
     "mxc0l6r6fp27",
     "mxc0oyx56322",
     "mxbzvlfnat1y",
-    "mxavzqdog0g8"
+    "mxavzqdog0g8",
+    "mxdz35nyv1td",
+    "mxdz3wmv4ies",
+    "mxdz7oacaf4e",
+    "mxdz95i4u1zw",
+    "mxap26mo2y65",
+    "mxdzc2nh00ha"
   ],
   "alias": {
     "mway0iee4nbs": "mwapl6pmws6z",
@@ -992,6 +998,15 @@
       "f": "2026-12-07T22:49:41.809Z",
       "ref": "mxdv4uqymfpu",
       "u": 1796683782105
+    },
+    {
+      "id": "mxdzuv4cn6u1",
+      "pid": "mwapl6s2o0kx",
+      "t": "v",
+      "q": -3,
+      "f": "2026-12-08T01:01:53.505Z",
+      "ref": "mxdzuv3cz22a",
+      "u": 1796691714060
     }
   ],
   "compra": [
