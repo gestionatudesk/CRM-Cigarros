@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-08T00:28:33.138Z",
-  "pub": "2026-12-08T00:28:33.138Z",
+  "exportado": "2026-12-08T01:04:50.540Z",
+  "pub": "2026-12-08T01:04:50.540Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -52,7 +52,13 @@
     "mxc0l6r6fp27",
     "mxc0oyx56322",
     "mxbzvlfnat1y",
-    "mxavzqdog0g8"
+    "mxavzqdog0g8",
+    "mxdz35nyv1td",
+    "mxdz3wmv4ies",
+    "mxdz7oacaf4e",
+    "mxdz95i4u1zw",
+    "mxap26mo2y65",
+    "mxdzc2nh00ha"
   ],
   "alias": {
     "mway0iee4nbs": "mwapl6pmws6z",
@@ -2071,6 +2077,35 @@
       "tv": 1005.7049999999999,
       "anu": false,
       "u": 1796683782058
+    },
+    {
+      "id": "mxdzuv3cz22a",
+      "cod": "V000058",
+      "f": "2026-12-08T01:01:53.505Z",
+      "cid": "mwcbgrjjghvk",
+      "cn": "Yuri planta EDF 1",
+      "items": [
+        {
+          "pid": "mwapl6s2o0kx",
+          "n": "pall mall",
+          "pres": "u",
+          "q": 3,
+          "units": 3,
+          "pr": 80,
+          "pn": 80,
+          "dc": 0,
+          "cb": 113.18129846938774
+        }
+      ],
+      "total": 240,
+      "cb": 113.18129846938774,
+      "cr": true,
+      "pay": [],
+      "to": 936.35,
+      "tb": 1075.06,
+      "tv": 1005.7049999999999,
+      "anu": false,
+      "u": 1796691714024
     }
   ],
   "cli": [
@@ -2222,13 +2257,13 @@
       "u": 1796430575979
     },
     {
-      "id": "mxap26mo2y65",
+      "id": "mxdzcodl9a3h",
       "f": "2026-12-01T16:00:00.000Z",
-      "m": 10767.07,
+      "m": 10761.04,
       "c": "Compra de dólares en binance",
       "src": "pm",
       "mon": "BS",
-      "u": 1796492181264
+      "u": 1796690865513
     }
   ],
   "repo": [
@@ -2278,6 +2313,17 @@
       "src": "pm",
       "mon": "BS",
       "u": 1796650264980
+    },
+    {
+      "id": "mxdz8hdu2afy",
+      "f": "2026-12-01T16:00:00.000Z",
+      "m": 10761.043499999998,
+      "c": "Cambio BS a $ binance",
+      "src": "dol",
+      "mon": "USD",
+      "mo": 10.7,
+      "tc": 1005.7049999999999,
+      "u": 1796690669826
     }
   ]
 }
