@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-08T01:19:50.525Z",
-  "pub": "2026-12-08T01:19:50.525Z",
+  "exportado": "2026-12-08T03:43:41.609Z",
+  "pub": "2026-12-08T03:43:41.609Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -58,7 +58,8 @@
     "mxdz7oacaf4e",
     "mxdz95i4u1zw",
     "mxap26mo2y65",
-    "mxdzc2nh00ha"
+    "mxdzc2nh00ha",
+    "mxe23phr7zjo"
   ],
   "alias": {
     "mway0iee4nbs": "mwapl6pmws6z",
@@ -2264,6 +2265,15 @@
       "src": "pm",
       "mon": "BS",
       "u": 1796690865513
+    },
+    {
+      "id": "mxe22o5tt18r",
+      "f": "2026-12-08T02:03:57.520Z",
+      "m": 10698.78,
+      "c": "Compra de dólares a BINANCE",
+      "src": "pm",
+      "mon": "BS",
+      "u": 1796695437521
     }
   ],
   "repo": [
@@ -2324,6 +2334,17 @@
       "mo": 10.7,
       "tc": 1005.7049999999999,
       "u": 1796690669826
+    },
+    {
+      "id": "mxe26qhugm06",
+      "f": "2026-12-07T16:00:00.000Z",
+      "m": 10698.7903605,
+      "c": "Compra de dólares en binance",
+      "src": "dol",
+      "mon": "USD",
+      "mo": 10.6381,
+      "tc": 1005.7049999999999,
+      "u": 1796695627171
     }
   ]
 }
