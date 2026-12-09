@@ -91,18 +91,18 @@ const bs=n=>(n||0).toLocaleString("es-VE",{maximumFractionDigits:2})+" Bs";
 const usd=n=>"$"+(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const fd=i=>new Date(i).toLocaleString("es-VE",{dateStyle:"short",timeStyle:"short"});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const TABS=[["resumen","Resumen"],["vender","Vender"],["inv","Inventario"],["compras","Compras"],["fiados","Deudores"],["tesoreria","Tesorería"],["tasas","Tasas"],["admin","Admin"]];
+const TABS=[["resumen","Resumen"],["vender","Vender"],["inv","Inventario"],["compras","Compras"],["clientes","Clientes"],["fiados","Deudores"],["tesoreria","Tesorería"],["tasas","Tasas"],["admin","Admin"]];
 const PL={u:"Unidad",c:"Caja",b:"Brazo"};
 const SEED=[["consul","grande",20,1.43,1.4,120],["belmont","grande",20,2.64,1.4,200],["universal","grande",20,1.71,1.4,140],["lucky red","grande",20,2.81,1.4,220],["lucky nova","grande",20,3.04,1.4,250],["lucky cosmic","grande",20,3.04,1.4,250],["viceroy","grande",20,1.63,1.4,130],["belmont pequeño","pequeño",10,1.536,1.4,200],["pall mall","grande",20,0.83,1.5,80]];
 let tab="resumen",db=null,cart=[];
 const S={prod:[],venta:[],mov:[],cli:[],cfg:[],compra:[],gasto:[],repo:[]};
-const G={s:{pid:"",pres:"u",qty:"1",cust:"",credit:false,newc:"",pt:"",newtd:"V",newdoc:"",newtel:"",newdir:""},c:{pid:"",pres:"c",qty:"1",mon:"USD",costo:"",tasa:"",prov:"Bigott",fac:"",newn:"",newsz:"grande",newupc:"20",newcpb:"10",newmg:"1.4",newpm:"",lin:"TABACOS Y SUCEDANEOS",sub:"CIGARRILLOS",mar:"",tip:"CIGARROS",lin_n:"",sub_n:"",mar_n:"",tip_n:"",cond:"contado",dias:""},a:{pid:"",pres:"u",qty:"",mot:"Conteo inicial"},e:{},r:null,p:{},t:{c:"",m:"",f:"",src:"",mov:"uso"},pg:{pm:"",efb:"",efd:"",dol:""},pge:{open:false,id:""},cv:{open:false,k:""},dd:{open:false,cid:""},mv:{open:false,pid:""},xm:{open:false},xo:{tipo:"inv",filt:"si"},ac:{},m:{open:false,step:"form",cid:"",tipo:"pm",monto:""},h:{q:"",e:""},pch:{k:"mes",mes:""},pte:{k:"todo",mes:""},d:{open:false,sid:""},cq:{q:"",d:""},pq:{q:"",d:"",lin:"",sub:"",mar:"",tip:""},ce:{open:false,id:"",n:"",td:"V",doc:"",tel:"",dir:""},ng:null,cp:{open:false,k:""},rv:{d:"",h:""},rc:{d:"",h:""},ru:{d:"",h:""},rr:{d:"",h:""},rp:{d:"",h:""},rt:{d:"",h:""},cm:{open:false},an:{open:false,sid:"",mot:""},ca:{open:false,k:"",mot:""},un:{open:false,u:"",pw:"",role:"ventas"},ue:{open:false,u:"",n:"",role:"ventas",on:"1",pw:""},lg:{u:"",p:"",err:""},up:{open:false,u:"",pw:"",pw2:""}};
+const G={s:{pid:"",pres:"u",qty:"1",cust:"",credit:false,newc:"",pt:"",newtd:"V",newdoc:"",newtel:"",newdir:""},c:{pid:"",pres:"c",qty:"1",mon:"USD",costo:"",tasa:"",prov:"Bigott",fac:"",items:[],newn:"",newsz:"grande",newupc:"20",newcpb:"10",newmg:"1.4",newpm:"",newiva:false,tipoPres:"Unidad",lin:"TABACOS Y SUCEDANEOS",sub:"CIGARRILLOS",mar:"",tip:"CIGARROS",lin_n:"",sub_n:"",mar_n:"",tip_n:"",cond:"contado",dias:""},a:{pid:"",pres:"u",qty:"",mot:"Conteo inicial"},e:{},r:null,p:{},t:{c:"",m:"",f:"",src:"",mov:"uso"},pg:{pm:"",efb:"",efd:"",dol:""},pge:{open:false,id:""},cv:{open:false,k:""},dd:{open:false,cid:""},mv:{open:false,pid:""},xm:{open:false},xo:{tipo:"inv",filt:"si"},ac:{},m:{open:false,step:"form",cid:"",tipo:"pm",monto:""},h:{q:"",e:""},pch:{k:"mes",mes:""},pte:{k:"todo",mes:""},d:{open:false,sid:""},cq:{q:"",d:""},pq:{q:"",d:"",lin:"",sub:"",mar:"",tip:""},ce:{open:false,id:"",n:"",td:"V",doc:"",tel:"",dir:"",on:"1"},ng:null,cp:{open:false,k:""},rv:{d:"",h:""},rc:{d:"",h:""},ru:{d:"",h:""},rr:{d:"",h:""},rp:{d:"",h:""},rt:{d:"",h:""},cm:{open:false},an:{open:false,sid:"",mot:""},ca:{open:false,k:"",mot:""},un:{open:false,u:"",pw:"",role:"ventas"},ue:{open:false,u:"",n:"",role:"ventas",on:"1",pw:""},lg:{u:"",p:"",err:""},up:{open:false,u:"",pw:"",pw2:""}};
 
 function rates(){return S.cfg.find(x=>x.id==="rates")||{oficial:896.12,binance:1011.61,fecha:"2026-11-06",hist:[],def:true}}
 const tvOf=r=>(num(r.oficial)+num(r.binance))/2;
 const mult=(p,k)=>k==="u"?1:k==="c"?p.upc:p.upc*p.cpb;
 const sug=(p,tv)=>Math.ceil(p.cu*p.mg*tv/p.upc-1e-9);
-const punit=(p,tv)=>num(p.pm)>0?num(p.pm):sug(p,tv);
+const punit=(p,tv)=>(num(p.pm)>0?num(p.pm):sug(p,tv))*(p.iva?1.16:1);
 const UMBRAL_ROJO=25,UMBRAL_AMARILLO=59; // unidades: rojo hasta 25, amarillo de 26 a 59, verde más de 59
 const cajasTxt=(u,upc)=>{if(u<0)return u+" unidades";const c=Math.floor(u/upc),r=u%upc,a=c+(c===1?" caja":" cajas"),b=r+(r===1?" unidad":" unidades");return c===0?b:r===0?a:a+" y "+b};
 const stkTag=(p,v)=>{if(p.on===false)return"";return v.u<=0?`<br><span class="tag r">🔴 Agotado</span>`:v.u<=UMBRAL_ROJO?`<br><span class="tag r">🔴 Reponer</span>`:v.u<=UMBRAL_AMARILLO?`<br><span class="tag y">🟡 Por acabarse</span>`:`<br><span class="tag g">🟢 OK</span>`};
@@ -116,7 +116,7 @@ const bal=s=>s.cr&&!s.anu?s.total-(s.pay||[]).reduce((a,x)=>a+x.m,0):0;
 function inv(){const m={};S.prod.forEach(p=>m[p.id]={u:0,ct:0});
   S.mov.slice().sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:0).forEach(x=>{const o=m[x.pid];if(!o)return;
     if(x.q>0&&(x.t==="c"||x.m==="Conteo inicial")){const pp=S.prod.find(z=>z.id===x.pid);o.u+=x.q;o.ct+=x.t==="c"?x.cb:(x.cb!=null?x.cb:(pp?x.q/pp.upc*num(pp.cu)*num(rates().oficial):0))}else{const av=o.u>0?o.ct/o.u:0;o.u+=x.q;o.ct+=x.q*av}});
-  for(const k in m)m[k].avg=m[k].u>0?m[k].ct/m[k].u:0;return m}
+  for(const k in m){if(m[k].u<=0)m[k].ct=0;else m[k].ct=Math.max(0,m[k].ct);m[k].avg=m[k].u>0?m[k].ct/m[k].u:0}return m}
 
 function lsSave(){try{localStorage.setItem("crm-cig2",JSON.stringify(S))}catch(e){}}
 async function put(c,o){const id=o.id||uid();const d=Object.assign({},o);delete d.id;
@@ -160,7 +160,7 @@ function vRes(){
   const hoy=V.filter(s=>new Date(s.f).toDateString()===now.toDateString()),mes=V.filter(s=>{const d=new Date(s.f);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()});
   const sm=(a,f)=>a.reduce((x,s)=>x+f(s),0),tot=sm(hoy,s=>s.total),gan=tot-sm(hoy,s=>s.cb);
   const ganM=sm(mes,s=>s.total-s.cb),efM=sm(mes,s=>s.cb/s.to*(s.tv-s.to));
-  const val=S.prod.reduce((a,p)=>a+(IV[p.id]?IV[p.id].ct:0),0),pc=V.reduce((a,s)=>a+bal(s),0);
+  const val=S.prod.reduce((a,p)=>a+Math.max(0,IV[p.id]?IV[p.id].ct:0),0),pc=V.reduce((a,s)=>a+bal(s),0);
   const top={};mes.forEach(s=>s.items.forEach(i=>top[i.n]=(top[i.n]||0)+i.units));
   const t3=Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,3);
   const low=S.prod.filter(p=>p.on!==false&&IV[p.id].u<=UMBRAL_ROJO);
@@ -191,10 +191,10 @@ function vVen0(){
   ${cart.length?`<div class="t"><table><tr><th>Producto</th><th>Pres.</th><th>Cant.</th><th>Subtotal</th><th></th></tr>${cart.map((i,k)=>`<tr><td class="cap">${esc(i.n)}</td><td>${PL[i.pres]}</td><td>${i.q}</td><td>${bs(i.q*i.pr)}${dcLbl(i)}</td><td><button class="s d" data-act="rm" data-id="${k}">Quitar</button></td></tr>`).join("")}</table></div>`:`<p class="mu">Aún no hay productos en la venta.</p>`}
   <div class="big">Total: ${bs(total)} <span class="mu">(${usd(total/tv)})</span></div>
   ${cart.some(i=>i.dc)?`<p class="mu">Precio normal ${bs(cart.reduce((s,i)=>s+i.q*(i.pn||i.pr),0))} · descuento total ${bs(cart.reduce((s,i)=>s+i.q*((i.pn||i.pr)-i.pr),0))}</p>`:""}
-  <div class="row">${L("Cliente",SE("s","cust",[["","Contado (sin cliente)"]].concat(S.cli.map(c=>[c.id,c.n])).concat([["new","+ Cliente nuevo"]])))}${g.cust==="new"?L("Nombre del cliente nuevo",I("s","newc"))+L("Tipo de documento",SE("s","newtd",TDOC))+L("Cédula o RIF (números)",I("s","newdoc",'inputmode="numeric" autocomplete="off"'))+L("Teléfono",I("s","newtel",'type="tel" inputmode="tel"'))+L("Dirección corta",I("s","newdir")):""}</div>
+  <div class="row">${L("Cliente",SE("s","cust",[["","Contado (sin cliente)"]].concat(S.cli.filter(c=>c.on!==false).map(c=>[c.id,c.n])).concat([["new","+ Cliente nuevo"]])))}${g.cust==="new"?L("Nombre del cliente nuevo",I("s","newc"))+L("Tipo de documento",SE("s","newtd",TDOC))+L("Cédula o RIF (números)",I("s","newdoc",'inputmode="numeric" autocomplete="off"'))+L("Teléfono",I("s","newtel",'type="tel" inputmode="tel"'))+L("Dirección corta",I("s","newdir")):""}</div>
   <label class="chk"><input type="checkbox" ${g.credit?"checked":""} data-g="s" data-f="credit"> Es fiado (queda pendiente de pago)</label>
   ${g.credit?"":`<div class="row">${L("Tipo de pago",SE("s","pt",[["","Selecciona el tipo de pago"]].concat(TIPOS)))}</div>`}
-  <p><button class="b" data-act="reg">Registrar venta</button> <button class="s" data-act="pdf">Descargar cotización (PDF)</button></p></div>`}
+  <p><button class="b" data-act="reg">Registrar venta</button> <button class="s" data-act="pdf">Descargar cotización (JPG)</button></p></div>`}
 
 function vVen(){return vVen0()+vHis()}
 
@@ -207,8 +207,8 @@ function vInv(){
 
 const sameDay=(iso,d)=>{const x=new Date(iso);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")===d};
 function prodTable(){const r=rates(),tv=tvOf(r),IV=inv(),ofi=num(r.oficial)||1,two=x=>bs(x)+'<br><span class="mu">'+usd(x/ofi)+'</span>',l=S.prod.slice().sort((x,y)=>x.n.localeCompare(y.n)).filter(prodMatch);
-  return l.length?`<div class="t"><table><tr><th>Producto</th><th>Stock</th><th>Costo unitario</th><th>Precio venta</th><th>Ganancia total</th><th></th></tr>${l.map(p=>{const v=IV[p.id],low=v.u<=UMBRAL_ROJO,tg=semTag(p,tv),pu=punit(p,tv),cu=v.u>0?v.avg:num(p.cu)*ofi/p.upc,gt=v.u>0?v.u*pu-v.ct:0;
-  return `<tr class="${p.on===false?"ina":""}"><td class="cap">${esc(p.n)}${p.on===false?' <span class="tag">inactivo</span>':""}</td><td class="${v.u<=0?"out":low?"low":""}">${v.u} u<br><span class="mu">${cajasTxt(v.u,p.upc)}</span>${stkTag(p,v)}</td><td>${two(cu)}</td><td>${bs(pu)}${tg?"<br>"+tg:""}<br><span style="font-size:12px;color:var(--ac)">Sugerido ${bs(sugB(p))}</span></td><td style="color:${gt>.005?"var(--em)":gt<-.005?"var(--rd)":"inherit"}">${two(gt)}</td><td><details><summary class="s" style="list-style:none;cursor:pointer;display:inline-block;padding:6px 10px;border:1px solid var(--bd);border-radius:10px">Opciones ▾</summary><div class="acc" style="margin-top:6px"><button class="s" data-act="edit" data-id="${p.id}">Editar</button><button class="s" data-act="tog" data-id="${p.id}">${p.on===false?"Activar":"Desactivar"}</button><button class="s" data-act="mv" data-id="${p.id}">Movimientos</button></div></details></td></tr>`}).join("")}</table></div>`:`<p class="mu">No hay productos con esos filtros.</p>`}
+  return l.length?`<div class="t"><table><tr><th>Producto</th><th>Stock</th><th>Costo del stock</th><th>Precio venta</th><th>Venta potencial</th><th></th></tr>${l.map(p=>{const v=IV[p.id],low=v.u<=UMBRAL_ROJO,tg=semTag(p,tv),pu=punit(p,tv),ct=Math.max(0,v.ct),vt=v.u>0?v.u*pu:0;
+  return `<tr class="${p.on===false?"ina":""}"><td class="cap">${esc(p.n)}${p.on===false?' <span class="tag">inactivo</span>':""}</td><td class="${v.u<=0?"out":low?"low":""}">${v.u} u<br><span class="mu">${cajasTxt(v.u,p.upc)}</span>${stkTag(p,v)}</td><td>${two(ct)}</td><td>${bs(pu)}${tg?"<br>"+tg:""}<br><span style="font-size:12px;color:var(--ac)">Sugerido ${bs(sugB(p))}${p.iva?" · IVA 16 % incluido":""}</span></td><td>${two(vt)}</td><td><details><summary class="s" style="list-style:none;cursor:pointer;display:inline-block;padding:6px 10px;border:1px solid var(--bd);border-radius:10px">Opciones ▾</summary><div class="acc" style="margin-top:6px"><button class="s" data-act="edit" data-id="${p.id}">Editar</button><button class="s" data-act="tog" data-id="${p.id}">${p.on===false?"Activar":"Desactivar"}</button><button class="s" data-act="mv" data-id="${p.id}">Movimientos</button></div></details></td></tr>`}).join("")}</table></div>`:`<p class="mu">No hay productos con esos filtros.</p>`}
 function uniqProd(){const m=new Map(),n={};S.mov.forEach(x=>{n[x.pid]=(n[x.pid]||0)+1});S.prod.filter(p=>p.on!==false).forEach(p=>{const k=p.n.trim().toLowerCase(),o=m.get(k);if(!o||(n[p.id]||0)>(n[o.id]||0))m.set(k,p)});return[...m.values()].sort((a,b)=>a.n.localeCompare(b.n))}
 function comGroups(){const m=new Map();(S.compra||[]).forEach(x=>{const f=x.fac?String(x.fac).trim():"",k=f?f.toLowerCase():"_"+x.id;let g=m.get(k);if(!g){g={k,fac:f,f:x.f,items:[]};m.set(k,g)}g.items.push(x);if(x.f>g.f)g.f=x.f});return[...m.values()].sort((a,b)=>a.f<b.f?1:-1)}
 const pgTxt=c=>c.cr&&!c.pagada?"A crédito · pendiente de pago":c.pg&&c.pg.length?c.pg.map(p=>(p.src?TTES[p.src]:"Sin tipo")+" "+(p.mon==="USD"?usd(p.mo):bs(p.m))).join(" · "):"Sin tipo";
@@ -425,7 +425,7 @@ document.addEventListener("click",async e=>{
     const u=q*mult(p,g.pres),have=cart.filter(i=>i.pid===p.id).reduce((s,i)=>s+i.units,0);
     if(have+u>IV[p.id].u){alert("Solo hay "+IV[p.id].u+" unidades de "+p.n);return}
     const pn=price(p,g.pres,tv),sp=num(g.sp),pr=sp>0?sp*mult(p,g.pres):pn,dc=sp>0?Math.round((1-pr/pn)*10000)/100:0;
-    cart.push({pid:p.id,n:p.n,pres:g.pres,q,units:u,pr,pn,dc,cb:u*IV[p.id].avg});g.pid="";g.qty="1";g.sp="";render()}
+    cart.push({pid:p.id,n:p.n,pres:g.pres,q,units:u,pr,pn,dc,iva:!!p.iva,cb:u*IV[p.id].avg});g.pid="";g.qty="1";g.sp="";render()}
   else if(a==="rm"){cart.splice(+id,1);render()}
   else if(a==="reg"){const g=G.s;if(!cart.length){alert("Agrega al menos un producto.");return}
     let cid=g.cust,cn="";
