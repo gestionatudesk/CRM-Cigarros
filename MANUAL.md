@@ -92,7 +92,7 @@ Sirven para corregir el stock sin pasar por una compra o una venta. Hay estos mo
 - Usa **Conteo inicial** una sola vez, al empezar, para cargar lo que ya tienes. Se valora con el costo por caja del producto y la tasa oficial del momento.
 - Para quitar mercancía escribe una cantidad negativa o usa el motivo que corresponda.
 
-Cuando el costo real es distinto al costo del producto, registra mejor una **compra** (sección 6).
+Cuando el costo real es distinto al costo del producto, registra mejor una **compra** (sección 6). La columna **Costo del stock** muestra el costo unitario actual del producto multiplicado por las unidades disponibles; no es el costo de una sola unidad.
 
 ### Movimientos de un producto
 
@@ -124,7 +124,7 @@ La página no te deja agregar más cantidad de la que hay en stock.
 
 **Código de venta.** Cada venta registrada recibe un código automático y único con el formato **V000000**: una V mayúscula y seis dígitos que van subiendo de uno en uno (V000000, V000001, V000002…). No se puede escribir ni cambiar a mano, y nunca se repite. Las ventas anteriores a este cambio recibieron su código por orden de fecha. Antes de asignarlo, la página descarga lo publicado para continuar la numeración. Si dos dispositivos registraran ventas a la vez sin sincronizar y coincidieran dos códigos, la venta más reciente recibe el siguiente número libre.
 
-**Cliente nuevo.** Al elegir "cliente nuevo" puedes anotar, además del nombre, el **tipo de documento** (V venezolano, E extranjero, J jurídico, G gobierno o P pasaporte), la **cédula o RIF** (solo números), el **teléfono** y una **dirección corta**, para llevar un control más formal de tus clientes. Se pueden corregir después con el lápiz ✏️ en **Deudores**.
+**Cliente nuevo.** Al elegir "cliente nuevo" puedes anotar, además del nombre, el **tipo de documento** (V venezolano, E extranjero, J jurídico, G gobierno o P pasaporte), la **cédula o RIF** (solo números), el **teléfono** y una **dirección corta**, para llevar un control más formal de tus clientes. Se pueden corregir después desde **Clientes**, en la opción **Ver registro**.
 
 ### Historial de ventas
 
@@ -171,13 +171,14 @@ Cuando suba o baje el costo de un producto, registra siempre la compra nueva y r
 ## 7. Deudores (antes Fiados)
 
 La pestaña muestra:
-- **Cuentas por cobrar:** cada cliente en una sola línea: el nombre (con el lápiz ✏️ para editar sus datos: nombre, tipo de documento, cédula o RIF, teléfono y dirección), el **total de su deuda** en grande al mismo nivel que el nombre, y a su lado los botones **Ver detalle** y **Registrar abono**. El botón **Ver detalle** abre una ventana con cada venta pendiente (código, fecha, productos con cantidad, precio en bolívares y en dólares, lo abonado y lo que debe) y el total que debe. **Volver** cierra la ventana.
+- **Cuentas por cobrar:** cada cliente en una sola línea: el nombre, el **total de su deuda** en grande al mismo nivel que el nombre, y a su lado los botones **Ver detalle** y **Registrar abono**. Los datos del cliente se editan desde el módulo **Clientes**. El botón **Ver detalle** abre una ventana con cada venta pendiente (código, fecha, productos con cantidad, precio en bolívares y en dólares, lo abonado y lo que debe) y el total que debe. **Volver** cierra la ventana.
 - **Registrar abono:** toca el botón y se abre una ventana donde eliges el **tipo de pago** (pago móvil / transferencia, efectivo bolívares, efectivo dólares o dólares en línea) y escribes el **monto que te pagaron**. Si el tipo es en dólares, el monto se escribe en dólares y la página lo convierte a bolívares con la **tasa de venta** del momento para restarlo de la deuda. Al tocar **Guardar registro** aparece otra ventana con el resumen (cliente, tipo de pago, monto, equivalente, deuda actual y deuda después). Si todo está bien, toca **Aceptar** y el pago queda guardado. Si tocas **Cancelar** en el resumen, vuelves a la ventana anterior con los datos que escribiste. El abono se aplica primero a las deudas más antiguas.
-- **✏️ (lápiz):** junto a cada cliente, abre una ventana para corregir su nombre, tipo de documento, cédula o RIF, teléfono y dirección. Si cambias el nombre, se actualiza también en sus ventas anteriores.
 - **Pagos recibidos:** (últimos 30 días, con el rango **Desde** y **Hasta**; sección 20) tabla con la fecha de cada abono o pago, el cliente, el monto, el tipo de pago, de qué deuda es y si fue un **Abono** o **Pagó completo**.
 - **Marcar abonos sin tipo como efectivo bolívares:** botón que aparece en **Pagos recibidos** solo si hay abonos registrados antes de existir el tipo de pago. Pide confirmación y les asigna "efectivo bolívares". Después de usarlo, desaparece.
 - **✏️ en Pagos recibidos:** junto al tipo de pago de cada abono hay un lápiz para corregirlo si te equivocaste. Abre una ventana con los datos del pago y una lista con el nuevo tipo; **Guardar** aplica el cambio y **Cancelar** lo descarta. El monto en bolívares que se abonó a la deuda no cambia. Si pasas de bolívares a dólares, se guarda el equivalente en dólares con la tasa de venta de ese momento. El cambio se refleja en Tesorería.
 - **Clientes al corriente:** los que no deben nada.
+
+La pestaña **Clientes** tiene un buscador instantáneo. Puedes escribir cualquier parte del código, nombre, cédula o RIF, teléfono o dirección corta; la lista muestra los registros que coincidan. Para editar los datos, toca **Ver registro**.
 
 El botón **Exportar a Excel** crea un archivo con dos hojas: las deudas y los pagos recibidos.
 
@@ -190,14 +191,14 @@ Sirve para controlar el dinero que cobras, el que usas y el que te queda. Solo l
 **Los seis cuadros de arriba:**
 - **Total cobrado:** ventas de contado más abonos y pagos de fiados.
 - **Ganancia cobrada:** la parte de ganancia de lo cobrado. En los fiados se cuenta en proporción a lo abonado.
-- **Dinero para reposición de mercancía:** total cobrado menos ganancia cobrada, menos las compras registradas. Es el dinero que se descuenta cuando registras una compra. Si una compra lo supera, sale una alerta roja que dice que estás usando parte de tus ganancias para reponer mercancía y el cuadro muestra el **excedente en negativo**.
+- **Dinero para reposición de mercancía:** total cobrado menos ganancia cobrada y compras registradas. También se reduce cuando los gastos superan la ganancia disponible. El cuadro no baja de cero por los gastos; si el gasto toma dinero de este fondo, aparece una alerta roja con el monto utilizado.
 - **Dinero usado:** las compras más el dinero usado que registres a mano.
 - **Disponible para usar:** total cobrado menos el dinero usado, más las reposiciones de dinero.
-- **Ganancia disponible:** la ganancia cobrada menos lo que usaste a mano y menos el excedente de las compras. Una compra no la toca mientras no supere el dinero para reposición. Su monto sale en **verde esmeralda** cuando es mayor que 0.
+- **Ganancia disponible:** la ganancia cobrada menos los gastos y el excedente de las compras. Nunca se muestra en negativo: cuando se agota, el gasto adicional se descuenta del fondo de mercancía. Su monto sale en **verde esmeralda** cuando es mayor que 0.
 
-*Ejemplo:* cobraste 20.000 Bs y 5.000 son ganancia, así que 15.000 son para reponer mercancía. Registras una compra de 12.000: el cuadro de reposición queda en 3.000 y la ganancia disponible sigue en 5.000. Si la compra fuera de 17.000, la reposición mostraría −2.000 con la alerta, y la ganancia disponible bajaría a 3.000.
+*Ejemplo:* cobraste 20.000 Bs: 5.000 son ganancia y 15.000 son para reponer mercancía. Si registras 6.000 Bs de gastos, la ganancia disponible queda en cero y los 1.000 Bs restantes se descuentan del fondo de mercancía, que pasa a 14.000 Bs. La alerta indica que se utilizaron 1.000 Bs destinados a mercancía.
 
-**Alertas:** roja si lo usado de tus ganancias supera la ganancia cobrada (ganancia disponible negativa); amarilla si queda el 20 % o menos de la ganancia cobrada; sin color si no se cumple ninguna.
+**Alertas:** roja cuando los gastos superan la ganancia disponible y se toma dinero del fondo de mercancía; muestra cuánto se utilizó. Si tampoco alcanza el dinero total, indica la diferencia pendiente. Amarilla si queda el 20 % o menos de la ganancia cobrada; sin color si no se cumple ninguna.
 
 **Dinero por tipo:** separa lo que tienes según cómo te pagaron o repusiste: **efectivo en dólares**, **efectivo en bolívares**, **dinero en cuenta bancaria** (pago móvil y transferencia) y **dólares en línea**. Cada cuadro muestra solo el monto disponible. Las ventas de contado anteriores a existir el tipo de pago aparecen aparte como "Sin especificar". Si el monto bajó más de **60 %** respecto a lo cobrado y repuesto en ese tipo, sale en amarillo; si bajó más de **90 %**, en rojo. Debajo hay un **gráfico en 3D** (los dólares se pasan a bolívares con la tasa de venta actual).
 

@@ -1,5 +1,14 @@
 # Cambios
 
+## V1.1.1 — correcciones de inventario, clientes y tesorería
+
+### Correcciones
+- El costo del stock en Inventario se calcula como costo unitario actual del producto por las unidades disponibles. También se refleja correctamente en la exportación de inventario a Excel.
+- Los conteos iniciales sin costo asociado toman como respaldo el costo configurado del producto para evitar dejar el costo del inventario en cero.
+- Se retiró el lápiz de edición de clientes del módulo Deudores. Los datos del cliente se modifican desde Clientes.
+- Se agregó búsqueda instantánea de clientes por código, nombre, cédula/RIF, teléfono o dirección corta.
+- En Tesorería, la ganancia disponible no se muestra en negativo. Cuando los gastos superan la ganancia, el excedente se descuenta del fondo de reposición de mercancía y aparece una alerta con el monto utilizado. Si el dinero disponible total no alcanza, también se indica la diferencia pendiente.
+
 ## V1.1.0 — mejoras de compras, inventario y clientes
 
 ### Correcciones
