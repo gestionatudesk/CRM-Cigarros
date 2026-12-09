@@ -119,7 +119,7 @@ function inv(){const m={};S.prod.forEach(p=>m[p.id]={u:0,ct:0});
   for(const k in m){if(m[k].u<=0)m[k].ct=0;else m[k].ct=Math.max(0,m[k].ct);m[k].avg=m[k].u>0?m[k].ct/m[k].u:0}return m}
 
 function lsSave(){try{localStorage.setItem("crm-cig2",JSON.stringify(S))}catch(e){}}
-async function put(c,o){const id=o.id||uid();const d=Object.assign({},o);delete d.id;
+async function put(c,o){const id=o.id||uid();const d=Object.assign({},o);if(c==="cli"&&!d.cod)d.cod=nextCliCod();delete d.id;
   if(db)await db.collection(c).doc(id).set(d);
   else{const i=S[c].findIndex(x=>x.id===id),n=Object.assign({id},d,{u:Date.now()});if(i<0)S[c].push(n);else S[c][i]=n;lsSave();render()}
   return id}
@@ -140,14 +140,14 @@ async function init(){
   render()}
 
 function render(){
-  const cu=curUser();
+  asignarCodigosClientes();const cu=curUser();
   if(!cu){$("#nav").innerHTML="";$("#rt").innerHTML="";$("#nav").style.display="none";$("#rt").style.display="none";$("#v").innerHTML=vLogin();drawModal();return}
   $("#nav").style.display="";$("#rt").style.display="";
   const AT=TABS.filter(t=>!PERM[cu.role]||PERM[cu.role].includes(t[0]));if(!AT.some(t=>t[0]===tab))tab=AT[0][0];
   const r=rates(),tv=tvOf(r);
   $("#rt").innerHTML=`Oficial <b>${num(r.oficial).toFixed(2)}</b> · Binance <b>${num(r.binance).toFixed(2)}</b> · Tasa de venta <b>${tv.toFixed(2)}</b> Bs/$ ${r.def?"(sin guardar, ve a Tasas)":"(" +esc(r.fecha)+")"} · Última publicación: <b>${S.pub?fd(S.pub):"ninguna aún"}</b> · Usuario: <b>${esc(cu.n)}</b> <button class="s" data-act="logout">Cerrar sesión</button>`;
   $("#nav").innerHTML=AT.map(t=>`<button class="${t[0]===tab?"on":""}" data-act="tab" data-id="${t[0]}">${t[1]}</button>`).join("");
-  $("#v").innerHTML=({resumen:vRes,vender:vVen,inv:vInv,compras:vCom,fiados:vFia,tesoreria:vTes,hist:vHis,tasas:vTas,admin:vGit})[tab]();drawModal()}
+  $("#v").innerHTML=({resumen:vRes,vender:vVen,inv:vInv,compras:vCom,clientes:vClientes,fiados:vFia,tesoreria:vTes,hist:vHis,tasas:vTas,admin:vGit})[tab]();drawModal()}
 
 const I=(g,k,x)=>`<input data-g="${g}" data-f="${k}" value="${esc(G[g][k]==null?"":G[g][k])}" ${x||""}>`;
 const SE=(g,k,o)=>`<select data-g="${g}" data-f="${k}">${o.map(x=>`<option value="${esc(x[0])}" ${String(G[g][k])===String(x[0])?"selected":""}>${esc(x[1])}</option>`).join("")}</select>`;
@@ -232,6 +232,7 @@ function vCom(){G.cq=G.cq||{q:"",d:""};
   return `<div class="card" style="text-align:center"><button class="b" data-act="cnew" style="min-width:min(100%,340px);padding:14px 36px;font-size:16px">Registrar nueva compra</button></div>
   <div class="card"><h2>Compras recientes</h2><p><button class="s" data-act="xl" data-id="com">Exportar a Excel</button></p>${rngUI("rc")}<div class="row">${L("Buscar",I("cq","q",'type="search" placeholder="N° de factura o producto" autocomplete="off"'))}${L("Día",I("cq","d",'type="date"'))}<div><button class="s" data-act="cq-clear">Limpiar</button></div></div><div id="cl">${comTable()}</div></div>`}
 
+function vClientes(){const l=S.cli.slice().sort((a,b)=>(a.cod||"").localeCompare(b.cod||""));return `<div class="card"><h2>Clientes</h2><p class="mu">Código único, nombre y estado. Los clientes inactivos no aparecen al registrar ventas.</p>${l.length?`<div class="t"><table><tr><th>Código</th><th>Cliente</th><th>Estado</th><th></th></tr>${l.map(c=>`<tr><td>${esc(c.cod||"—")}</td><td class="cap">${esc(c.n)}</td><td>${c.on===false?"<span class=\"tag f\">Inactivo</span>":"<span class=\"tag g\">Activo</span>"}</td><td><button class="s" data-act="cli-edit" data-id="${c.id}">Ver registro</button> <button class="s d" data-act="cli-del" data-id="${c.id}">Eliminar</button></td></tr>`).join("")}</table></div>`:`<p class="mu">Todavía no hay clientes registrados.</p>`}</div>`}
 function vFia(){
   const tv=tvOf(rates()),PG=pagosCard();
   const L2=S.cli.map(c=>{const o=S.venta.filter(s=>s.cid===c.id&&bal(s)>0);return{c,o,d:o.reduce((a,s)=>a+bal(s),0)}});
@@ -665,7 +666,7 @@ function sesRaw(){let r=null;try{r=localStorage.getItem("crm-ses")}catch(e){retu
 function sesLoad(){const o=sesRaw();if(o&&Date.now()<o.exp){SESEXP=o.exp;return o.u}return null}
 const DEF_USERS=[{u:"administrador",n:"Administrador",role:"admin",h:"883a2966d5840bb708b218481a8d43381832e5c322b29ac66eba12278e498643",pw:"Administrador123.",on:true},{u:"ventas",n:"Ventas",role:"ventas",h:"1b9cd45d56065e4f443c791506ef867cc60e0e8b467b631a421ba8f128595b37",pw:"123456789",on:true}];
 const ROLES={admin:"Administrador",ventas:"Ventas",cobranzas:"Cobranzas",almacen:"Almacén"},ROLE_OPTS=Object.entries(ROLES);
-const PERM={admin:null,ventas:["vender","fiados","tasas","admin"],cobranzas:["fiados","tesoreria","admin"],almacen:["inv","compras","admin"]};
+const PERM={admin:null,ventas:["vender","clientes","fiados","tasas","admin"],cobranzas:["clientes","fiados","tesoreria","admin"],almacen:["inv","compras","admin"]};
 const users=()=>{const d=S.cfg.find(x=>x.id==="users");return d&&Array.isArray(d.list)?d.list:DEF_USERS};
 const curUser=()=>{if(SES&&SESEXP&&Date.now()>=SESEXP){SES=null;SESEXP=0;try{localStorage.removeItem("crm-ses")}catch(e){}}return users().find(x=>x.u===SES&&x.on!==false)||null};
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("crm-cig-v1:"+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
@@ -688,7 +689,9 @@ function nextCod(){let m=-1;S.venta.forEach(s=>{m=Math.max(m,codNum(s.cod))});re
 function asig(list,pf){let ch=false;const re=new RegExp("^"+pf+"\\d{6}$"),nm=c=>re.test(c||"")?parseInt(c.slice(1),10):-1,L2=list.slice().sort((a,b)=>a.f<b.f?-1:1),seen=new Set();
   L2.forEach(s=>{if(nm(s.cod)>=0){if(seen.has(s.cod)){s.cod=null;ch=true}else seen.add(s.cod)}});
   let m=-1;list.forEach(s=>{m=Math.max(m,nm(s.cod))});L2.forEach(s=>{if(nm(s.cod)<0){m++;s.cod=pf+pad6(m);ch=true}});return ch}
-function asignarCodigos(){const a=asig(S.venta,"V"),b=asig(S.compra||[],"C");if(a||b)lsSave()}
+function asignarCodigos(){const a=asig(S.venta,"V"),b=asig(S.compra||[],"C");if(a||b)lsSave();asignarCodigosClientes()}
+function nextCliCod(){let m=0;(S.cli||[]).forEach(c=>{const z=/^CLAR1-(\d{5})$/.exec(c.cod||"");if(z)m=Math.max(m,+z[1])});return "CLAR1-"+String(m+1).padStart(5,"0")}
+function asignarCodigosClientes(){let m=0,ch=false;(S.cli||[]).forEach(c=>{const z=/^CLAR1-(\d{5})$/.exec(c.cod||"");if(z)m=Math.max(m,+z[1]);else{c.cod="CLAR1-"+String(++m).padStart(5,"0");ch=true}});if(ch)lsSave()}
 function nextCodC(){let m=-1;(S.compra||[]).forEach(s=>{const n=/^C\d{6}$/.test(s.cod||"")?parseInt(s.cod.slice(1),10):-1;m=Math.max(m,n)});return "C"+pad6(m+1)}
 function codMatch(c,q0){c=(c||"").toLowerCase();if(!c||!q0)return false;const q1=q0.replace(/^[vc]/,"");if(/^\d+$/.test(q1))return q1.length<3?parseInt(q1,10)===parseInt(c.slice(1),10):c.slice(1).includes(q1);return c.includes(q0)}
 /* ---- Datos del cliente, factura e imagen ---- */
