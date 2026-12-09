@@ -775,13 +775,12 @@ async function exportXl(k,opts){
   X.writeFile(wb,({inv:"inventario",com:"compras",his:"historial",fia:"fiados",teso:"tesoreria"})[k]+"-"+hoy+".xlsx")}
 async function exportPdf(){
   if(!cart.length){alert("Agrega productos a la venta para generar la cotización.");return}
-  await loadLib(CDN+"jspdf/2.5.1/jspdf.umd.min.js");
+  
   const g=G.s,tv=tvOf(rates()),c0=S.cli.find(c=>c.id===g.cust)||{},isNew=g.cust==="new",
     cli=isNew?{nom:(g.newc||"").trim()||"—",doc:(g.newdoc||"").trim()?(g.newtd||"V")+"-"+g.newdoc.trim():"",tel:(g.newtel||"").trim(),dir:(g.newdir||"").trim()}:{nom:c0.n||"Contado",doc:docTxt(c0),tel:c0.tel||"",dir:c0.dir||""},
     tot=cart.reduce((s,i)=>s+i.q*i.pr,0),N=cart.reduce((s,i)=>s+i.q*(i.pn||i.pr),0),
     data={titulo:"Cotización",num:"—",fecha:new Date().toLocaleString("es-VE",{dateStyle:"short",timeStyle:"short"}),cli,items:cart.map(i=>({n:cap(i.n),q:i.q+" "+presTxt(i),bs:i.q*i.pr,usd:i.q*i.pr/tv,dc:i.dc||0})),total:tot,usd:tot/tv,tp:g.credit?"A CREDITO":"CONTADO",est:"PENDIENTE",tasa:tv,normal:N,neg:negDoc()};
-  const cv=facturaCanvas(data),w=210,hh=w*cv.height/cv.width,d=new window.jspdf.jsPDF({unit:"mm",format:[w,Math.max(hh,60)]});
-  d.addImage(cv.toDataURL("image/jpeg",.95),"JPEG",0,0,w,hh);d.save("cotizacion-"+new Date().toISOString().slice(0,10)+".pdf")}
+  const cv=facturaCanvas(data);dlCanvas(cv,"cotizacion-"+new Date().toISOString().slice(0,10)+".jpg")}
 
 document.addEventListener("submit",e=>{if(e.target&&e.target.id==="lgf"){e.preventDefault();doLogin()}});
 document.addEventListener("keydown",e=>{const t=e.target;if(e.key==="Enter"&&t.dataset&&t.dataset.g==="lg"){const b=document.querySelector('[data-act="login"]');if(b)b.click()}});
