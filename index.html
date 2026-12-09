@@ -691,7 +691,7 @@ function asig(list,pf){let ch=false;const re=new RegExp("^"+pf+"\\d{6}$"),nm=c=>
   let m=-1;list.forEach(s=>{m=Math.max(m,nm(s.cod))});L2.forEach(s=>{if(nm(s.cod)<0){m++;s.cod=pf+pad6(m);ch=true}});return ch}
 function asignarCodigos(){const a=asig(S.venta,"V"),b=asig(S.compra||[],"C");if(a||b)lsSave();asignarCodigosClientes()}
 function nextCliCod(){let m=0;(S.cli||[]).forEach(c=>{const z=/^CLAR1-(\d{5})$/.exec(c.cod||"");if(z)m=Math.max(m,+z[1])});return "CLAR1-"+String(m+1).padStart(5,"0")}
-function asignarCodigosClientes(){let m=0,ch=false;(S.cli||[]).forEach(c=>{const z=/^CLAR1-(\d{5})$/.exec(c.cod||"");if(z)m=Math.max(m,+z[1]);else{c.cod="CLAR1-"+String(++m).padStart(5,"0");ch=true}});if(ch)lsSave()}
+function asignarCodigosClientes(){let m=0,ch=false;(S.cli||[]).forEach(c=>{const z=/^CLAR1-(\d{5})$/.exec(c.cod||"");if(z)m=Math.max(m,+z[1])});(S.cli||[]).forEach(c=>{if(!/^CLAR1-\d{5}$/.test(c.cod||"")){c.cod="CLAR1-"+String(++m).padStart(5,"0");ch=true}});if(ch)lsSave()}
 function nextCodC(){let m=-1;(S.compra||[]).forEach(s=>{const n=/^C\d{6}$/.test(s.cod||"")?parseInt(s.cod.slice(1),10):-1;m=Math.max(m,n)});return "C"+pad6(m+1)}
 function codMatch(c,q0){c=(c||"").toLowerCase();if(!c||!q0)return false;const q1=q0.replace(/^[vc]/,"");if(/^\d+$/.test(q1))return q1.length<3?parseInt(q1,10)===parseInt(c.slice(1),10):c.slice(1).includes(q1);return c.includes(q0)}
 /* ---- Datos del cliente, factura e imagen ---- */
