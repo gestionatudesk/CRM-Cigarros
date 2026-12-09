@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-08T20:11:46.376Z",
-  "pub": "2026-12-08T20:11:46.376Z",
+  "exportado": "2026-12-09T05:49:14.066Z",
+  "pub": "2026-12-09T05:49:14.066Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -90,7 +90,8 @@
       "sub": "CIGARRILLOS",
       "mar": "CONSUL",
       "tip": "CIGARROS",
-      "u": 1795760693872
+      "u": 1795760693872,
+      "iva": false
     },
     {
       "id": "mwapl6ptqdrd",
@@ -107,7 +108,8 @@
       "sub": "CIGARRILLOS",
       "mar": "BELMONT",
       "tip": "CIGARROS",
-      "u": 1796389228466
+      "u": 1796389228466,
+      "iva": false
     },
     {
       "id": "mwapl6qbekdq",
@@ -124,7 +126,8 @@
       "sub": "CIGARRILLOS",
       "mar": "UNIVERSAL",
       "tip": "CIGARROS",
-      "u": 1795760759966
+      "u": 1795760759966,
+      "iva": false
     },
     {
       "id": "mwapl6qj7ahc",
@@ -141,7 +144,8 @@
       "sub": "CIGARRILLOS",
       "mar": "LUCKY",
       "tip": "CIGARROS",
-      "u": 1795760734109
+      "u": 1795760734109,
+      "iva": false
     },
     {
       "id": "mwapl6qs9qeo",
@@ -158,7 +162,8 @@
       "sub": "CIGARRILLOS",
       "mar": "LUCKY",
       "tip": "CIGARROS",
-      "u": 1796650488496
+      "u": 1796650488496,
+      "iva": false
     },
     {
       "id": "mwapl6r5dfhs",
@@ -175,7 +180,8 @@
       "sub": "CIGARRILLOS",
       "mar": "LUCKY",
       "tip": "CIGARROS",
-      "u": 1795760707780
+      "u": 1795760707780,
+      "iva": false
     },
     {
       "id": "mwapl6rgrsoe",
@@ -192,7 +198,8 @@
       "sub": "CIGARRILLOS",
       "mar": "VICEROY",
       "tip": "CIGARROS",
-      "u": 1795760813952
+      "u": 1795760813952,
+      "iva": false
     },
     {
       "id": "mwapl6rruhy5",
@@ -209,7 +216,8 @@
       "sub": "CIGARRILLOS",
       "mar": "BELMONT",
       "tip": "CIGARROS",
-      "u": 1795760671351
+      "u": 1795760671351,
+      "iva": false
     },
     {
       "id": "mwapl6s2o0kx",
@@ -226,7 +234,8 @@
       "sub": "CIGARRILLOS",
       "mar": "PALL MALL",
       "tip": "CIGARROS",
-      "u": 1795760748093
+      "u": 1795760748093,
+      "iva": false
     }
   ],
   "mov": [
