@@ -2,19 +2,20 @@
 
 Página web para llevar el inventario, las ventas, las compras y los fiados de un negocio de cigarros. Funciona en el navegador del computador y del teléfono, y se puede instalar como app.
 
-Dirección de la página: https://cepb2706.github.io/CRM-Cigarros/
+Dirección de la página: https://gestionatudesk.github.io/CRM-Cigarros/
 
 ## Qué hace
 
 - **Resumen:** ventas y ganancia del día y del mes, inventario a costo y a precio de venta, ganancia estimada del inventario, cuentas por cobrar, productos por reponer con sugerido de compra y gráfico de los más vendidos.
-- **Vender:** registra ventas por unidad, caja o brazo, con precio especial opcional (muestra el porcentaje de descuento), ventas de contado (con tipo de pago) o fiadas y cotización en PDF. Cada venta recibe un código único V000000. Al final está el historial de ventas, con filtros, recibo y anulación con confirmación.
-- **Inventario:** productos con línea, sublínea, marca y tipo, costos, precios, ajustes de stock, semáforo de alertas, ventana de últimos 10 movimientos por producto y exportación a Excel (inventario completo o movimientos, con o sin filtros).
-- **Compras:** registra compras (con número de factura y registro único C000000) de contado o a crédito, crea productos nuevos y agrupa las facturas con "Ver registro". Las compras a crédito se pagan después desde Tesorería.
+- **Vender:** registra ventas por unidad, caja o brazo, con precio especial opcional (muestra el porcentaje de descuento), ventas de contado (con tipo de pago) o fiadas y cotización descargable en JPG. Cada venta recibe un código único V000000. Al final está el historial de ventas, con filtros, recibo y anulación con confirmación.
+- **Inventario:** productos con línea, sublínea, marca y tipo, costos, precios, IVA opcional del 16 %, ajustes de stock, semáforo de alertas, ventana de últimos 10 movimientos por producto y exportación a Excel (inventario completo o movimientos, con o sin filtros).
+- **Compras:** registra compras de varios productos dentro de una misma factura, de contado o a crédito; crea productos nuevos y agrupa las facturas con "Ver registro". Las compras a crédito se pagan después desde Tesorería.
+- **Clientes:** listado independiente con código secuencial CLAR1-00001, datos editables y estado activo/inactivo. No permite eliminar clientes con ventas asociadas.
 - **Deudores (antes Fiados):** datos del cliente (documento, teléfono y dirección), deudas por cliente, abonos con ventana de registro y confirmación, tipo de pago (pago móvil / transferencia, efectivo bolívares, efectivo dólares o dólares en línea), fecha de cada pago y edición del nombre del cliente.
 - **Tesorería:** total cobrado, ganancia cobrada, dinero para reposición de mercancía (las compras se descuentan de ahí sin tocar la ganancia), dinero usado, reposiciones de dinero, saldos separados por tipo de pago y alertas de color. Incluye gráficos (3D, torta y barras) y filtros de periodo.
 - **Tasas:** tasa oficial (BCV), tasa Binance y tasa de venta, con actualización automática.
 - **Admin:** publica los datos en GitHub para verlos en otros dispositivos.
-- **Exportar:** Excel en Inventario, Compras, Historial, Fiados y Tesorería; PDF de cotización en Vender.
+- **Exportar:** Excel en Inventario, Compras, Historial, Fiados y Tesorería; JPG de cotización en Vender. El historial separa fecha y hora y refleja el nombre actualizado del cliente.
 
 ## Acceso y tema
 
@@ -53,4 +54,4 @@ Los datos se guardan en el navegador de cada dispositivo. Para compartirlos, la 
 
 ## Tecnología
 
-Una sola página HTML con JavaScript, sin servidor propio. Se publica con GitHub Pages. Las exportaciones usan las librerías SheetJS (Excel) y jsPDF (PDF), que se descargan al momento de exportar.
+Una sola página HTML con JavaScript, sin servidor propio. Se publica con GitHub Pages. Las exportaciones usan SheetJS para Excel; las cotizaciones y recibos se generan como imágenes JPG.
