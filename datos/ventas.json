@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-08T20:11:46.376Z",
-  "pub": "2026-12-08T20:11:46.376Z",
+  "exportado": "2026-12-09T05:49:14.066Z",
+  "pub": "2026-12-09T05:49:14.066Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -1926,9 +1926,9 @@
         {
           "f": "2026-12-08T20:10:53.194Z",
           "m": 180,
-          "t": "efd",
-          "mon": "USD",
-          "mo": 0.178978925231554,
+          "t": "efb",
+          "mon": "BS",
+          "mo": 180,
           "tc": 1005.7049999999999
         }
       ],
@@ -1936,7 +1936,7 @@
       "tb": 1082.61,
       "tv": 1009.045,
       "anu": false,
-      "u": 1796760653208
+      "u": 1796784382982
     },
     {
       "id": "mx9pqpsxtbbi",
@@ -2084,9 +2084,9 @@
         {
           "f": "2026-12-08T20:10:53.194Z",
           "m": 240,
-          "t": "efd",
-          "mon": "USD",
-          "mo": 0.23863856697540534,
+          "t": "efb",
+          "mon": "BS",
+          "mo": 240,
           "tc": 1005.7049999999999
         }
       ],
@@ -2094,7 +2094,7 @@
       "tb": 1075.06,
       "tv": 1005.7049999999999,
       "anu": false,
-      "u": 1796760653263
+      "u": 1796784392911
     },
     {
       "id": "mxdzuv3cz22a",
@@ -2163,7 +2163,8 @@
       "doc": "",
       "tel": "04129837640",
       "dir": "Ciudad Mariche",
-      "u": 1796021718503
+      "u": 1796021718503,
+      "cod": "CLAR1-00001"
     },
     {
       "id": "mwcbgrjjghvk",
@@ -2172,7 +2173,8 @@
       "doc": "",
       "tel": "04242944504",
       "dir": "Ciudad mariche",
-      "u": 1796021588759
+      "u": 1796021588759,
+      "cod": "CLAR1-00002"
     },
     {
       "id": "mwcrq92ho6lz",
@@ -2181,7 +2183,8 @@
       "td": "V",
       "doc": "",
       "tel": "04142861370",
-      "dir": "Ciudad Mariche"
+      "dir": "Ciudad Mariche",
+      "cod": "CLAR1-00003"
     },
     {
       "id": "mwione6d3x73",
@@ -2190,7 +2193,8 @@
       "td": "V",
       "doc": "",
       "tel": "04144664790",
-      "dir": "Sin dirección es un mantenido sin hogar"
+      "dir": "Sin dirección es un mantenido sin hogar",
+      "cod": "CLAR1-00004"
     },
     {
       "id": "mwionj14om99",
@@ -2199,7 +2203,8 @@
       "td": "V",
       "doc": "",
       "tel": "",
-      "dir": "Ciudad Mariche"
+      "dir": "Ciudad Mariche",
+      "cod": "CLAR1-00005"
     },
     {
       "id": "mwjzf5ax8afi",
@@ -2208,7 +2213,8 @@
       "td": "V",
       "doc": "",
       "tel": "04142760907",
-      "dir": "Ciudad Mariche"
+      "dir": "Ciudad Mariche",
+      "cod": "CLAR1-00006"
     },
     {
       "id": "mwtnvmfb8zga",
@@ -2217,7 +2223,8 @@
       "td": "V",
       "doc": "",
       "tel": "",
-      "dir": "La dolorita lira"
+      "dir": "La dolorita lira",
+      "cod": "CLAR1-00007"
     },
     {
       "id": "mx2k6k6q5nzq",
@@ -2226,15 +2233,18 @@
       "doc": "",
       "tel": "04241879695",
       "dir": "Las tapias",
-      "u": 1796021864792
+      "u": 1796021864792,
+      "cod": "CLAR1-00008"
     },
     {
       "id": "mwb42qw2xdqr",
-      "n": "nerza"
+      "n": "nerza",
+      "cod": "CLAR1-00009"
     },
     {
       "id": "mwb435dp5cql",
-      "n": "carlos tocayo"
+      "n": "carlos tocayo",
+      "cod": "CLAR1-00010"
     },
     {
       "id": "mwb43elez9ys",
@@ -2243,7 +2253,9 @@
       "doc": "",
       "tel": "",
       "dir": "",
-      "u": 1796430388703
+      "u": 1796793698336,
+      "cod": "CLAR1-00011",
+      "on": false
     }
   ],
   "gasto": [
@@ -2391,6 +2403,15 @@
       "mo": 10.6381,
       "tc": 1005.7049999999999,
       "u": 1796695627171
+    },
+    {
+      "id": "mxfpjlpggahz",
+      "f": "2026-12-09T05:48:44.835Z",
+      "m": 475.77,
+      "c": "Reposición BS a cuenta",
+      "src": "pm",
+      "mon": "BS",
+      "u": 1796795324836
     }
   ]
 }
