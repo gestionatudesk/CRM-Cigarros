@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-09T12:52:53.462Z",
-  "pub": "2026-12-09T12:52:53.462Z",
+  "exportado": "2026-12-09T12:58:58.977Z",
+  "pub": "2026-12-09T12:58:58.977Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -59,7 +59,8 @@
     "mxdz95i4u1zw",
     "mxap26mo2y65",
     "mxdzc2nh00ha",
-    "mxe23phr7zjo"
+    "mxe23phr7zjo",
+    "mwione6d3x73"
   ],
   "alias": {
     "mway0iee4nbs": "mwapl6pmws6z",
@@ -1715,7 +1716,7 @@
       "id": "mwb43elg0d9f",
       "f": "2026-11-10T19:57:30.146Z",
       "cid": "mwb43elez9ys",
-      "cn": "-",
+      "cn": "Rony",
       "items": [
         {
           "pid": "mwapl6s2o0kx",
@@ -1738,7 +1739,7 @@
       "cod": "V000047",
       "anuMotivo": "Ya está duplicado",
       "anuF": "2026-12-04T03:31:05.442Z",
-      "u": 1796430388732
+      "u": 1796821043623
     },
     {
       "id": "mx5iflonck1q",
@@ -1866,7 +1867,7 @@
       "cod": "V000051",
       "f": "2026-12-05T00:17:45.488Z",
       "cid": "mwb43elez9ys",
-      "cn": "-",
+      "cn": "Rony",
       "items": [
         {
           "pid": "mwapl6ptqdrd",
@@ -1888,7 +1889,7 @@
       "tb": 1082.61,
       "tv": 1009.045,
       "anu": true,
-      "u": 1796430388749,
+      "u": 1796821043625,
       "anuMotivo": "No es el cliente",
       "anuF": "2026-12-05T00:20:49.839Z"
     },
@@ -2187,16 +2188,6 @@
       "cod": "CLAR1-00003"
     },
     {
-      "id": "mwione6d3x73",
-      "n": "Rony",
-      "u": 1796021806859,
-      "td": "V",
-      "doc": "",
-      "tel": "04144664790",
-      "dir": "Sin dirección es un mantenido sin hogar",
-      "cod": "CLAR1-00004"
-    },
-    {
       "id": "mwionj14om99",
       "n": "Pedro",
       "u": 1796021891049,
@@ -2248,14 +2239,14 @@
     },
     {
       "id": "mwb43elez9ys",
-      "n": "-",
+      "n": "Rony",
       "td": "V",
       "doc": "",
-      "tel": "",
-      "dir": "",
-      "u": 1796793698336,
+      "tel": "04144664790",
+      "dir": "Sin dirección es un mantenido sin hogar",
+      "u": 1796821075152,
       "cod": "CLAR1-00011",
-      "on": false
+      "on": true
     }
   ],
   "gasto": [
