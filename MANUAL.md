@@ -2,6 +2,15 @@
 
 Guía para usar la página día a día. Se explica en el orden en que normalmente se trabaja.
 
+## Novedades de la versión 1.1.2
+
+- En Ventas, los productos sin stock o con stock negativo se identifican en vinotinto; el stock y el precio del producto seleccionado aparecen más grandes y resaltados.
+- Los registros visuales muestran el usuario que creó la venta, compra, deuda o cliente; las anulaciones muestran quién las hizo. Los abonos también muestran quién los registró.
+- Los fiados y compras a crédito muestran la fecha de pago cuando quedan pagados. Las operaciones de contado no muestran fecha de pago.
+- El Excel de inventario expresa el stock en la unidad mínima (UNIDAD) y muestra el costo unitario en dólares, comparable con el precio de venta unitario.
+- Tesorería incluye una leyenda para explicar los cuadros naranjas y rojos de Dinero por tipo.
+
+
 ## 1. Conceptos básicos
 
 **Las tres tasas.** Arriba de la página siempre ves las tasas actuales:
@@ -120,7 +129,7 @@ El botón **Exportar a Excel** abre una ventana donde eliges:
 
 Al registrar la venta, el inventario baja y la ganancia se calcula con el costo promedio del momento.
 
-La página no te deja agregar más cantidad de la que hay en stock.
+La página no te deja agregar más cantidad de la que hay en stock. En la lista desplegable, los productos sin stock o con stock negativo aparecen en vinotinto. Al seleccionar un producto, el stock disponible y el precio se muestran en letras más grandes y resaltadas.
 
 **Código de venta.** Cada venta registrada recibe un código automático y único con el formato **V000000**: una V mayúscula y seis dígitos que van subiendo de uno en uno (V000000, V000001, V000002…). No se puede escribir ni cambiar a mano, y nunca se repite. Las ventas anteriores a este cambio recibieron su código por orden de fecha. Antes de asignarlo, la página descarga lo publicado para continuar la numeración. Si dos dispositivos registraran ventas a la vez sin sincronizar y coincidieran dos códigos, la venta más reciente recibe el siguiente número libre.
 
@@ -133,7 +142,7 @@ Está al final de la pestaña **Vender**.
 - **Fechas:** por defecto muestra los **últimos 30 días**. Con **Desde** y **Hasta** eliges otro rango; las fechas anteriores al primer registro salen en gris y **Últimos 30 días** vuelve a la vista normal (ver la sección 20).
 - **Filtros:** escribe un **nombre de cliente** o un **número de factura** (completo, como V000012; con ceros, como 000012; o solo el número, como 12) y filtra por **estado**: contado, debe (fiado pendiente), pagado (fiado) o anulada.
 - **Columnas:** N° factura, fecha, cliente, total, ganancia, estado y acciones.
-- **🧾 Recibo:** abre una ventana tipo recibo. Arriba, el título con el **número de factura**; luego la cédula o RIF, el nombre y el teléfono del cliente; después la fecha y hora con su dirección; el **tipo de pago** (contado o a crédito) y el **estatus** (pagado, abonado o pendiente); y la tabla con cada producto, su cantidad y su precio en bolívares y en dólares, el total y, si hubo descuento, el porcentaje aplicado. **Volver al historial** cierra la ventana y **Descargar JPG** (abajo a la derecha) guarda el recibo como imagen con formato de factura.
+- **🧾 Recibo:** abre una ventana tipo recibo. También muestra quién registró la venta; si fue anulada, muestra quién la anuló. Cuando es un fiado que ya quedó pagado, muestra la fecha de pago. Las ventas de contado no muestran fecha de pago. Estos datos son solo visuales y no se agregan al JPG ni al Excel. Arriba, el título con el **número de factura**; luego la cédula o RIF, el nombre y el teléfono del cliente; después la fecha y hora con su dirección; el **tipo de pago** (contado o a crédito) y el **estatus** (pagado, abonado o pendiente); y la tabla con cada producto, su cantidad y su precio en bolívares y en dólares, el total y, si hubo descuento, el porcentaje aplicado. **Volver al historial** cierra la ventana y **Descargar JPG** (abajo a la derecha) guarda el recibo como imagen con formato de factura.
 - **Anular:** el botón está a la derecha del recibo, separado para no tocarlo por error. Pide el **motivo de la anulación** (obligatorio, se guarda y se ve en la lista, en el recibo y en el Excel) y confirmación en una ventana ("Sí, anular" o "Cancelar"). Al anular, los productos vuelven al inventario y la venta deja de contar en los totales. El código de la venta anulada no se vuelve a usar.
 - **Exportar a Excel** incluye el número de factura.
 
@@ -164,21 +173,21 @@ En el teléfono los datos aparecen uno encima del otro; en el computador se orde
 
 La factura queda con la etiqueta **Anulada** y su motivo se ve en **Ver registro** y en el Excel. Un registro anulado se puede **eliminar** solo durante las **primeras 24 horas** desde que se anuló; después ya no se puede. Si creaste un producto nuevo en esa compra, el producto se queda en el inventario sin stock.
 
-**Compras recientes** agrupa las compras por **número de factura** y muestra el N° de registro, el N° de factura, la fecha, el total de cajas, el **total**, la condición (contado o a crédito, pendiente o pagada) y el botón **Ver registro**, que abre una ventana con todos los datos: factura, fecha, proveedor, crédito y, por cada producto, registro, cajas, unidades, moneda, costo por caja, tasa, total y con qué se pagó. Por defecto muestra los **últimos 30 días**; con **Desde** y **Hasta** eliges otro rango (sección 20). Puedes buscar por **número de factura, número de registro (también con solo el número, como 3) o producto**, y filtrar por **día** (calendario); **Limpiar** quita esos filtros. **Exportar a Excel** descarga el detalle de todas las compras, una fila por producto.
+**Compras recientes** agrupa las compras por **número de factura** y muestra el N° de registro, el N° de factura, la fecha, el total de cajas, el **total**, la condición (contado o a crédito, pendiente o pagada) y el botón **Ver registro**, que abre una ventana con todos los datos y quién registró la compra. Si se anuló, muestra quién hizo la anulación. Para compras a crédito pagadas, también muestra la fecha de pago; las compras de contado no muestran fecha de pago: factura, fecha, proveedor, crédito y, por cada producto, registro, cajas, unidades, moneda, costo por caja, tasa, total y con qué se pagó. Por defecto muestra los **últimos 30 días**; con **Desde** y **Hasta** eliges otro rango (sección 20). Puedes buscar por **número de factura, número de registro (también con solo el número, como 3) o producto**, y filtrar por **día** (calendario); **Limpiar** quita esos filtros. **Exportar a Excel** descarga el detalle de todas las compras, una fila por producto.
 
 Cuando suba o baje el costo de un producto, registra siempre la compra nueva y revisa después los semáforos de precios.
 
 ## 7. Deudores (antes Fiados)
 
 La pestaña muestra:
-- **Cuentas por cobrar:** cada cliente en una sola línea: el nombre, el **total de su deuda** en grande al mismo nivel que el nombre, y a su lado los botones **Ver detalle** y **Registrar abono**. Los datos del cliente se editan desde el módulo **Clientes**. El botón **Ver detalle** abre una ventana con cada venta pendiente (código, fecha, productos con cantidad, precio en bolívares y en dólares, lo abonado y lo que debe) y el total que debe. **Volver** cierra la ventana.
+- **Cuentas por cobrar:** cada cliente en una sola línea: el nombre, el **total de su deuda** en grande al mismo nivel que el nombre, y a su lado los botones **Ver detalle** y **Registrar abono**. Los datos del cliente se editan desde el módulo **Clientes**. El botón **Ver detalle** abre una ventana con cada venta pendiente (código, fecha, usuario que la registró, productos con cantidad, precio en bolívares y en dólares, lo abonado y lo que debe) y el total que debe. **Volver** cierra la ventana.
 - **Registrar abono:** toca el botón y se abre una ventana donde eliges el **tipo de pago** (pago móvil / transferencia, efectivo bolívares, efectivo dólares o dólares en línea) y escribes el **monto que te pagaron**. Si el tipo es en dólares, el monto se escribe en dólares y la página lo convierte a bolívares con la **tasa de venta** del momento para restarlo de la deuda. Al tocar **Guardar registro** aparece otra ventana con el resumen (cliente, tipo de pago, monto, equivalente, deuda actual y deuda después). Si todo está bien, toca **Aceptar** y el pago queda guardado. Si tocas **Cancelar** en el resumen, vuelves a la ventana anterior con los datos que escribiste. El abono se aplica primero a las deudas más antiguas.
-- **Pagos recibidos:** (últimos 30 días, con el rango **Desde** y **Hasta**; sección 20) tabla con la fecha de cada abono o pago, el cliente, el monto, el tipo de pago, de qué deuda es y si fue un **Abono** o **Pagó completo**.
+- **Pagos recibidos:** (últimos 30 días, con el rango **Desde** y **Hasta**; sección 20) tabla con la fecha de cada abono o pago, el cliente, el monto, el tipo de pago, quién registró el abono, de qué deuda es y si fue un **Abono** o **Pagó completo**.
 - **Marcar abonos sin tipo como efectivo bolívares:** botón que aparece en **Pagos recibidos** solo si hay abonos registrados antes de existir el tipo de pago. Pide confirmación y les asigna "efectivo bolívares". Después de usarlo, desaparece.
 - **✏️ en Pagos recibidos:** junto al tipo de pago de cada abono hay un lápiz para corregirlo si te equivocaste. Abre una ventana con los datos del pago y una lista con el nuevo tipo; **Guardar** aplica el cambio y **Cancelar** lo descarta. El monto en bolívares que se abonó a la deuda no cambia. Si pasas de bolívares a dólares, se guarda el equivalente en dólares con la tasa de venta de ese momento. El cambio se refleja en Tesorería.
 - **Clientes al corriente:** los que no deben nada.
 
-La pestaña **Clientes** tiene un buscador instantáneo. Puedes escribir cualquier parte del código, nombre, cédula o RIF, teléfono o dirección corta; la lista muestra los registros que coincidan. Para editar los datos, toca **Ver registro**.
+La pestaña **Clientes** tiene un buscador instantáneo. Puedes escribir cualquier parte del código, nombre, cédula o RIF, teléfono o dirección corta; la lista muestra los registros que coincidan. Para editar los datos, toca **Ver registro**. En esa ventana también aparece quién creó el cliente. Los registros antiguos que no guardaban ese dato indicarán que no está registrado.
 
 El botón **Exportar a Excel** crea un archivo con dos hojas: las deudas y los pagos recibidos.
 
@@ -216,6 +225,8 @@ Arriba van las más urgentes, para saber cuál pagar primero. El botón **Regist
 - **Reposición de dinero:** úsala cuando repongas, con dinero de otra fuente, lo que tomaste de tus ganancias. Elige **a qué tipo de pago lo repones** y el monto. Suma al tipo elegido y restituye primero el excedente de las compras y luego el dinero usado a mano. Lo que sobre pasa al dinero para reposición de mercancía.
 
 Para los totales, los dólares se pasan a bolívares con la tasa de venta del momento.
+
+**Leyenda de Dinero por tipo:** los cuadros naranjas indican que ya se utilizó más del 60 % y hasta el 90 % del dinero de ese tipo. Los cuadros rojos indican que se utilizó más del 90 %. El color depende de la proporción utilizada respecto al dinero cobrado y repuesto en ese tipo de pago.
 
 **Gráfico del dinero usado** (incluye las compras): cambia según el filtro. En **General** muestra un mes por barra desde el primer registro del CRM; en **Este mes** y **Mes anterior**, una barra por semana calendario de lunes a domingo (la primera semana empieza el día 1 y la última termina el último día del mes); en **Semana**, una barra por día; y en **Hoy**, una barra por tipo de pago.
 
