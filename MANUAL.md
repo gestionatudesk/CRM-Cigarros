@@ -2,6 +2,13 @@
 
 Guía para usar la página día a día. Se explica en el orden en que normalmente se trabaja.
 
+## Novedades de la versión 1.1.3
+
+- En Clientes, **Ver registro** abre una ficha con indicadores de compra, balance, frecuencia, tiempo promedio de pago, productos más comprados y productos sin recompra durante más de 30 días.
+- La ficha incluye el historial de ventas y pagos, con enlaces a los recibos y detalles de pago. Las listas muestran cinco registros y permiten cargar cinco más cada vez.
+- El botón **Editar** abre por separado los datos del cliente. La flecha, el botón inferior y el botón atrás del teléfono permiten regresar.
+- En el teléfono, las notificaciones se pueden quitar deslizándolas con el dedo.
+
 ## Novedades de la versión 1.1.2
 
 - En Ventas, los productos sin stock o con stock negativo se identifican en vinotinto; el stock y el precio del producto seleccionado aparecen más grandes y resaltados.
@@ -187,7 +194,25 @@ La pestaña muestra:
 - **✏️ en Pagos recibidos:** junto al tipo de pago de cada abono hay un lápiz para corregirlo si te equivocaste. Abre una ventana con los datos del pago y una lista con el nuevo tipo; **Guardar** aplica el cambio y **Cancelar** lo descarta. El monto en bolívares que se abonó a la deuda no cambia. Si pasas de bolívares a dólares, se guarda el equivalente en dólares con la tasa de venta de ese momento. El cambio se refleja en Tesorería.
 - **Clientes al corriente:** los que no deben nada.
 
-La pestaña **Clientes** tiene un buscador instantáneo. Puedes escribir cualquier parte del código, nombre, cédula o RIF, teléfono o dirección corta; la lista muestra los registros que coincidan. Para editar los datos, toca **Ver registro**. En esa ventana también aparece quién creó el cliente. Los registros antiguos que no guardaban ese dato indicarán que no está registrado.
+La pestaña **Clientes** tiene un buscador instantáneo. Puedes escribir cualquier parte del código, nombre, cédula o RIF, teléfono o dirección corta; la lista muestra los registros que coincidan. Cada fila tiene tres acciones:
+- **Ver registro:** abre el resumen general del cliente.
+- **Editar:** abre por separado los datos del cliente, incluido su estado activo o inactivo.
+- **Eliminar:** solo funciona si no tiene ventas u otros registros asociados.
+
+**Resumen del cliente.** En la parte superior aparecen cinco indicadores:
+- **Total comprado:** suma de todas sus ventas válidas en bolívares y en dólares. Cada venta se convierte a dólares con la tasa que tenía guardada al registrarse, no con la tasa de hoy.
+- **Promedio de compra:** unidades totales vendidas divididas entre el número de ventas; también muestra el promedio del importe en dólares por venta.
+- **Balance pendiente:** suma de las deudas que todavía no ha terminado de pagar, en bolívares.
+- **Frecuencia de compra:** promedio de días entre una venta y la siguiente. Se redondea a un día entero.
+- **Flujo de caja:** promedio de días desde cada venta hasta que queda pagada por completo. Las ventas de contado cuentan como cero días; las facturas que siguen pendientes no entran en este promedio.
+
+Debajo aparecen dos cuadros de productos. **Productos más comprados** muestra los cuatro con más unidades acumuladas. **Productos que dejó de comprar** muestra hasta tres productos fuera del primer cuadro cuya última compra fue hace más de 30 días. Si hay empate en unidades, se prioriza el producto comprado más recientemente. Cada producto muestra unidades totales, promedio por compra, fecha de la última compra y días transcurridos.
+
+**Historial de ventas.** Muestra número de factura, fecha, subtotal sin IVA, total con IVA cuando corresponda, balance y estatus. Las facturas pendientes indican **Pendiente por cobrar**; las pagadas muestran un guion. Toca el número de factura para abrir el mismo recibo del Historial de ventas. Se ordena de la más reciente a la más antigua. Al principio aparecen cinco registros; **Ver más** agrega otros cinco.
+
+**Historial de pagos.** Muestra número de registro, fecha, monto aplicado y observación: abono de una factura, pago total de una factura o pago de varias facturas. Toca el número para abrir el detalle con las facturas y los montos aplicados. También carga cinco registros por vez. Los pagos nuevos que se distribuyen entre varias facturas quedan agrupados en un solo registro. Los pagos anteriores a esta mejora que no tienen un identificador común se muestran individualmente, porque no es posible saber con certeza si formaron parte de una misma operación.
+
+La ficha se puede cerrar con la flecha superior izquierda, el botón **Volver atrás** del final o el botón atrás del teléfono. En el teléfono también puedes quitar una notificación deslizándola con el dedo. Los registros antiguos de clientes que no guardaban quién los creó seguirán indicando que ese dato no está registrado.
 
 El botón **Exportar a Excel** crea un archivo con dos hojas: las deudas y los pagos recibidos.
 
