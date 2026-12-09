@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-09T12:58:58.977Z",
-  "pub": "2026-12-09T12:58:58.977Z",
+  "exportado": "2026-12-09T21:46:43.462Z",
+  "pub": "2026-12-09T21:46:43.462Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -2210,12 +2210,13 @@
     {
       "id": "mwtnvmfb8zga",
       "n": "Junior alcantara",
-      "u": 1796021876027,
+      "u": 1796797230094,
       "td": "V",
       "doc": "",
       "tel": "",
       "dir": "La dolorita lira",
-      "cod": "CLAR1-00007"
+      "cod": "CLAR1-00007",
+      "on": false
     },
     {
       "id": "mx2k6k6q5nzq",
@@ -2235,7 +2236,13 @@
     {
       "id": "mwb435dp5cql",
       "n": "carlos tocayo",
-      "cod": "CLAR1-00010"
+      "cod": "CLAR1-00010",
+      "td": "V",
+      "doc": "",
+      "tel": "04242340614",
+      "dir": "Dolorita",
+      "on": true,
+      "u": 1796852744867
     },
     {
       "id": "mwb43elez9ys",
