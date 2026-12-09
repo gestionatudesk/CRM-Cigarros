@@ -412,7 +412,8 @@ document.addEventListener("click",async e=>{
   else if(a==="xl"){await exportXl(id)}
   else if(a==="pdf"){await exportPdf()}
   else if(a==="rcli"||a==="cli-edit"){const c=S.cli.find(x=>x.id===id);if(!c)return;G.ce={open:true,id,n:c.n||"",td:c.td||"V",doc:c.doc||"",tel:c.tel||"",dir:c.dir||"",on:c.on===false?"0":"1"};drawModal()}
-  else if(a==="ce-x"){G.ce.open=false;drawModal()}\n  else if(a==="cli-del"){const c=S.cli.find(x=>x.id===id);if(!c)return;const refs=S.venta.filter(v=>v.cid===id);if(refs.length){alert("No se puede eliminar este cliente porque tiene ventas o pagos asociados. Puedes marcarlo como inactivo.");return}if(!confirm("¿Eliminar definitivamente al cliente "+c.n+"? Esta acción no se puede deshacer."))return;await del("cli",id);toast("Cliente eliminado",true);render()}
+  else if(a==="ce-x"){G.ce.open=false;drawModal()}
+  else if(a==="cli-del"){const c=S.cli.find(x=>x.id===id);if(!c)return;const refs=S.venta.filter(v=>v.cid===id);if(refs.length){alert("No se puede eliminar este cliente porque tiene ventas o pagos asociados. Puedes marcarlo como inactivo.");return}if(!confirm("¿Eliminar definitivamente al cliente "+c.n+"? Esta acción no se puede deshacer."))return;await del("cli",id);toast("Cliente eliminado",true);render()}
   else if(a==="ce-ok"){const g=G.ce,c=S.cli.find(x=>x.id===g.id),nn=(g.n||"").trim();if(!c)return;if(!nn){alert("El nombre no puede quedar vacío.");return}
     await put("cli",Object.assign({},c,{n:nn,td:g.td||"V",doc:(g.doc||"").trim(),tel:(g.tel||"").trim(),dir:(g.dir||"").trim(),on:g.on!=="0"}));
     if(nn!==c.n)for(const s of S.venta.filter(s=>s.cid===g.id))await put("venta",Object.assign({},s,{cn:nn}));G.ce.open=false;render()}
