@@ -728,8 +728,8 @@ function dedupe(){S.alias=S.alias||{};S.tomb=S.tomb||[];let n=0;
   if(Object.keys(S.alias).length){S.mov.forEach(m=>{const r=rs(m.pid);if(r!==m.pid)m.pid=r});(S.compra||[]).forEach(c=>{const r=rs(c.pid);if(r!==c.pid)c.pid=r});S.venta.forEach(v=>{const r=rs(v.cid);if(r!==v.cid)v.cid=r;(v.items||[]).forEach(i=>{const q=rs(i.pid);if(q!==i.pid)i.pid=q})})}
   if(n){S.prod=S.prod.filter(p=>!S.alias[p.id]);S.cli=S.cli.filter(c=>!S.alias[c.id]);lsSave()}return n}
 /* ---- Descuento especial ---- */
-function dcTxt(){const g=G.s,p=S.prod.find(x=>x.id===g.pid),sp=num(g.sp);if(!p||sp<=0)return"";const n=punit(p,tvOf(rates())),d=(1-sp/n)*100;
-  return "Precio normal "+bs(n)+" → especial "+bs(sp)+" por unidad: "+(d>0?"descuento de "+d.toFixed(2)+" %":d<0?"recargo de "+Math.abs(d).toFixed(2)+" %":"sin descuento")+" · "+bs(sp*mult(p,g.pres))+" por "+PL[g.pres].toLowerCase()}
+function dcTxt(){const g=G.s,p=S.prod.find(x=>x.id===g.pid),sp=num(g.sp);if(!p||sp<=0)return"";const n=punit(p,tvOf(rates())),spFinal=sp*(p.iva?1.16:1),d=(1-spFinal/n)*100;
+  return "Precio normal "+bs(n)+" → especial "+bs(spFinal)+" por unidad: "+(d>0?"descuento de "+d.toFixed(2)+" %":d<0?"recargo de "+Math.abs(d).toFixed(2)+" %":"sin descuento")+" · "+bs(spFinal*mult(p,g.pres))+" por "+PL[g.pres].toLowerCase()}
 const dcLbl=i=>i.dc?`<br><span class="mu">${i.dc>0?"Descuento ":"Recargo "}${Math.abs(i.dc)} % (normal ${bs(i.q*i.pn)})</span>`:"";
 /* ---- Rotación y gráfico ---- */
 const ROT_DIAS=30;
