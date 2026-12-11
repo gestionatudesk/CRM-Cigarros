@@ -81,6 +81,444 @@ th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--bd);vertical
 .ax .bt{background:none;height:auto;display:flex;justify-content:space-between;font-size:11px;color:var(--mu)}
 .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 14px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btns button{padding:10px 14px}.btns button:disabled{opacity:.6;cursor:wait}
+
+/* ===== Rediseño visual CRM: prueba estética sin cambios funcionales ===== */
+:root{
+ --bg:#f3f7f4;--card:#ffffff;--tx:#17251d;--mu:#64756a;--bd:#dce8df;
+ --ac:#18794e;--gr:#168653;--bar:#e6a93c;--em:#168653;--acx:#ffffff;
+ --wa:#b7791f;--rd:#c2413a;color-scheme:light;
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){--bg:#101a15;--card:#19271f;--tx:#e9f2ec;--mu:#a5b8aa;--bd:#304538;--ac:#56b987;--gr:#65d39a;--bar:#e6b454;--em:#65d39a;--acx:#102017;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#101a15;--card:#19271f;--tx:#e9f2ec;--mu:#a5b8aa;--bd:#304538;--ac:#56b987;--gr:#65d39a;--bar:#e6b454;--em:#65d39a;--acx:#102017;color-scheme:dark}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;letter-spacing:.005em}
+main{max-width:1160px;padding:22px 20px 40px}
+h1{font-size:clamp(23px,3vw,30px);font-weight:800;letter-spacing:-.035em;margin:12px 0 8px}
+h2{font-size:17px;font-weight:750;letter-spacing:-.015em;margin-bottom:14px}
+nav{gap:8px;top:0;margin:0 -20px 18px;padding:calc(env(safe-area-inset-top,0px) + 12px) 64px 12px 20px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+nav button{padding:10px 16px;border-radius:12px;font-size:14px;font-weight:650;transition:background .18s,border-color .18s,transform .18s}
+nav button.on{box-shadow:0 5px 14px color-mix(in srgb,var(--ac) 22%,transparent)}
+nav button:active,button.b:active,button.s:active{transform:translateY(1px)}
+.card,.stat{border:1px solid var(--bd);border-radius:18px;box-shadow:0 5px 18px rgba(22,50,34,.045)}
+.card{padding:18px;margin-bottom:16px}
+.grid{gap:12px;margin-bottom:16px}
+.stat{padding:16px;min-height:92px}
+.stat b{font-size:clamp(20px,2.4vw,25px);font-weight:800;letter-spacing:-.03em}
+.stat span{font-size:12px;font-weight:650;letter-spacing:.025em}
+.stat i{margin-top:4px}
+.g5{gap:12px;margin-bottom:16px}
+.g5>.stat{border-radius:18px}
+label{font-size:12px;font-weight:700;letter-spacing:.025em;margin:12px 0 5px}
+input,select{padding:12px 13px;border-radius:11px;border-color:var(--bd);background:var(--card);min-height:44px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 15%,transparent)}
+button.b{padding:11px 17px;border-radius:11px;font-weight:700;box-shadow:0 4px 10px color-mix(in srgb,var(--ac) 16%,transparent)}
+button.s{padding:9px 13px;border-radius:10px;font-weight:650}
+.rt{border-radius:12px;padding:9px 13px;margin:0 0 14px;background:var(--card)}
+.t{border:1px solid var(--bd);border-radius:13px;background:var(--card)}
+table{font-size:13px}
+th,td{padding:11px 10px}
+th{font-size:11px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;background:color-mix(in srgb,var(--bg) 75%,var(--card))}
+tbody tr:last-child td{border-bottom:0}
+.tag{padding:4px 9px;font-weight:650}
+.al{border-radius:13px;padding:12px 14px}
+.toast{border-radius:13px;box-shadow:0 12px 32px rgba(0,0,0,.16)}
+.th{box-shadow:0 4px 14px rgba(0,0,0,.08);border-radius:13px}
+.big{font-size:23px;letter-spacing:-.025em}
+.mu{line-height:1.5}
+@media(max-width:620px){
+ main{padding:14px 12px 28px}
+ nav{margin:0 -12px 15px;padding-left:12px;padding-right:56px}
+ nav button{padding:9px 13px;font-size:13px}
+ .card{padding:14px;border-radius:15px}
+ .stat{padding:13px;border-radius:15px}
+ th,td{padding:9px 7px}
+}
+
+
+/* ===== Segunda propuesta visual: azul acero y degradado azul-blanco ===== */
+:root{
+ --bg:#edf4fc;--card:#ffffff;--tx:#18283b;--mu:#62748a;--bd:#d6e2f0;
+ --ac:#386b9f;--gr:#21845a;--bar:#e4ad49;--em:#21845a;--acx:#ffffff;
+ --wa:#a96b20;--rd:#b83e46;color-scheme:light;
+}
+html{min-height:100%;background:#edf4fc}
+body{
+ min-height:100vh;
+ background:linear-gradient(135deg,#dceaff 0%,#f7faff 42%,#ffffff 72%,#e8f1fc 100%);
+ background-attachment:fixed;
+ color:var(--tx);
+}
+main{max-width:1200px;padding-top:24px}
+nav{
+ background:rgba(245,249,255,.84);
+ border-bottom:1px solid rgba(139,166,197,.32);
+ box-shadow:0 8px 24px rgba(49,82,119,.06);
+ backdrop-filter:blur(16px);
+}
+nav button{
+ background:linear-gradient(180deg,#ffffff 0%,#eaf1f9 100%);
+ border:1px solid #c4d3e5;
+ color:#304c6b;
+ box-shadow:0 2px 5px rgba(35,66,102,.07),inset 0 1px 0 rgba(255,255,255,.9);
+}
+nav button.on{
+ background:linear-gradient(180deg,#6e96bd 0%,#3c6894 48%,#294e75 100%);
+ color:#fff;border-color:#315a83;
+ box-shadow:0 5px 13px rgba(41,78,117,.24),inset 0 1px 0 rgba(255,255,255,.28);
+}
+.card,.stat{
+ background:rgba(255,255,255,.92);
+ border:1px solid rgba(202,218,237,.9);
+ box-shadow:0 8px 26px rgba(43,76,112,.075),0 1px 2px rgba(43,76,112,.04);
+}
+.stat{background:rgba(255,255,255,.88)}
+.rt{
+ background:rgba(255,255,255,.78);
+ border-color:#d6e2f0;
+ box-shadow:0 3px 12px rgba(43,76,112,.045);
+}
+input,select{
+ background:rgba(255,255,255,.96);
+ border-color:#cbd9e9;
+}
+input:focus,select:focus{
+ border-color:#5f88b2;
+ box-shadow:0 0 0 3px rgba(75,119,164,.16);
+}
+button.b{
+ color:#fff;
+ background:linear-gradient(180deg,#83a8cc 0%,#527fa9 45%,#355f88 100%);
+ border:1px solid #315a83;
+ box-shadow:0 4px 10px rgba(39,78,119,.20),inset 0 1px 0 rgba(255,255,255,.34);
+ text-shadow:0 1px 1px rgba(18,42,68,.22);
+}
+button.b:hover{
+ background:linear-gradient(180deg,#91b4d5 0%,#5b89b4 45%,#3b6892 100%);
+}
+button.s{
+ background:linear-gradient(180deg,#fff 0%,#edf3fa 100%);
+ border-color:#c7d6e7;color:#385674;
+}
+.th{
+ background:linear-gradient(180deg,#fff 0%,#eaf1f9 100%);
+ border-color:#c8d8e9;color:#385674;
+}
+.t{
+ background:rgba(255,255,255,.88);
+ border-color:#d6e2f0;
+}
+th{background:#edf3fa;color:#536a83}
+.tag{background:rgba(255,255,255,.72)}
+.al{background:rgba(255,255,255,.9)}
+.toast{
+ background:rgba(255,255,255,.97);
+ box-shadow:0 12px 32px rgba(35,63,94,.18);
+}
+.sale-stock-info .valor{
+ background:#e9f2fc;border-color:#c6d9ee;color:#294d72;
+}
+.sale-stock-info .valor.sin{
+ background:#fff0f1;border-color:#e8b9be;color:#a32f3b;
+}
+:root[data-theme="dark"]{
+ --bg:#111d2b;--card:#1a2a3d;--tx:#e8f0fa;--mu:#a6b8cc;--bd:#334a64;
+ --ac:#6e9bc8;--gr:#68c99a;--bar:#e6b75c;--em:#68c99a;--acx:#122033;
+ color-scheme:dark;
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){
+  --bg:#111d2b;--card:#1a2a3d;--tx:#e8f0fa;--mu:#a6b8cc;--bd:#334a64;
+  --ac:#6e9bc8;--gr:#68c99a;--bar:#e6b75c;--em:#68c99a;--acx:#122033;
+  color-scheme:dark;
+ }
+}
+:root[data-theme="dark"] html{background:#111d2b}
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] body{
+ background:linear-gradient(135deg,#101c2b 0%,#17283c 48%,#101b29 100%);
+ background-attachment:fixed;
+}
+:root[data-theme="dark"] nav{
+ background:rgba(18,31,47,.88);border-bottom-color:#30465f;
+}
+:root[data-theme="dark"] nav button{
+ background:linear-gradient(180deg,#263b53 0%,#1c3047 100%);
+ border-color:#3c5673;color:#d9e7f6;
+}
+:root[data-theme="dark"] nav button.on{
+ background:linear-gradient(180deg,#729bc2 0%,#426d99 55%,#31577f 100%);
+ color:#fff;border-color:#729bc2;
+}
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .stat,
+:root[data-theme="dark"] .rt,
+:root[data-theme="dark"] .t,
+:root[data-theme="dark"] .al,
+:root[data-theme="dark"] .toast{
+ background:rgba(26,42,61,.94);border-color:#344c66;
+}
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select{
+ background:#142337;border-color:#3a526d;color:#e8f0fa;
+}
+:root[data-theme="dark"] button.b{
+ background:linear-gradient(180deg,#779fc5 0%,#4e79a4 50%,#355d83 100%);
+ border-color:#6d94b9;color:#fff;
+}
+:root[data-theme="dark"] button.s,
+:root[data-theme="dark"] .th{
+ background:linear-gradient(180deg,#2b4058 0%,#1d3046 100%);
+ border-color:#405b78;color:#e0ebf7;
+}
+:root[data-theme="dark"] th{background:#21364d;color:#b9cadd}
+:root[data-theme="dark"] .sale-stock-info .valor{
+ background:#213b57;border-color:#3e6288;color:#e4effb;
+}
+@media(max-width:620px){
+ main{padding-top:16px}
+ body{background-attachment:scroll}
+}
+
+
+
+/* ===== Ajuste de transparencia y contraste al pasar el cursor ===== */
+/* Las etiquetas de estado (Subir, Puede bajar, Anulada, etc.) quedan sin relleno. */
+.tag{
+ background:transparent !important;
+}
+/* En escritorio, los botones de acciones y registros invierten sus colores al pasar el cursor. */
+@media (hover:hover) and (pointer:fine){
+ button.s:hover,
+ .btns button.s:hover{
+  background:linear-gradient(180deg,#c8e6ff 0%,#a9d7ff 100%) !important;
+  color:#102033 !important;
+  border-color:#78b9ed !important;
+  box-shadow:0 4px 12px rgba(91,166,224,.28),inset 0 1px 0 rgba(255,255,255,.9) !important;
+  transform:translateY(-1px);
+ }
+ :root:not([data-theme="dark"]) button.s:hover,
+ :root:not([data-theme="dark"]) .btns button.s:hover{
+  background:linear-gradient(180deg,#315f8d 0%,#244b73 100%) !important;
+  color:#fff !important;
+  border-color:#244b73 !important;
+  box-shadow:0 4px 12px rgba(36,75,115,.25) !important;
+ }
+ button.b:hover{
+  background:linear-gradient(180deg,#c8e6ff 0%,#a9d7ff 100%) !important;
+  color:#102033 !important;
+  border-color:#78b9ed !important;
+  box-shadow:0 4px 12px rgba(91,166,224,.28) !important;
+  transform:translateY(-1px);
+ }
+}
+
+
+
+/* ===== Paleta final de títulos y fondos simétricos ===== */
+/* Tema claro: azul eléctrico ligeramente más profundo en ambos extremos y blanco al centro. */
+:root:not([data-theme="dark"]) body{
+ background:linear-gradient(90deg,#c4dcfb 0%,#eaf2fc 24%,#ffffff 50%,#eaf2fc 76%,#c4dcfb 100%) !important;
+ background-attachment:fixed !important;
+}
+/* Tema oscuro: azul marino en ambos extremos y violeta-fucsia discreto en el centro. */
+:root[data-theme="dark"] body{
+ background:linear-gradient(90deg,#101c2b 0%,#142238 25%,#30213f 50%,#142238 75%,#101c2b 100%) !important;
+ background-attachment:fixed !important;
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]):not([data-theme="dark"]) body{
+  background:linear-gradient(90deg,#101c2b 0%,#142238 25%,#30213f 50%,#142238 75%,#101c2b 100%) !important;
+  background-attachment:fixed !important;
+ }
+}
+/* Franja de títulos de los cuadros. */
+.card > h2{
+ background:linear-gradient(110deg,#1557c0 0%,#2169df 100%);
+ color:#fff !important;
+ border-radius:10px;
+ padding:11px 14px;
+ margin:0 0 14px;
+ box-shadow:0 4px 12px rgba(21,87,192,.20);
+}
+:root[data-theme="dark"] .card > h2{
+ background:linear-gradient(110deg,#c026d3 0%,#e13cbd 100%);
+ color:#fff !important;
+ box-shadow:0 4px 14px rgba(207,53,204,.24);
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]):not([data-theme="dark"]) .card > h2{
+  background:linear-gradient(110deg,#c026d3 0%,#e13cbd 100%);
+  color:#fff !important;
+  box-shadow:0 4px 14px rgba(207,53,204,.24);
+ }
+}
+
+
+
+/* ===== Refinamiento moderno del fondo oscuro: azul lateral y centro violeta-fucsia ===== */
+/* El tema claro se mantiene intacto; todos los cambios de este bloque son exclusivos del tema oscuro. */
+:root[data-theme="dark"] body{
+ background:
+  radial-gradient(ellipse 88% 125% at 50% 50%,rgba(210,48,198,.58) 0%,rgba(157,54,183,.43) 30%,rgba(76,57,126,.22) 58%,rgba(16,28,43,0) 100%),
+  linear-gradient(90deg,#0b1929 0%,#12243b 20%,#20334f 50%,#12243b 80%,#0b1929 100%) !important;
+ background-attachment:fixed !important;
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]):not([data-theme="dark"]) body{
+  background:
+   radial-gradient(ellipse 88% 125% at 50% 50%,rgba(210,48,198,.58) 0%,rgba(157,54,183,.43) 30%,rgba(76,57,126,.22) 58%,rgba(16,28,43,0) 100%),
+   linear-gradient(90deg,#0b1929 0%,#12243b 20%,#20334f 50%,#12243b 80%,#0b1929 100%) !important;
+  background-attachment:fixed !important;
+ }
+}
+
+/* Admin: mantener destacado solo el encabezado de Publicar en GitHub. */
+.card > h2.clk{
+ background:transparent !important;
+ color:var(--tx) !important;
+ border:0 !important;
+ box-shadow:none !important;
+ padding:0 !important;
+ border-radius:0 !important;
+}
+
+
+/* Admin: solo «Publicar en GitHub» conserva su franja de color.
+   Los encabezados desplegables (Usuarios, Datos del negocio, Líneas, etc.) quedan transparentes. */
+#v .card > h2.clk{
+ background:transparent !important;
+ background-image:none !important;
+ background-color:transparent !important;
+ color:var(--tx) !important;
+ border:0 !important;
+ box-shadow:none !important;
+ text-shadow:none !important;
+ padding:0 0 8px !important;
+ border-radius:0 !important;
+}
+
+
+/* Subtítulo de «Revisar precios»: legible y visualmente secundario en ambos temas. */
+.card h2 span.mu{
+ display:inline-block;
+ vertical-align:middle;
+ margin-left:5px;
+ padding:3px 8px;
+ border-radius:6px;
+ background:rgba(255,255,255,.92) !important;
+ color:#35445b !important;
+ font-size:.72em !important;
+ font-weight:500 !important;
+ line-height:1.35;
+ box-shadow:inset 0 0 0 1px rgba(31,52,78,.12);
+}
+
+
+/* ===== Tema oscuro: sustituir acentos violeta-fucsia por verde esmeralda ===== */
+:root[data-theme="dark"] body{
+ background:
+  radial-gradient(ellipse 88% 125% at 50% 50%,rgba(16,185,129,.48) 0%,rgba(5,150,105,.34) 30%,rgba(16,85,75,.18) 58%,rgba(16,28,43,0) 100%),
+  linear-gradient(90deg,#0b1929 0%,#12243b 20%,#20334f 50%,#12243b 80%,#0b1929 100%) !important;
+ background-attachment:fixed !important;
+}
+:root[data-theme="dark"] .card > h2{
+ background:linear-gradient(105deg,#047857 0%,#059669 52%,#10b981 100%) !important;
+ color:#fff !important;
+ border:1px solid rgba(255,255,255,.15);
+ box-shadow:0 7px 20px rgba(5,150,105,.24),inset 0 1px 0 rgba(255,255,255,.18);
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]):not([data-theme="dark"]) body{
+  background:
+   radial-gradient(ellipse 88% 125% at 50% 50%,rgba(16,185,129,.48) 0%,rgba(5,150,105,.34) 30%,rgba(16,85,75,.18) 58%,rgba(16,28,43,0) 100%),
+   linear-gradient(90deg,#0b1929 0%,#12243b 20%,#20334f 50%,#12243b 80%,#0b1929 100%) !important;
+  background-attachment:fixed !important;
+ }
+ :root:not([data-theme="light"]):not([data-theme="dark"]) .card > h2{
+  background:linear-gradient(105deg,#047857 0%,#059669 52%,#10b981 100%) !important;
+  color:#fff !important;
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 7px 20px rgba(5,150,105,.24),inset 0 1px 0 rgba(255,255,255,.18);
+ }
+}
+
+
+/* Ajuste solicitado: fondo oscuro más azul eléctrico, conservando profundidad. */
+:root[data-theme="dark"] body{
+ background:
+  radial-gradient(ellipse 88% 125% at 50% 50%,rgba(25,112,190,.43) 0%,rgba(25,91,157,.30) 32%,rgba(24,58,103,.16) 62%,rgba(16,28,43,0) 100%),
+  linear-gradient(90deg,#091a2d 0%,#102944 22%,#183657 50%,#102944 78%,#091a2d 100%) !important;
+ background-attachment:fixed !important;
+}
+/* En cuentas por cobrar, centrar los montos en la columna disponible y separar las acciones. */
+#v .card > div[style*="border-top:1px solid var(--bd)"]{
+ display:grid !important;
+ grid-template-columns:minmax(0,1fr) minmax(150px,1fr) auto !important;
+ align-items:center !important;
+ column-gap:18px !important;
+}
+#v .card > div[style*="border-top:1px solid var(--bd)"] > div:nth-child(2){
+ justify-self:center !important;
+ text-align:center !important;
+}
+#v .card > div[style*="border-top:1px solid var(--bd)"] > div:nth-child(3){
+ justify-self:end !important;
+}
+@media(max-width:560px){
+ #v .card > div[style*="border-top:1px solid var(--bd)"]{
+  grid-template-columns:minmax(0,1fr) auto !important;
+  row-gap:8px !important;
+ }
+ #v .card > div[style*="border-top:1px solid var(--bd)"] > div:first-child{
+  grid-column:1 !important;
+ }
+ #v .card > div[style*="border-top:1px solid var(--bd)"] > div:nth-child(2){
+  grid-column:1 !important;
+  grid-row:2 !important;
+  justify-self:start !important;
+  text-align:left !important;
+ }
+ #v .card > div[style*="border-top:1px solid var(--bd)"] > div:nth-child(3){
+  grid-column:2 !important;
+  grid-row:1 / span 2 !important;
+ }
+}
+
+
+/* Restaurar el fondo anterior del tema oscuro, previo al último ajuste azul. */
+:root[data-theme="dark"] body{
+ background:
+  radial-gradient(ellipse 88% 125% at 50% 50%,rgba(16,185,129,.48) 0%,rgba(5,150,105,.34) 30%,rgba(16,85,75,.18) 58%,rgba(16,28,43,0) 100%),
+  linear-gradient(90deg,#0b1929 0%,#12243b 20%,#20334f 50%,#12243b 80%,#0b1929 100%) !important;
+ background-attachment:fixed !important;
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]):not([data-theme="dark"]) body{
+  background:
+   radial-gradient(ellipse 88% 125% at 50% 50%,rgba(16,185,129,.48) 0%,rgba(5,150,105,.34) 30%,rgba(16,85,75,.18) 58%,rgba(16,28,43,0) 100%),
+   linear-gradient(90deg,#0b1929 0%,#12243b 20%,#20334f 50%,#12243b 80%,#0b1929 100%) !important;
+  background-attachment:fixed !important;
+ }
+}
+
+
+/* Restaurar el fondo azul eléctrico solicitado para el tema oscuro. */
+:root[data-theme="dark"] body{
+ background:
+  radial-gradient(ellipse 88% 125% at 50% 50%,rgba(25,112,190,.43) 0%,rgba(25,91,157,.30) 32%,rgba(24,58,103,.16) 62%,rgba(16,28,43,0) 100%),
+  linear-gradient(90deg,#091a2d 0%,#102944 22%,#183657 50%,#102944 78%,#091a2d 100%) !important;
+ background-attachment:fixed !important;
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]):not([data-theme="dark"]) body{
+  background:
+   radial-gradient(ellipse 88% 125% at 50% 50%,rgba(25,112,190,.43) 0%,rgba(25,91,157,.30) 32%,rgba(24,58,103,.16) 62%,rgba(16,28,43,0) 100%),
+   linear-gradient(90deg,#091a2d 0%,#102944 22%,#183657 50%,#102944 78%,#091a2d 100%) !important;
+  background-attachment:fixed !important;
+ }
+}
+
 </style>
 </head>
 <body>
