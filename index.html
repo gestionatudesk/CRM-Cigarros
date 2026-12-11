@@ -280,6 +280,14 @@ th{background:#edf3fa;color:#536a83}
  body{background-attachment:scroll}
 }
 
+/* Tesorería: dos columnas en teléfonos; escritorio conserva su distribución. */
+@media(max-width:620px){
+ .g5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;justify-content:stretch}
+ .g5>.stat{min-width:0;width:auto;flex:initial;padding:12px 9px}
+ .g5>.stat b{font-size:clamp(17px,4.6vw,21px);overflow-wrap:anywhere}
+ .g5>.stat span{font-size:11px;line-height:1.3;display:block}
+}
+
 
 
 /* ===== Ajuste de transparencia y contraste al pasar el cursor ===== */
