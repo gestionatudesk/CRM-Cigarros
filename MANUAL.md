@@ -2,6 +2,13 @@
 
 Guía para usar la página día a día. Se explica en el orden en que normalmente se trabaja.
 
+## Novedades de la versión 1.1.4
+
+- En el Resumen, la tabla de días de mora incorpora el flujo de caja promedio del cliente. Los días de mora entre 7 y 14 se resaltan en amarillo en el tema claro y naranja en el tema oscuro; al superar 15 días se muestran en rojo.
+- Un cliente cuyo flujo de caja promedio sea de 14 días o más se considera de riesgo financiero. Su ficha muestra una advertencia y, al intentar una venta fiada, el sistema pide confirmación antes de registrarla. Las ventas de contado no activan esta confirmación.
+- En el historial de ventas de la ficha del cliente, los balances en cero se muestran con un guion.
+- En Deudores se retiró el cuadro de clientes al corriente; la sección muestra únicamente clientes con deudas pendientes.
+
 ## Novedades de la versión 1.1.3
 
 - En Clientes, **Ver registro** abre una ficha con indicadores de compra, balance, frecuencia, tiempo promedio de pago, productos más comprados y productos sin recompra durante más de 30 días.
