@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-11T13:38:46.910Z",
-  "pub": "2026-12-11T13:38:46.910Z",
+  "exportado": "2026-12-11T16:10:43.059Z",
+  "pub": "2026-12-11T16:10:43.059Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -2235,6 +2235,38 @@
       "anuF": "2026-12-11T08:00:17.759Z",
       "anuladoPor": "Administrador",
       "anuladoPorUsuario": "administrador"
+    },
+    {
+      "id": "mxj6mxk77tyj",
+      "cod": "V000062",
+      "f": "2026-12-11T16:10:31.804Z",
+      "cid": "mwb7w3kf1b6x",
+      "cn": "Zulay EDF 3",
+      "items": [
+        {
+          "pid": "mwapl6pmws6z",
+          "n": "consul",
+          "pres": "u",
+          "q": 12,
+          "units": 12,
+          "pr": 120,
+          "pn": 120,
+          "dc": 0,
+          "iva": false,
+          "cb": 771.3419999999998
+        }
+      ],
+      "total": 1440,
+      "cb": 771.3419999999998,
+      "cr": true,
+      "pay": [],
+      "to": 939.32,
+      "tb": 1087.53,
+      "tv": 1013.425,
+      "anu": false,
+      "registradoPor": "Ventas",
+      "registradoPorUsuario": "ventas",
+      "u": 1797005432169
     }
   ],
   "cli": [
