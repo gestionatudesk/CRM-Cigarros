@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-09T21:46:43.462Z",
-  "pub": "2026-12-09T21:46:43.462Z",
+  "exportado": "2026-12-11T13:38:46.910Z",
+  "pub": "2026-12-11T13:38:46.910Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -60,7 +60,8 @@
     "mxap26mo2y65",
     "mxdzc2nh00ha",
     "mxe23phr7zjo",
-    "mwione6d3x73"
+    "mwione6d3x73",
+    "mxip48zfcce9"
   ],
   "alias": {
     "mway0iee4nbs": "mwapl6pmws6z",
@@ -2148,12 +2149,92 @@
       "total": 240,
       "cb": 128.55699999999996,
       "cr": true,
-      "pay": [],
+      "pay": [
+        {
+          "f": "2026-12-11T08:01:51.002Z",
+          "m": 80,
+          "t": "efb",
+          "mon": "BS",
+          "mo": 80,
+          "tc": 1013.425,
+          "rid": "mxip6h7fsc3e",
+          "rcod": "P000001",
+          "completa": false
+        }
+      ],
       "to": 936.35,
       "tb": 1075.06,
       "tv": 1005.7049999999999,
       "anu": false,
-      "u": 1796760696231
+      "u": 1796976111005
+    },
+    {
+      "id": "mxinndvzq1bv",
+      "cod": "V000060",
+      "f": "2026-12-11T07:19:00.162Z",
+      "cid": "mwb435dp5cql",
+      "cn": "carlos tocayo",
+      "items": [
+        {
+          "pid": "mwapl6pmws6z",
+          "n": "consul",
+          "pres": "c",
+          "q": 1,
+          "units": 20,
+          "pr": 2400,
+          "pn": 2400,
+          "dc": 0,
+          "iva": false,
+          "cb": 1285.5699999999997
+        }
+      ],
+      "total": 2400,
+      "cb": 1285.5699999999997,
+      "cr": true,
+      "pay": [],
+      "to": 936.96,
+      "tb": 1094.51,
+      "tv": 1015.735,
+      "anu": false,
+      "registradoPor": "Administrador",
+      "registradoPorUsuario": "administrador",
+      "u": 1796973540624
+    },
+    {
+      "id": "mxip48xz6pdf",
+      "cod": "V000061",
+      "f": "2026-12-11T08:00:06.236Z",
+      "cid": "mwb42qw2xdqr",
+      "cn": "nerza",
+      "items": [
+        {
+          "pid": "mwapl6r5dfhs",
+          "n": "lucky cosmic",
+          "pres": "u",
+          "q": 1,
+          "units": 1,
+          "pr": 250,
+          "pn": 250,
+          "dc": 0,
+          "iva": false,
+          "cb": 139.65304
+        }
+      ],
+      "total": 250,
+      "cb": 139.65304,
+      "cr": true,
+      "pay": [],
+      "to": 939.32,
+      "tb": 1087.53,
+      "tv": 1013.425,
+      "anu": true,
+      "registradoPor": "Administrador",
+      "registradoPorUsuario": "administrador",
+      "u": 1796976017759,
+      "anuMotivo": "Prueba",
+      "anuF": "2026-12-11T08:00:17.759Z",
+      "anuladoPor": "Administrador",
+      "anuladoPorUsuario": "administrador"
     }
   ],
   "cli": [
