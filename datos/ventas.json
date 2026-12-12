@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-11T22:33:14.641Z",
-  "pub": "2026-12-11T22:33:14.641Z",
+  "exportado": "2026-12-12T16:17:23.819Z",
+  "pub": "2026-12-12T16:17:23.819Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -2161,13 +2161,24 @@
           "rid": "mxip6h7fsc3e",
           "rcod": "P000001",
           "completa": false
+        },
+        {
+          "f": "2026-12-12T00:17:33.837Z",
+          "m": 160,
+          "t": "efb",
+          "mon": "BS",
+          "mo": 160,
+          "tc": 1013.425,
+          "rid": "mxjo195azn5i",
+          "rcod": "P000002",
+          "completa": true
         }
       ],
       "to": 936.35,
       "tb": 1075.06,
       "tv": 1005.7049999999999,
       "anu": false,
-      "u": 1796976111005
+      "u": 1797034653839
     },
     {
       "id": "mxinndvzq1bv",
@@ -2296,14 +2307,70 @@
       "total": 240,
       "cb": 128.55699999999996,
       "cr": true,
-      "pay": [],
+      "pay": [
+        {
+          "f": "2026-12-12T00:17:33.837Z",
+          "m": 240,
+          "t": "efb",
+          "mon": "BS",
+          "mo": 240,
+          "tc": 1013.425,
+          "rid": "mxjo195azn5i",
+          "rcod": "P000002",
+          "completa": true
+        }
+      ],
       "to": 939.32,
       "tb": 1087.53,
       "tv": 1013.425,
       "anu": false,
       "registradoPor": "Administrador",
       "registradoPorUsuario": "administrador",
-      "u": 1797028385310
+      "u": 1797034653872
+    },
+    {
+      "id": "mxjo0wbpiis8",
+      "cod": "V000064",
+      "f": "2026-12-12T00:17:15.921Z",
+      "cid": "mwb7w3kf1b6x",
+      "cn": "Zulay EDF 3",
+      "items": [
+        {
+          "pid": "mwapl6pmws6z",
+          "n": "consul",
+          "pres": "u",
+          "q": 2,
+          "units": 2,
+          "pr": 120,
+          "pn": 120,
+          "dc": 0,
+          "iva": false,
+          "cb": 128.55699999999996
+        }
+      ],
+      "total": 240,
+      "cb": 128.55699999999996,
+      "cr": true,
+      "pay": [
+        {
+          "f": "2026-12-12T00:17:33.837Z",
+          "m": 108,
+          "t": "efb",
+          "mon": "BS",
+          "mo": 108,
+          "tc": 1013.425,
+          "rid": "mxjo195azn5i",
+          "rcod": "P000002",
+          "completa": false
+        }
+      ],
+      "to": 939.32,
+      "tb": 1087.53,
+      "tv": 1013.425,
+      "anu": false,
+      "registradoPor": "Carlos",
+      "registradoPorUsuario": "administrador",
+      "u": 1797034653887
     }
   ],
   "cli": [
