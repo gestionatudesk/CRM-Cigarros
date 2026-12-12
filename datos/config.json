@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-11T22:33:14.641Z",
-  "pub": "2026-12-11T22:33:14.641Z",
+  "exportado": "2026-12-12T16:17:23.819Z",
+  "pub": "2026-12-12T16:17:23.819Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -345,6 +345,28 @@
       "dir": "Ciudad mariche",
       "tel": "04241875284",
       "u": 1795909763658
+    },
+    {
+      "id": "users",
+      "list": [
+        {
+          "u": "administrador",
+          "n": "Carlos",
+          "role": "admin",
+          "h": "883a2966d5840bb708b218481a8d43381832e5c322b29ac66eba12278e498643",
+          "pw": "Administrador123.",
+          "on": true
+        },
+        {
+          "u": "ventas",
+          "n": "Viviana",
+          "role": "ventas",
+          "h": "1b9cd45d56065e4f443c791506ef867cc60e0e8b467b631a421ba8f128595b37",
+          "pw": "123456789",
+          "on": true
+        }
+      ],
+      "u": 1797028632852
     }
   ]
 }
