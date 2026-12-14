@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-14T12:21:51.464Z",
-  "pub": "2026-12-14T12:21:51.464Z",
+  "exportado": "2026-12-14T12:28:44.827Z",
+  "pub": "2026-12-14T12:28:44.827Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -80,7 +80,7 @@
   "prod": [
     {
       "id": "mwapl6pmws6z",
-      "n": "consul",
+      "n": "Consul",
       "sz": "grande",
       "upc": 20,
       "cpb": 10,
@@ -89,16 +89,16 @@
       "pm": 120,
       "min": 1.2,
       "on": true,
+      "iva": false,
       "lin": "TABACOS Y SUCEDANEOS",
       "sub": "CIGARRILLOS",
       "mar": "CONSUL",
       "tip": "CIGARROS",
-      "u": 1795760693872,
-      "iva": false
+      "u": 1796838779519
     },
     {
       "id": "mwapl6ptqdrd",
-      "n": "belmont",
+      "n": "Belmont Grande",
       "sz": "grande",
       "upc": 20,
       "cpb": 10,
@@ -107,16 +107,16 @@
       "pm": 200,
       "min": 1.25,
       "on": true,
+      "iva": false,
       "lin": "TABACOS Y SUCEDANEOS",
       "sub": "CIGARRILLOS",
       "mar": "BELMONT",
       "tip": "CIGARROS",
-      "u": 1796389228466,
-      "iva": false
+      "u": 1796838763727
     },
     {
       "id": "mwapl6qbekdq",
-      "n": "universal",
+      "n": "Universal",
       "sz": "grande",
       "upc": 20,
       "cpb": 10,
@@ -125,16 +125,16 @@
       "pm": 140,
       "min": 1.2,
       "on": true,
+      "iva": false,
       "lin": "TABACOS Y SUCEDANEOS",
       "sub": "CIGARRILLOS",
       "mar": "UNIVERSAL",
       "tip": "CIGARROS",
-      "u": 1795760759966,
-      "iva": false
+      "u": 1796838827851
     },
     {
       "id": "mwapl6qj7ahc",
-      "n": "lucky red",
+      "n": "Lucky Red",
       "sz": "grande",
       "upc": 20,
       "cpb": 10,
@@ -143,16 +143,16 @@
       "pm": 200,
       "min": 1.2,
       "on": true,
+      "iva": false,
       "lin": "TABACOS Y SUCEDANEOS",
       "sub": "CIGARRILLOS",
       "mar": "LUCKY",
       "tip": "CIGARROS",
-      "u": 1795760734109,
-      "iva": false
+      "u": 1796838806345
     },
     {
       "id": "mwapl6qs9qeo",
-      "n": "lucky nova",
+      "n": "Lucky Nova",
       "sz": "grande",
       "upc": 20,
       "cpb": 10,
@@ -161,16 +161,16 @@
       "pm": 250,
       "min": 1.2,
       "on": true,
+      "iva": false,
       "lin": "TABACOS Y SUCEDANEOS",
       "sub": "CIGARRILLOS",
       "mar": "LUCKY",
       "tip": "CIGARROS",
-      "u": 1796650488496,
-      "iva": false
+      "u": 1796838797335
     },
     {
       "id": "mwapl6r5dfhs",
-      "n": "lucky cosmic",
+      "n": "Lucky Cosmic",
       "sz": "grande",
       "upc": 20,
       "cpb": 10,
@@ -179,16 +179,16 @@
       "pm": 250,
       "min": 1.2,
       "on": true,
+      "iva": false,
       "lin": "TABACOS Y SUCEDANEOS",
       "sub": "CIGARRILLOS",
       "mar": "LUCKY",
       "tip": "CIGARROS",
-      "u": 1795760707780,
-      "iva": false
+      "u": 1796838788471
     },
     {
       "id": "mwapl6rgrsoe",
-      "n": "viceroy",
+      "n": "Viceroy",
       "sz": "grande",
       "upc": 20,
       "cpb": 10,
@@ -197,16 +197,16 @@
       "pm": 110,
       "min": 0.5,
       "on": true,
+      "iva": false,
       "lin": "TABACOS Y SUCEDANEOS",
       "sub": "CIGARRILLOS",
       "mar": "VICEROY",
       "tip": "CIGARROS",
-      "u": 1795760813952,
-      "iva": false
+      "u": 1796838833379
     },
     {
       "id": "mwapl6rruhy5",
-      "n": "belmont pequeño",
+      "n": "Belmont Pequeño",
       "sz": "pequeño",
       "upc": 10,
       "cpb": 12,
@@ -215,16 +215,16 @@
       "pm": 200,
       "min": 0.5,
       "on": false,
+      "iva": false,
       "lin": "TABACOS Y SUCEDANEOS",
       "sub": "CIGARRILLOS",
       "mar": "BELMONT",
       "tip": "CIGARROS",
-      "u": 1795760671351,
-      "iva": false
+      "u": 1796838772385
     },
     {
       "id": "mwapl6s2o0kx",
-      "n": "pall mall",
+      "n": "Pall Mall",
       "sz": "grande",
       "upc": 20,
       "cpb": 10,
@@ -233,12 +233,12 @@
       "pm": 80,
       "min": 1.2,
       "on": true,
+      "iva": false,
       "lin": "TABACOS Y SUCEDANEOS",
       "sub": "CIGARRILLOS",
       "mar": "PALL MALL",
       "tip": "CIGARROS",
-      "u": 1795760748093,
-      "iva": false
+      "u": 1796838820319
     }
   ],
   "mov": [
