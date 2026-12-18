@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-14T12:28:44.827Z",
-  "pub": "2026-12-14T12:28:44.827Z",
+  "exportado": "2026-12-18T16:29:02.710Z",
+  "pub": "2026-12-18T16:29:02.710Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -62,7 +62,8 @@
     "mxe23phr7zjo",
     "mwione6d3x73",
     "mxip48zfcce9",
-    "mxj6mxmv1a8s"
+    "mxj6mxmv1a8s",
+    "mxshcke2foyw"
   ],
   "alias": {
     "mway0iee4nbs": "mwapl6pmws6z",
@@ -80,10 +81,20 @@
   "cfg": [
     {
       "id": "rates",
-      "oficial": 939.32,
-      "binance": 1087.37,
-      "fecha": "2026-12-14",
+      "oficial": 940.77,
+      "binance": 1076.04,
+      "fecha": "2026-12-18",
       "hist": [
+        {
+          "f": "2026-12-18",
+          "oficial": 940.77,
+          "binance": 1076.04
+        },
+        {
+          "f": "2026-12-16",
+          "oficial": 939.56,
+          "binance": 1061.21
+        },
         {
           "f": "2026-12-14",
           "oficial": 939.32,
@@ -325,7 +336,7 @@
           "binance": 1077.97
         }
       ],
-      "u": 1797248983228
+      "u": 1797610119349
     },
     {
       "id": "clas",
@@ -374,9 +385,17 @@
           "h": "1b9cd45d56065e4f443c791506ef867cc60e0e8b467b631a421ba8f128595b37",
           "pw": "123456789",
           "on": true
+        },
+        {
+          "u": "pruebas",
+          "n": "Pruebas",
+          "role": "admin",
+          "h": "98d7e898f0d589028186f6b615fa08267353aedf0ca75b048c0af205d9e87b25",
+          "pw": "pruebas",
+          "on": true
         }
       ],
-      "u": 1797028632852
+      "u": 1797515984569
     }
   ]
 }
