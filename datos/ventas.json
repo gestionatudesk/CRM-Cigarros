@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-14T12:28:44.827Z",
-  "pub": "2026-12-14T12:28:44.827Z",
+  "exportado": "2026-12-18T16:29:02.710Z",
+  "pub": "2026-12-18T16:29:02.710Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -62,7 +62,8 @@
     "mxe23phr7zjo",
     "mwione6d3x73",
     "mxip48zfcce9",
-    "mxj6mxmv1a8s"
+    "mxj6mxmv1a8s",
+    "mxshcke2foyw"
   ],
   "alias": {
     "mway0iee4nbs": "mwapl6pmws6z",
@@ -2374,6 +2375,17 @@
           "rid": "mxjo195azn5i",
           "rcod": "P000002",
           "completa": false
+        },
+        {
+          "f": "2026-12-15T01:46:46.861Z",
+          "m": 132,
+          "t": "pm",
+          "mon": "BS",
+          "mo": 132,
+          "tc": 1013.345,
+          "rid": "mxo1jjkd1ayn",
+          "rcod": "P000004",
+          "completa": true
         }
       ],
       "to": 939.32,
@@ -2382,7 +2394,191 @@
       "anu": false,
       "registradoPor": "Carlos",
       "registradoPorUsuario": "administrador",
-      "u": 1797034653887
+      "u": 1797299206866
+    },
+    {
+      "id": "mxo0aeqby2vn",
+      "cod": "V000065",
+      "f": "2026-12-15T01:11:40.829Z",
+      "cid": "mwb7w3kf1b6x",
+      "cn": "Zulay EDF 3",
+      "items": [
+        {
+          "pid": "mwapl6qs9qeo",
+          "n": "Lucky Nova",
+          "pres": "u",
+          "q": 2,
+          "units": 2,
+          "pr": 250,
+          "pn": 250,
+          "dc": 0,
+          "iva": false,
+          "cb": 0
+        }
+      ],
+      "total": 500,
+      "cb": 0,
+      "cr": true,
+      "pay": [
+        {
+          "f": "2026-12-15T01:46:46.861Z",
+          "m": 500,
+          "t": "pm",
+          "mon": "BS",
+          "mo": 500,
+          "tc": 1013.345,
+          "rid": "mxo1jjkd1ayn",
+          "rcod": "P000004",
+          "completa": true
+        }
+      ],
+      "to": 939.32,
+      "tb": 1087.37,
+      "tv": 1013.345,
+      "anu": false,
+      "registradoPor": "Carlos",
+      "registradoPorUsuario": "administrador",
+      "u": 1797299206907
+    },
+    {
+      "id": "mxpesu5404w6",
+      "cod": "V000066",
+      "f": "2026-12-16T00:45:41.497Z",
+      "cid": "mwb7w3kf1b6x",
+      "cn": "Zulay EDF 3",
+      "items": [
+        {
+          "pid": "mwapl6qs9qeo",
+          "n": "Lucky Nova",
+          "pres": "u",
+          "q": 2,
+          "units": 2,
+          "pr": 250,
+          "pn": 250,
+          "dc": 0,
+          "iva": false,
+          "cb": 0
+        }
+      ],
+      "total": 500,
+      "cb": 0,
+      "cr": false,
+      "pay": [],
+      "to": 939.32,
+      "tb": 1087.37,
+      "tv": 1013.345,
+      "anu": false,
+      "registradoPor": "Carlos",
+      "registradoPorUsuario": "administrador",
+      "pt": "efb",
+      "mon": "BS",
+      "mo": 500,
+      "tc": 1013.345,
+      "u": 1797381941657
+    },
+    {
+      "id": "mxpkpgf9q0up",
+      "cod": "V000067",
+      "f": "2026-12-16T03:31:01.165Z",
+      "cid": "mwcbgrjjghvk",
+      "cn": "Yuri planta EDF 1",
+      "items": [
+        {
+          "pid": "mwapl6s2o0kx",
+          "n": "Pall Mall",
+          "pres": "u",
+          "q": 10,
+          "units": 10,
+          "pr": 80,
+          "pn": 80,
+          "dc": 0,
+          "iva": false,
+          "cb": 377.2709948979591
+        }
+      ],
+      "total": 800,
+      "cb": 377.2709948979591,
+      "cr": false,
+      "pay": [],
+      "to": 939.56,
+      "tb": 1061.21,
+      "tv": 1000.385,
+      "anu": false,
+      "registradoPor": "Carlos",
+      "registradoPorUsuario": "administrador",
+      "pt": "pm",
+      "mon": "BS",
+      "mo": 800,
+      "tc": 1000.385,
+      "u": 1797391861606
+    },
+    {
+      "id": "mxqrw0efc723",
+      "cod": "V000068",
+      "f": "2026-12-16T23:39:50.464Z",
+      "cid": "mwb435dp5cql",
+      "cn": "carlos tocayo",
+      "items": [
+        {
+          "pid": "mwapl6pmws6z",
+          "n": "Consul",
+          "pres": "c",
+          "q": 1,
+          "units": 20,
+          "pr": 2400,
+          "pn": 2400,
+          "dc": 0,
+          "iva": false,
+          "cb": 1285.57
+        }
+      ],
+      "total": 2400,
+      "cb": 1285.57,
+      "cr": true,
+      "pay": [],
+      "to": 939.56,
+      "tb": 1061.21,
+      "tv": 1000.385,
+      "anu": false,
+      "registradoPor": "Carlos",
+      "registradoPorUsuario": "administrador",
+      "u": 1797464390919
+    },
+    {
+      "id": "mxshckc5w461",
+      "cod": "V000069",
+      "f": "2026-12-18T04:20:18.995Z",
+      "cid": "mwcbgrjjghvk",
+      "cn": "Yuri planta EDF 1",
+      "items": [
+        {
+          "pid": "mwapl6s2o0kx",
+          "n": "Pall Mall",
+          "pres": "u",
+          "q": 3,
+          "units": 3,
+          "pr": 80,
+          "pn": 80,
+          "dc": 0,
+          "iva": false,
+          "cb": 113.18129846938771
+        }
+      ],
+      "total": 240,
+      "cb": 113.18129846938771,
+      "cr": true,
+      "pay": [],
+      "to": 939.56,
+      "tb": 1061.21,
+      "tv": 1000.385,
+      "anu": true,
+      "registradoPor": "Carlos",
+      "registradoPorUsuario": "administrador",
+      "u": 1797571196896,
+      "anuMotivo": "Viviana no los entrego",
+      "anuF": "2026-12-18T05:19:56.891Z",
+      "anuladoPor": "Carlos",
+      "anuladoPorUsuario": "administrador"
     }
   ],
   "cli": [
@@ -2588,6 +2784,28 @@
       "src": "pm",
       "mon": "BS",
       "u": 1797248653827
+    },
+    {
+      "id": "mxnz6k7k0upm",
+      "f": "2026-12-15T00:40:41.936Z",
+      "m": 6080.07,
+      "c": "Gastos medicinas de esmeralda",
+      "src": "dol",
+      "mon": "USD",
+      "mo": 6,
+      "tc": 1013.345,
+      "u": 1797295241938
+    },
+    {
+      "id": "mxoyg3q3ixyz",
+      "f": "2026-12-15T17:07:53.691Z",
+      "m": 14156.429650000002,
+      "c": "Cambio de dinero a cuenta",
+      "src": "dol",
+      "mon": "USD",
+      "mo": 13.97,
+      "tc": 1013.345,
+      "u": 1797354473694
     }
   ],
   "repo": [
@@ -2686,6 +2904,37 @@
       "src": "pm",
       "mon": "BS",
       "u": 1797108392523
+    },
+    {
+      "id": "mxoyjbhsyj41",
+      "f": "2026-12-15T17:10:23.728Z",
+      "m": 20236.5,
+      "c": "Conversión del dinero en binance s cuenta",
+      "src": "pm",
+      "mon": "BS",
+      "u": 1797354623728
+    },
+    {
+      "id": "mxoyk55cbm5g",
+      "f": "2026-12-15T17:11:02.160Z",
+      "m": 1.013345,
+      "c": "Reposición",
+      "src": "dol",
+      "mon": "USD",
+      "mo": 0.001,
+      "tc": 1013.345,
+      "u": 1797354662160
+    },
+    {
+      "id": "mxoykhqrrlko",
+      "f": "2026-12-15T17:11:18.483Z",
+      "m": 3.040035,
+      "c": "Reposición",
+      "src": "dol",
+      "mon": "USD",
+      "mo": 0.003,
+      "tc": 1013.345,
+      "u": 1797354678483
     }
   ]
 }
