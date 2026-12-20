@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-20T16:44:38.016Z",
-  "pub": "2026-12-20T16:44:38.016Z",
+  "exportado": "2026-12-20T16:49:04.362Z",
+  "pub": "2026-12-20T16:49:04.362Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -63,7 +63,10 @@
     "mwione6d3x73",
     "mxip48zfcce9",
     "mxj6mxmv1a8s",
-    "mxshcke2foyw"
+    "mxshcke2foyw",
+    "mxt7bsdrbb8l",
+    "mxt7bscn4zf1",
+    "mxt7k38zwr6f"
   ],
   "alias": {
     "mway0iee4nbs": "mwapl6pmws6z",
@@ -1858,12 +1861,24 @@
       "total": 400,
       "cb": 188.63549744897955,
       "cr": true,
-      "pay": [],
+      "pay": [
+        {
+          "f": "2026-12-19T03:25:53.427Z",
+          "m": 400,
+          "t": "pm",
+          "mon": "BS",
+          "mo": 400,
+          "tc": 1008.405,
+          "rid": "mxtuuemrjcqv",
+          "rcod": "P000006",
+          "completa": true
+        }
+      ],
       "to": 935.48,
       "tb": 1082.61,
       "tv": 1009.045,
       "anu": false,
-      "u": 1796429776125
+      "u": 1797650753428
     },
     {
       "id": "mx9nyk7qffdw",
@@ -1964,12 +1979,24 @@
       "total": 800,
       "cb": 377.2709948979591,
       "cr": true,
-      "pay": [],
+      "pay": [
+        {
+          "f": "2026-12-19T03:25:53.427Z",
+          "m": 800,
+          "t": "pm",
+          "mon": "BS",
+          "mo": 800,
+          "tc": 1008.405,
+          "rid": "mxtuuemrjcqv",
+          "rcod": "P000006",
+          "completa": true
+        }
+      ],
       "to": 935.48,
       "tb": 1082.61,
       "tv": 1009.045,
       "anu": false,
-      "u": 1796432859681
+      "u": 1797650753468
     },
     {
       "id": "mxalpca3ovxj",
@@ -1993,12 +2020,24 @@
       "total": 1600,
       "cb": 754.5419897959182,
       "cr": true,
-      "pay": [],
+      "pay": [
+        {
+          "f": "2026-12-19T03:25:53.427Z",
+          "m": 1600,
+          "t": "pm",
+          "mon": "BS",
+          "mo": 1600,
+          "tc": 1008.405,
+          "rid": "mxtuuemrjcqv",
+          "rcod": "P000006",
+          "completa": true
+        }
+      ],
       "to": 935.48,
       "tb": 1082.61,
       "tv": 1009.045,
       "anu": false,
-      "u": 1796486543212
+      "u": 1797650753483
     },
     {
       "id": "mxch6ivcfdhg",
@@ -2033,13 +2072,24 @@
           "rid": "mxkscjocybyu",
           "rcod": "P000003",
           "completa": false
+        },
+        {
+          "f": "2026-12-19T02:07:01.390Z",
+          "m": 200,
+          "t": "pm",
+          "mon": "BS",
+          "mo": 200,
+          "tc": 1008.405,
+          "rid": "mxts0zdbin8v",
+          "rcod": "P000005",
+          "completa": true
         }
       ],
       "to": 935.48,
       "tb": 1080.67,
       "tv": 1008.075,
       "anu": false,
-      "u": 1797102365342
+      "u": 1797646021392
     },
     {
       "id": "mxcjjs3bip3l",
@@ -2134,12 +2184,24 @@
       "total": 240,
       "cb": 113.18129846938774,
       "cr": true,
-      "pay": [],
+      "pay": [
+        {
+          "f": "2026-12-19T03:25:53.427Z",
+          "m": 240,
+          "t": "pm",
+          "mon": "BS",
+          "mo": 240,
+          "tc": 1008.405,
+          "rid": "mxtuuemrjcqv",
+          "rcod": "P000006",
+          "completa": true
+        }
+      ],
       "to": 936.35,
       "tb": 1075.06,
       "tv": 1005.7049999999999,
       "anu": false,
-      "u": 1796691714024
+      "u": 1797650753497
     },
     {
       "id": "mxf4xe3qtyvs",
@@ -2216,14 +2278,26 @@
       "total": 2400,
       "cb": 1285.5699999999997,
       "cr": true,
-      "pay": [],
+      "pay": [
+        {
+          "f": "2026-12-19T02:07:01.390Z",
+          "m": 2400,
+          "t": "pm",
+          "mon": "BS",
+          "mo": 2400,
+          "tc": 1008.405,
+          "rid": "mxts0zdbin8v",
+          "rcod": "P000005",
+          "completa": true
+        }
+      ],
       "to": 936.96,
       "tb": 1094.51,
       "tv": 1015.735,
       "anu": false,
       "registradoPor": "Administrador",
       "registradoPorUsuario": "administrador",
-      "u": 1796973540624
+      "u": 1797646021428
     },
     {
       "id": "mxip48xz6pdf",
@@ -2535,14 +2609,26 @@
       "total": 2400,
       "cb": 1285.57,
       "cr": true,
-      "pay": [],
+      "pay": [
+        {
+          "f": "2026-12-19T02:07:01.390Z",
+          "m": 2400,
+          "t": "pm",
+          "mon": "BS",
+          "mo": 2400,
+          "tc": 1008.405,
+          "rid": "mxts0zdbin8v",
+          "rcod": "P000005",
+          "completa": true
+        }
+      ],
       "to": 939.56,
       "tb": 1061.21,
       "tv": 1000.385,
       "anu": false,
       "registradoPor": "Carlos",
       "registradoPorUsuario": "administrador",
-      "u": 1797464390919
+      "u": 1797646021445
     },
     {
       "id": "mxshckc5w461",
@@ -2607,10 +2693,82 @@
       "to": 940.77,
       "tb": 1076.04,
       "tv": 1008.405,
-      "anu": false,
+      "anu": true,
       "registradoPor": "Viviana",
       "registradoPorUsuario": "ventas",
-      "u": 1797611640878
+      "u": 1797785219756,
+      "anuMotivo": "Viviana puso el producto que no era",
+      "anuF": "2026-12-20T16:46:59.755Z",
+      "anuladoPor": "Maestro",
+      "anuladoPorUsuario": "maestro"
+    },
+    {
+      "id": "mxw2xx4jhe3a",
+      "cod": "V000071",
+      "f": "2026-12-20T16:48:06.317Z",
+      "cid": "mwb7w3kf1b6x",
+      "cn": "Zulay EDF 3",
+      "items": [
+        {
+          "pid": "mwapl6qs9qeo",
+          "n": "Lucky Nova",
+          "pres": "u",
+          "q": 2,
+          "units": 2,
+          "pr": 250,
+          "pn": 250,
+          "dc": 0,
+          "iva": false,
+          "cb": 0
+        }
+      ],
+      "total": 500,
+      "cb": 0,
+      "cr": true,
+      "pay": [],
+      "to": 940.77,
+      "tb": 1100.38,
+      "tv": 1020.575,
+      "anu": false,
+      "registradoPor": "Maestro",
+      "registradoPorUsuario": "maestro",
+      "u": 1797785286643
+    },
+    {
+      "id": "mxw2yni8sr20",
+      "cod": "V000072",
+      "f": "2026-12-20T16:48:40.646Z",
+      "cid": "mwb7w3kf1b6x",
+      "cn": "Zulay EDF 3",
+      "items": [
+        {
+          "pid": "mwapl6qs9qeo",
+          "n": "Lucky Nova",
+          "pres": "u",
+          "q": 2,
+          "units": 2,
+          "pr": 250,
+          "pn": 250,
+          "dc": 0,
+          "iva": false,
+          "cb": 0
+        }
+      ],
+      "total": 500,
+      "cb": 0,
+      "cr": false,
+      "pay": [],
+      "to": 940.77,
+      "tb": 1100.38,
+      "tv": 1020.575,
+      "anu": false,
+      "registradoPor": "Maestro",
+      "registradoPorUsuario": "maestro",
+      "pt": "efb",
+      "mon": "BS",
+      "mo": 500,
+      "tc": 1020.575,
+      "u": 1797785320832
     }
   ],
   "cli": [
@@ -2838,6 +2996,15 @@
       "mo": 13.97,
       "tc": 1013.345,
       "u": 1797354473694
+    },
+    {
+      "id": "mxult8otw2qn",
+      "f": "2026-12-19T16:00:48.701Z",
+      "m": 14097.35,
+      "c": "Pago de cashea",
+      "src": "pm",
+      "mon": "BS",
+      "u": 1797696048710
     }
   ],
   "repo": [
