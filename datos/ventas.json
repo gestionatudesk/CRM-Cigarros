@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-18T16:29:02.710Z",
-  "pub": "2026-12-18T16:29:02.710Z",
+  "exportado": "2026-12-20T16:44:38.016Z",
+  "pub": "2026-12-20T16:44:38.016Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -2579,6 +2579,38 @@
       "anuF": "2026-12-18T05:19:56.891Z",
       "anuladoPor": "Carlos",
       "anuladoPorUsuario": "administrador"
+    },
+    {
+      "id": "mxt7k3723722",
+      "cod": "V000070",
+      "f": "2026-12-18T16:33:59.522Z",
+      "cid": "mwb7w3kf1b6x",
+      "cn": "Zulay EDF 3",
+      "items": [
+        {
+          "pid": "mwapl6qj7ahc",
+          "n": "Lucky Red",
+          "pres": "u",
+          "q": 2,
+          "units": 2,
+          "pr": 200,
+          "pn": 200,
+          "dc": 0,
+          "iva": false,
+          "cb": 252.61900000000003
+        }
+      ],
+      "total": 400,
+      "cb": 252.61900000000003,
+      "cr": true,
+      "pay": [],
+      "to": 940.77,
+      "tb": 1076.04,
+      "tv": 1008.405,
+      "anu": false,
+      "registradoPor": "Viviana",
+      "registradoPorUsuario": "ventas",
+      "u": 1797611640878
     }
   ],
   "cli": [
