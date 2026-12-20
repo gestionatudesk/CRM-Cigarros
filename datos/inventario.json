@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-20T16:44:38.016Z",
-  "pub": "2026-12-20T16:44:38.016Z",
+  "exportado": "2026-12-20T16:49:04.362Z",
+  "pub": "2026-12-20T16:49:04.362Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -63,7 +63,10 @@
     "mwione6d3x73",
     "mxip48zfcce9",
     "mxj6mxmv1a8s",
-    "mxshcke2foyw"
+    "mxshcke2foyw",
+    "mxt7bsdrbb8l",
+    "mxt7bscn4zf1",
+    "mxt7k38zwr6f"
   ],
   "alias": {
     "mway0iee4nbs": "mwapl6pmws6z",
@@ -121,7 +124,7 @@
       "sz": "grande",
       "upc": 20,
       "cpb": 10,
-      "cu": 1.71,
+      "cu": 1.7,
       "mg": 1.4,
       "pm": 140,
       "min": 1.2,
@@ -131,7 +134,7 @@
       "sub": "CIGARRILLOS",
       "mar": "UNIVERSAL",
       "tip": "CIGARROS",
-      "u": 1797611253620
+      "u": 1797651067598
     },
     {
       "id": "mwapl6qj7ahc",
@@ -1104,23 +1107,32 @@
       "u": 1797464390993
     },
     {
-      "id": "mxt7bsdrbb8l",
+      "id": "mxtv151lu27a",
       "pid": "mwapl6qbekdq",
       "t": "c",
       "q": 100,
-      "cb": 8036.274105000001,
-      "f": "2026-12-18T16:27:33.007Z",
-      "ref": "mxt7bscn4zf1",
-      "u": 1797611253615
+      "cb": 7993.315,
+      "f": "2026-12-19T03:31:07.194Z",
+      "ref": "mxtv150l9zmc",
+      "u": 1797651067593
     },
     {
-      "id": "mxt7k38zwr6f",
-      "pid": "mwapl6qj7ahc",
+      "id": "mxw2xx5zkqr4",
+      "pid": "mwapl6qs9qeo",
       "t": "v",
       "q": -2,
-      "f": "2026-12-18T16:33:59.522Z",
-      "ref": "mxt7k3723722",
-      "u": 1797611640947
+      "f": "2026-12-20T16:48:06.317Z",
+      "ref": "mxw2xx4jhe3a",
+      "u": 1797785286695
+    },
+    {
+      "id": "mxw2ynj10gip",
+      "pid": "mwapl6qs9qeo",
+      "t": "v",
+      "q": -2,
+      "f": "2026-12-20T16:48:40.646Z",
+      "ref": "mxw2yni8sr20",
+      "u": 1797785320861
     }
   ],
   "compra": [
@@ -1193,34 +1205,29 @@
       "cod": "C000002"
     },
     {
-      "id": "mxt7bscn4zf1",
+      "id": "mxtv150l9zmc",
       "cod": "C000003",
       "cuPrev": 1.71,
-      "f": "2026-12-18T16:27:33.007Z",
+      "f": "2026-12-19T03:31:07.194Z",
       "fac": "0000286300",
       "prov": "Venejugos",
       "pid": "mwapl6qbekdq",
       "n": "Universal",
       "cajas": 5,
       "mon": "USD",
-      "costo": 1.71,
-      "tasa": 939.9151,
-      "tb": 8036.274105000001,
+      "costo": 1.7,
+      "tasa": 940.39,
+      "tb": 7993.315,
       "pg": [
         {
           "src": "pm",
           "m": 7993.98,
           "mon": "BS"
-        },
-        {
-          "src": "",
-          "m": 42.294105000001764,
-          "mon": "BS"
         }
       ],
       "registradoPor": "Carlos",
       "registradoPorUsuario": "administrador",
-      "u": 1797611253575
+      "u": 1797651067561
     }
   ]
 }
