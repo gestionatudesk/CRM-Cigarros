@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-22T15:48:06.284Z",
-  "pub": "2026-12-22T15:48:06.284Z",
+  "exportado": "2026-12-22T17:14:00.827Z",
+  "pub": "2026-12-22T17:14:00.827Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -70,7 +70,15 @@
     "mxyrzt98v5o6",
     "mxyrzt9qg2ed",
     "mxyrzt87mduv",
-    "mxyrzt9kgz52"
+    "mxyrzt9kgz52",
+    "mxywfhvry34i",
+    "mxywfhw72dtx",
+    "mxywfhuw7u72",
+    "mxywfhw2aqph",
+    "mxywt08pfu27",
+    "mxywt094mnos",
+    "mxywt07wnc5e",
+    "mxywt08zf3t9"
   ],
   "alias": {
     "mway0iee4nbs": "mwapl6pmws6z",
@@ -102,7 +110,7 @@
       "sub": "CIGARRILLOS",
       "mar": "CONSUL",
       "tip": "CIGARROS",
-      "u": 1797954468554
+      "u": 1797956479364
     },
     {
       "id": "mwapl6ptqdrd",
@@ -110,17 +118,17 @@
       "sz": "grande",
       "upc": 20,
       "cpb": 10,
-      "cu": 2.64,
+      "cu": 2.63,
       "mg": 1.4,
       "pm": 220,
-      "min": 1.25,
+      "min": 1,
       "on": true,
       "iva": false,
       "lin": "TABACOS Y SUCEDANEOS",
       "sub": "CIGARRILLOS",
       "mar": "BELMONT",
       "tip": "CIGARROS",
-      "u": 1797954468544
+      "u": 1797959227123
     },
     {
       "id": "mwapl6qbekdq",
@@ -1164,6 +1172,26 @@
       "f": "2026-12-22T01:57:33.906Z",
       "ref": "mxy20e2y3nta",
       "u": 1797904654708
+    },
+    {
+      "id": "mxywv69r5xha",
+      "pid": "mwapl6pmws6z",
+      "t": "c",
+      "q": 60,
+      "cb": 4035.905016,
+      "f": "2026-12-22T16:21:18.898Z",
+      "ref": "mxywv68zt0yu",
+      "u": 1797956479359
+    },
+    {
+      "id": "mxywv6a5j6r2",
+      "pid": "mwapl6ptqdrd",
+      "t": "c",
+      "q": 40,
+      "cb": 4948.4523039999995,
+      "f": "2026-12-22T16:21:18.898Z",
+      "ref": "mxywv6a15qec",
+      "u": 1797956479373
     }
   ],
   "compra": [
@@ -1259,6 +1287,76 @@
       "registradoPor": "Carlos",
       "registradoPorUsuario": "administrador",
       "u": 1797651067561
+    },
+    {
+      "id": "mxywv68zt0yu",
+      "cod": "C000004",
+      "cuPrev": 1.43,
+      "f": "2026-12-22T16:21:18.898Z",
+      "fem": "2026-12-18T12:00:00",
+      "fac": "0000286713",
+      "prov": "Venejugos",
+      "pid": "mwapl6pmws6z",
+      "n": "Consul",
+      "cajas": 3,
+      "mon": "USD",
+      "costo": 1.43,
+      "tasa": 940.7704,
+      "tb": 4035.905016,
+      "usdTotal": 4.29,
+      "pg": [
+        {
+          "src": "pm",
+          "m": 4068.9100209424078,
+          "mon": "BS"
+        }
+      ],
+      "registradoPor": "Maestro",
+      "registradoPorUsuario": "maestro",
+      "cr": true,
+      "dias": 7,
+      "pagada": true,
+      "u": 1797957182583,
+      "fp": "2026-12-22T16:33:02.577Z",
+      "tasaPago": 948.46,
+      "montoSugeridoBs": 9057.793000000001,
+      "pagadoPor": "Maestro",
+      "pagadoPorUsuario": "maestro"
+    },
+    {
+      "id": "mxywv6a15qec",
+      "cod": "C000005",
+      "cuPrev": 2.64,
+      "f": "2026-12-22T16:21:18.898Z",
+      "fem": "2026-12-18T12:00:00",
+      "fac": "0000286713",
+      "prov": "Venejugos",
+      "pid": "mwapl6ptqdrd",
+      "n": "Belmont Grande",
+      "cajas": 2,
+      "mon": "USD",
+      "costo": 2.63,
+      "tasa": 940.7704,
+      "tb": 4948.4523039999995,
+      "usdTotal": 5.26,
+      "pg": [
+        {
+          "src": "pm",
+          "m": 4988.919979057591,
+          "mon": "BS"
+        }
+      ],
+      "registradoPor": "Maestro",
+      "registradoPorUsuario": "maestro",
+      "cr": true,
+      "dias": 7,
+      "pagada": true,
+      "u": 1797957182651,
+      "fp": "2026-12-22T16:33:02.577Z",
+      "tasaPago": 948.46,
+      "montoSugeridoBs": 9057.793000000001,
+      "pagadoPor": "Maestro",
+      "pagadoPorUsuario": "maestro"
     }
   ]
 }
