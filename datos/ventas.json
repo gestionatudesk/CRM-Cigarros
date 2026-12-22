@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-20T16:49:04.362Z",
-  "pub": "2026-12-20T16:49:04.362Z",
+  "exportado": "2026-12-22T01:28:34.979Z",
+  "pub": "2026-12-22T01:28:34.979Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -2769,6 +2769,70 @@
       "mo": 500,
       "tc": 1020.575,
       "u": 1797785320832
+    },
+    {
+      "id": "mxy0x972dbw7",
+      "cod": "V000073",
+      "f": "2026-12-22T01:27:08.540Z",
+      "cid": "mwb7w3kf1b6x",
+      "cn": "Zulay EDF 3",
+      "items": [
+        {
+          "pid": "mwapl6qs9qeo",
+          "n": "Lucky Nova",
+          "pres": "u",
+          "q": 2,
+          "units": 2,
+          "pr": 250,
+          "pn": 250,
+          "dc": 0,
+          "iva": false,
+          "cb": 0
+        }
+      ],
+      "total": 500,
+      "cb": 0,
+      "cr": true,
+      "pay": [],
+      "to": 947.4,
+      "tb": 1094.36,
+      "tv": 1020.8799999999999,
+      "anu": false,
+      "registradoPor": "Maestro",
+      "registradoPorUsuario": "maestro",
+      "u": 1797902828750
+    },
+    {
+      "id": "mxy0xla7bdvp",
+      "cod": "V000074",
+      "f": "2026-12-22T01:27:24.183Z",
+      "cid": "mwb435dp5cql",
+      "cn": "carlos tocayo",
+      "items": [
+        {
+          "pid": "mwapl6qbekdq",
+          "n": "Universal",
+          "pres": "c",
+          "q": 1,
+          "units": 20,
+          "pr": 2800,
+          "pn": 2800,
+          "dc": 0,
+          "iva": false,
+          "cb": 1598.663
+        }
+      ],
+      "total": 2800,
+      "cb": 1598.663,
+      "cr": true,
+      "pay": [],
+      "to": 947.4,
+      "tb": 1094.36,
+      "tv": 1020.8799999999999,
+      "anu": false,
+      "registradoPor": "Maestro",
+      "registradoPorUsuario": "maestro",
+      "u": 1797902844415
     }
   ],
   "cli": [
@@ -3005,6 +3069,15 @@
       "src": "pm",
       "mon": "BS",
       "u": 1797696048710
+    },
+    {
+      "id": "mxy0ym9folde",
+      "f": "2026-12-22T01:28:12.338Z",
+      "m": 8,
+      "c": "Diferencia de efectivo",
+      "src": "efb",
+      "mon": "BS",
+      "u": 1797902892339
     }
   ],
   "repo": [
