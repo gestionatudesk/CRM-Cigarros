@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-22T15:23:11.949Z",
-  "pub": "2026-12-22T15:23:11.949Z",
+  "exportado": "2026-12-22T15:48:06.284Z",
+  "pub": "2026-12-22T15:48:06.284Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -66,7 +66,11 @@
     "mxshcke2foyw",
     "mxt7bsdrbb8l",
     "mxt7bscn4zf1",
-    "mxt7k38zwr6f"
+    "mxt7k38zwr6f",
+    "mxyrzt98v5o6",
+    "mxyrzt9qg2ed",
+    "mxyrzt87mduv",
+    "mxyrzt9kgz52"
   ],
   "alias": {
     "mway0iee4nbs": "mwapl6pmws6z",
@@ -98,7 +102,7 @@
       "sub": "CIGARRILLOS",
       "mar": "CONSUL",
       "tip": "CIGARROS",
-      "u": 1797948297714
+      "u": 1797954468554
     },
     {
       "id": "mwapl6ptqdrd",
@@ -106,7 +110,7 @@
       "sz": "grande",
       "upc": 20,
       "cpb": 10,
-      "cu": 2.63,
+      "cu": 2.64,
       "mg": 1.4,
       "pm": 220,
       "min": 1.25,
@@ -116,7 +120,7 @@
       "sub": "CIGARRILLOS",
       "mar": "BELMONT",
       "tip": "CIGARROS",
-      "u": 1797948297699
+      "u": 1797954468544
     },
     {
       "id": "mwapl6qbekdq",
@@ -1160,26 +1164,6 @@
       "f": "2026-12-22T01:57:33.906Z",
       "ref": "mxy20e2y3nta",
       "u": 1797904654708
-    },
-    {
-      "id": "mxyrzt98v5o6",
-      "pid": "mwapl6ptqdrd",
-      "t": "c",
-      "q": 40,
-      "cb": 4948.450199999999,
-      "f": "2026-12-22T14:04:57.111Z",
-      "ref": "mxyrzt87mduv",
-      "u": 1797948297693
-    },
-    {
-      "id": "mxyrzt9qg2ed",
-      "pid": "mwapl6pmws6z",
-      "t": "c",
-      "q": 60,
-      "cb": 4035.9033,
-      "f": "2026-12-22T14:04:57.111Z",
-      "ref": "mxyrzt9kgz52",
-      "u": 1797948297710
     }
   ],
   "compra": [
@@ -1275,68 +1259,6 @@
       "registradoPor": "Carlos",
       "registradoPorUsuario": "administrador",
       "u": 1797651067561
-    },
-    {
-      "id": "mxyrzt87mduv",
-      "cod": "C000004",
-      "cuPrev": 2.64,
-      "f": "2026-12-22T14:04:57.111Z",
-      "fac": "286713",
-      "prov": "Venejugos",
-      "pid": "mwapl6ptqdrd",
-      "n": "Belmont Grande",
-      "cajas": 2,
-      "mon": "USD",
-      "costo": 2.63,
-      "tasa": 940.77,
-      "tb": 4948.450199999999,
-      "pg": [
-        {
-          "src": "pm",
-          "m": 4948.453780104712,
-          "mon": "BS"
-        }
-      ],
-      "registradoPor": "Maestro",
-      "registradoPorUsuario": "maestro",
-      "cr": true,
-      "dias": 7,
-      "pagada": true,
-      "u": 1797951511405,
-      "fp": "2026-12-22T14:58:31.403Z",
-      "pagadoPor": "Maestro",
-      "pagadoPorUsuario": "maestro"
-    },
-    {
-      "id": "mxyrzt9kgz52",
-      "cod": "C000005",
-      "cuPrev": 1.43,
-      "f": "2026-12-22T14:04:57.111Z",
-      "fac": "286713",
-      "prov": "Venejugos",
-      "pid": "mwapl6pmws6z",
-      "n": "Consul",
-      "cajas": 3,
-      "mon": "USD",
-      "costo": 1.43,
-      "tasa": 940.77,
-      "tb": 4035.9033,
-      "pg": [
-        {
-          "src": "pm",
-          "m": 4035.9062198952884,
-          "mon": "BS"
-        }
-      ],
-      "registradoPor": "Maestro",
-      "registradoPorUsuario": "maestro",
-      "cr": true,
-      "dias": 7,
-      "pagada": true,
-      "u": 1797951511469,
-      "fp": "2026-12-22T14:58:31.403Z",
-      "pagadoPor": "Maestro",
-      "pagadoPorUsuario": "maestro"
     }
   ]
 }
