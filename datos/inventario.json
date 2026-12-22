@@ -1,6 +1,6 @@
 {
-  "exportado": "2026-12-20T16:49:04.362Z",
-  "pub": "2026-12-20T16:49:04.362Z",
+  "exportado": "2026-12-22T01:28:34.979Z",
+  "pub": "2026-12-22T01:28:34.979Z",
   "tomb": [
     "mwb9kip71c64",
     "mwcqs857mhlp",
@@ -108,7 +108,7 @@
       "cpb": 10,
       "cu": 2.64,
       "mg": 1.4,
-      "pm": 200,
+      "pm": 220,
       "min": 1.25,
       "on": true,
       "iva": false,
@@ -116,7 +116,7 @@
       "sub": "CIGARRILLOS",
       "mar": "BELMONT",
       "tip": "CIGARROS",
-      "u": 1796838763727
+      "u": 1797824156022
     },
     {
       "id": "mwapl6qbekdq",
@@ -181,14 +181,14 @@
       "cu": 3.04,
       "mg": 1.4,
       "pm": 250,
-      "min": 1.2,
+      "min": 0.2,
       "on": true,
       "iva": false,
       "lin": "TABACOS Y SUCEDANEOS",
       "sub": "CIGARRILLOS",
       "mar": "LUCKY",
       "tip": "CIGARROS",
-      "u": 1796838788471
+      "u": 1797824225753
     },
     {
       "id": "mwapl6rgrsoe",
@@ -1133,6 +1133,24 @@
       "f": "2026-12-20T16:48:40.646Z",
       "ref": "mxw2yni8sr20",
       "u": 1797785320861
+    },
+    {
+      "id": "mxy0x985pir7",
+      "pid": "mwapl6qs9qeo",
+      "t": "v",
+      "q": -2,
+      "f": "2026-12-22T01:27:08.540Z",
+      "ref": "mxy0x972dbw7",
+      "u": 1797902828789
+    },
+    {
+      "id": "mxy0xlap9ijp",
+      "pid": "mwapl6qbekdq",
+      "t": "v",
+      "q": -20,
+      "f": "2026-12-22T01:27:24.183Z",
+      "ref": "mxy0xla7bdvp",
+      "u": 1797902844433
     }
   ],
   "compra": [
