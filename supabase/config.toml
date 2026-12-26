@@ -1,0 +1,2 @@
+[functions.crm-sync]
+verify_jwt = false
