@@ -641,8 +641,9 @@ async function crmPull(){
     const deleted=new Set(S.tomb);
     for(const k of SYNC_KEYS){const local=(S[k]||[]).map(x=>{if(k==="cfg"&&x.id==="users"&&Array.isArray(x.list))return Object.assign({},x,{list:x.list.map(({pw,...u})=>u)});return x});
       const server=Array.isArray(remote[k])?remote[k]:[],serverMap=new Map(server.map(x=>[x.id,x]));
-      for(const x of local){if(!x||!x.id||deleted.has(x.id))continue;const r=serverMap.get(x.id);if(!r||Number(x.u||0)>Number(r.u||0))crmEnqueue("upsert",{collection:k,record:x})}
-      S[k]=mrg(server,local)}
+      for(const x of local){if(!x||!x.id||deleted.has(x.id))continue;if(!serverMap.has(x.id))crmEnqueue("upsert",{collection:k,record:x})}
+      const pending=new Set(crmReadQueue().filter(x=>x.action==="upsert"&&x.collection===k).map(x=>x.id));
+      S[k]=mrg(server,local.filter(x=>pending.has(x.id)))}
     limpiarBorrados();S.pub=snap.published_at||S.pub;lsSave();
     await crmRequest("merge_state",{tomb:S.tomb||[],alias:S.alias||{}});await crmFlush();if(curUser()&&before!==crmStateSignature())crmSafeRender();
   }catch(e){if(e.status===401){CRM_TOKEN="";try{localStorage.removeItem("crm-cloud-token")}catch(z){}}throw e}
