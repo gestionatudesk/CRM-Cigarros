@@ -284,24 +284,17 @@ El historial de ventas ya no tiene pestaña propia: está al final de **Vender**
 
 ## 11. Usar la página en varios dispositivos
 
-Los datos se guardan en el navegador de cada dispositivo, no en la nube. Para compartirlos se usa la **publicación en GitHub**:
+El CRM ahora sincroniza los datos automáticamente con el proyecto privado **CRM cigarros personal** de Supabase. No tienes que publicar cambios en GitHub.
 
-1. Entra a la pestaña **Admin**.
-2. Escribe el token de GitHub (solo la primera vez en cada dispositivo) y toca **Guardar y probar conexión**.
-3. Después de registrar ventas, compras o cambios, toca **Publicar cambios**.
-4. En el otro dispositivo, espera cerca de un minuto, abre la página (o recárgala) y verás lo publicado.
+- Inicia sesión en cada computadora o teléfono con tu usuario y clave habituales.
+- Cuando registras una venta, compra, abono, gasto o ajuste, el cambio se envía a Supabase automáticamente.
+- Los demás dispositivos conectados consultan cambios nuevos cada 5 segundos.
+- Al volver a abrir la página o recuperar la conexión, el CRM vuelve a consultar y actualizar los datos.
+- Si trabajas sin internet, los cambios se conservan en ese dispositivo como pendientes. Al recuperar internet, inicia sesión otra vez para enviarlos.
+- En **Admin** puedes consultar el estado de sincronización y tocar **Sincronizar ahora**.
+- No borres los datos del navegador ni desinstales la app mientras existan cambios pendientes.
 
-Cómo se combinan los datos:
-- **Sin duplicados:** al abrir la página o al publicar, los productos con el mismo nombre se unen en uno solo (se conserva el más antiguo y sus movimientos, compras y ventas pasan a ese producto) y los clientes con el mismo nombre también (si sus documentos no se contradicen). La página avisa cuántos registros unió. Si cargaste el conteo inicial en dos dispositivos, revisa el stock en **Movimientos** por si quedó contado dos veces. Además, los botones que guardan datos ignoran un segundo toque seguido, para no registrar dos veces lo mismo.
-- Al abrir la página se descargan los datos publicados y se unen con los del dispositivo.
-- Al publicar, primero se leen los datos de GitHub y se unen con los locales, para no borrar lo que registró el otro dispositivo.
-- Si el mismo registro se editó en dos dispositivos, se queda la versión editada más recientemente.
-
-Lo que debes tener presente:
-- **Si no publicas, el otro dispositivo no ve el cambio.** Cada persona que registre ventas debe tocar **Publicar cambios** al terminar.
-- **No es en tiempo real.** Los datos se actualizan al abrir la página.
-- Lo más seguro es que **un solo dispositivo registre a la vez** y que publique antes de que el otro empiece.
-- El token se guarda solo en el navegador donde lo escribiste; en cada dispositivo hay que ponerlo una vez.
+La base de datos identifica cada registro por su colección e ID. Esto evita que una misma venta o movimiento se cree dos veces durante una sincronización. Si dos dispositivos editan el mismo registro, se conserva la versión con la marca de actualización más reciente. Para operaciones críticas, evita editar simultáneamente el mismo registro desde dos equipos.
 
 ## 12. Instalar la página como app
 
@@ -332,7 +325,7 @@ Tus datos no se pierden al cambiar el archivo.
 ## 15. Problemas frecuentes
 
 **No veo en un dispositivo lo que registré en otro.**
-Revisa que el primer dispositivo haya tocado **Publicar cambios**. Después espera un minuto y recarga el segundo. Abre en el teléfono `datos/ventas.json` del sitio para confirmar si la venta ya está publicada.
+Confirma que ambos dispositivos tengan internet y que cada usuario haya iniciado sesión. En **Admin**, revisa el estado de sincronización y toca **Sincronizar ahora**. Si hay cambios pendientes, no borres los datos del navegador.
 
 **El costo promedio y el valor salen en 0.**
 Pasa cuando el stock se cargó sin costo. Los conteos iniciales se valoran con el costo del producto; revisa que ese costo no sea 0. Si el stock entra por mercancía nueva, registra una compra.
@@ -343,22 +336,18 @@ Puede ser falta de internet o que el servicio externo no esté disponible. Escri
 **El Excel o el PDF no se descarga.**
 Revisa tu internet. En iPhone con la app instalada, prueba desde Safari.
 
-**Aparece una X roja junto a los archivos de `datos` en GitHub.**
-Es el estado de la última comprobación de GitHub sobre esa confirmación, no un daño en el archivo. Si los datos se ven bien en la página, puedes ignorarla.
-
 **La página no muestra los cambios nuevos.**
 Recarga sin usar la memoria del navegador (Ctrl + F5 en computadora) o cierra del todo la app instalada y vuelve a abrirla.
 
 **Borré los datos del navegador.**
-Se pierde lo que no estaba publicado. Lo ya publicado se recupera al abrir la página. Por eso conviene publicar al final de cada jornada.
+Los cambios guardados en Supabase permanecen en la nube. Sin embargo, cualquier cambio que todavía esté pendiente en un dispositivo podría perderse si borras los datos de ese navegador antes de sincronizarlo.
 
 ## 16. Recomendaciones
 
-- Publica los cambios al terminar de registrar, sobre todo antes de que otra persona use la página.
+- Mantén internet activo cuando sea posible y revisa en **Admin** que no queden cambios pendientes.
 - Registra siempre las compras en **Compras** y no por ajustes, para que el costo promedio sea correcto.
 - Revisa los semáforos de precios cuando cambie la tasa o el costo de un producto.
-- Cuida el token de GitHub como una clave: si lo compartes por error, bórralo en GitHub y crea uno nuevo.
-- Si necesitas privacidad en las ventas y los fiados, considera un repositorio privado o una base de datos con inicio de sesión.
+- No compartas tus credenciales de acceso. La información operativa se almacena en Supabase y no debe volver a publicarse en archivos JSON públicos.
 
 ## 17. Inicio de sesión y usuarios
 
@@ -376,15 +365,15 @@ Al abrir la página aparece primero un cuadro para escribir **usuario y clave**.
 - **Cobranzas:** Deudores, Tesorería y Admin para publicar cambios.
 - **Almacén:** Inventario, Compras y Admin para publicar cambios.
 
-Todos los roles distintos del administrador ven en **Admin** solo la tarjeta de publicar. Al iniciar sesión, cada uno entra a la primera pestaña que le corresponde. De fábrica existen los usuarios **administrador** (rol Administrador) y **ventas** (rol Ventas).
+Los roles conservan sus permisos. En **Admin** los usuarios pueden consultar el estado de sincronización; las opciones de gestión siguen limitadas al administrador. Los usuarios existentes se mantienen.
 
 **Gestionar usuarios (solo el administrador).** Al final de **Admin** está la tarjeta **Usuarios**:
 - **Botón +:** crea un usuario nuevo. Se llenan el **nuevo usuario** (de 3 a 20 letras, números, punto, guion o guion bajo, sin espacios), la **nueva contraseña** (mínimo 4 caracteres) y el **rol**.
 - **Editar usuario:** cada fila tiene este botón, que abre una ventana para modificar el **nombre**, la **clave**, el **rol** y el **estatus** (activo o inactivo). Un usuario inactivo no puede entrar. Tu propio usuario no puede cambiar de rol ni desactivarse, y siempre debe quedar al menos un administrador activo.
 
-En el inicio de sesión y en la ventana de cambio de clave hay un ícono de **ojo** para ver u ocultar lo que escribes. En la tarjeta de usuarios, junto a la **clave actual**, hay un **ojo** para verla u ocultarla (la clave de un usuario aparece cuando inicia sesión o cuando el administrador la cambia en **Editar usuario**). Si alguien la olvida, el administrador usa **Editar usuario** para poner una nueva. Los cambios de usuarios y claves se sincronizan al tocar **Publicar cambios**.
+En el inicio de sesión y en la ventana de cambio de clave hay un ícono de **ojo** para ver u ocultar lo que escribes. La clave actual no se puede consultar: se conserva como un hash y no como texto legible. Si alguien la olvida, el administrador usa **Editar usuario** para establecer una nueva. Los cambios de usuarios y claves se sincronizan automáticamente.
 
-**Importante:** este acceso sirve para evitar usos casuales, pero no es seguridad fuerte. La página y los archivos publicados son públicos si el repositorio es público, así que alguien con conocimientos técnicos podría saltarse el acceso. Para proteger de verdad las ventas, usa un repositorio privado o un servicio con inicio de sesión real. Como el ojo necesita guardar las claves junto con los datos publicados, si el repositorio es público cualquiera podría leerlas en el archivo de configuración; por eso conviene un repositorio privado y no usar en esta página una clave que uses en otros sitios.
+**Importante:** el acceso a los datos de Supabase se realiza mediante una función del servidor que valida la sesión. No compartas usuarios ni claves. Las contraseñas no se muestran ni se guardan en texto plano.
 
 ## 18. Tema claro y oscuro
 
@@ -392,7 +381,7 @@ La página se abre con el tema que tenga tu dispositivo (claro u oscuro). En la 
 
 ## 19. Admin: usuarios y clasificaciones
 
-En **Admin**, la tarjeta **Publicar en GitHub** siempre está abierta. Las demás tarjetas (**Usuarios**, **Líneas**, **Sublíneas**, **Marcas** y **Tipos**) solo las ve el administrador y empiezan **contraídas**: toca el título para expandirlas y toca de nuevo el título para contraerlas.
+En **Admin**, la tarjeta **Sincronización automática** muestra el estado de conexión, la cantidad de cambios pendientes y el botón **Sincronizar ahora**. Las demás tarjetas (**Usuarios**, **Líneas**, **Sublíneas**, **Marcas** y **Tipos**) mantienen sus permisos habituales.
 
 Las tarjetas de clasificación listan cada opción con cuántos productos la usan:
 - **✏️ Renombrar:** cambia el nombre y actualiza todos los productos que la usan (sirve para corregir un error de escritura).
@@ -401,8 +390,6 @@ Las tarjetas de clasificación listan cada opción con cuántos productos la usa
 Las opciones nuevas se crean desde **Editar** un producto o al crear un producto en una compra.
 
 Además, la tarjeta **Datos del negocio (para facturas y cotizaciones)** guarda el nombre o razón social, el RIF, el teléfono y la dirección del negocio. Aparecen en el encabezado del recibo (JPG) y de la cotización (PDF).
-
-**Clave para publicar vencida.** Si el token de GitHub venció o dejó de ser válido, al publicar, probar la conexión o descargar los datos, la página muestra una alerta que dice que la clave para publicar cambios está vencida y que debes comunicarte con tu proveedor de servicio.
 
 ## 20. Históricos: últimos 30 días y rango de fechas
 
