@@ -550,6 +550,10 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const TABS=[["resumen","Resumen"],["vender","Vender"],["inv","Inventario"],["compras","Compras"],["clientes","Clientes"],["fiados","Deudores"],["tesoreria","Tesorería"],["tasas","Tasas"],["admin","Admin"]];
 const PL={u:"Unidad",c:"Caja",b:"Brazo"};
 const SEED=[["consul","grande",20,1.43,1.4,120],["belmont","grande",20,2.64,1.4,200],["universal","grande",20,1.71,1.4,140],["lucky red","grande",20,2.81,1.4,220],["lucky nova","grande",20,3.04,1.4,250],["lucky cosmic","grande",20,3.04,1.4,250],["viceroy","grande",20,1.63,1.4,130],["belmont pequeño","pequeño",10,1.536,1.4,200],["pall mall","grande",20,0.83,1.5,80]];
+const CRM_SYNC_URL="https://qgpduadnzngqrwclowik.supabase.co/functions/v1/crm-sync";
+const CRM_API_KEY="sb_publishable_Cj-Luusqnfe4TryAqpcB3Q_RL_1M23J";
+const CRM_QUEUE_KEY="crm-cig-pending-v1";
+let CRM_TOKEN="",CRM_SYNC_TIMER=null,CRM_SYNC_BUSY=false,CRM_EVENTS_READY=false;
 let tab="resumen",db=null,cart=[];
 const S={prod:[],venta:[],mov:[],cli:[],cfg:[],compra:[],gasto:[],repo:[]};
 const G={s:{pid:"",pres:"u",qty:"1",cust:"",credit:false,newc:"",pt:"",newtd:"V",newdoc:"",newtel:"",newdir:""},c:{pid:"",pres:"c",qty:"1",mon:"USD",costo:"",tasa:"",prov:"Bigott",fac:"",items:[],newn:"",newsz:"grande",newupc:"20",newcpb:"10",newmg:"1.4",newpm:"",newiva:false,tipoPres:"Unidad",lin:"TABACOS Y SUCEDANEOS",sub:"CIGARRILLOS",mar:"",tip:"CIGARROS",lin_n:"",sub_n:"",mar_n:"",tip_n:"",cond:"contado",dias:""},a:{pid:"",pres:"u",qty:"",mot:"Conteo inicial"},e:{},r:null,p:{},t:{c:"",m:"",f:"",src:"",mov:"uso"},pg:{pm:"",efb:"",efd:"",dol:""},pge:{open:false,id:""},cv:{open:false,k:""},dd:{open:false,cid:""},mv:{open:false,pid:""},xm:{open:false},xo:{tipo:"inv",filt:"si"},ac:{},m:{open:false,step:"form",cid:"",tipo:"pm",monto:""},h:{q:"",e:""},pch:{k:"mes",mes:""},pte:{k:"todo",mes:""},d:{open:false,sid:""},cq:{q:"",d:""},cl:{q:""},cc:{open:false,id:"",salesLimit:5,payLimit:5},pv:{open:false,rid:""},pq:{q:"",d:"",lin:"",sub:"",mar:"",tip:""},ce:{open:false,id:"",n:"",td:"V",doc:"",tel:"",dir:"",on:"1"},ng:null,cp:{open:false,k:""},rv:{d:"",h:""},rc:{d:"",h:""},ru:{d:"",h:""},rr:{d:"",h:""},rp:{d:"",h:""},rt:{d:"",h:""},cm:{open:false},an:{open:false,sid:"",mot:""},ca:{open:false,k:"",mot:""},un:{open:false,u:"",pw:"",role:"ventas"},ue:{open:false,u:"",n:"",role:"ventas",on:"1",pw:""},lg:{u:"",p:"",err:""},up:{open:false,u:"",pw:"",pw2:""}};
@@ -578,23 +582,62 @@ function inv(){const m={};S.prod.forEach(p=>m[p.id]={u:0,ct:0});
 function lsSave(){try{localStorage.setItem("crm-cig2",JSON.stringify(S))}catch(e){}}
 async function put(c,o){const id=o.id||uid();const d=Object.assign({},o);if(c==="cli"&&!d.cod)d.cod=nextCliCod();delete d.id;
   if(db)await db.collection(c).doc(id).set(d);
-  else{const i=S[c].findIndex(x=>x.id===id),n=Object.assign({id},d,{u:Date.now()});if(i<0)S[c].push(n);else S[c][i]=n;lsSave();render()}
+  else{let n=Object.assign({id},d,{u:Date.now()});if(c==="cfg"&&n.id==="users"&&Array.isArray(n.list))n.list=n.list.map(({pw,...x})=>x);
+    const i=S[c].findIndex(x=>x.id===id);if(i<0)S[c].push(n);else S[c][i]=n;lsSave();
+    if(CRM_TOKEN){try{await crmRequest("upsert",{collection:c,record:n});crmDropQueued(c,id)}catch(e){crmEnqueue("upsert",{collection:c,record:n});toast("Guardado localmente; pendiente de sincronizar.",false)}}else crmEnqueue("upsert",{collection:c,record:n});
+    render()}
   return id}
-async function del(c,id){if(db)await db.collection(c).doc(id).delete();else{S.tomb=(S.tomb||[]).concat([id]);S[c]=S[c].filter(x=>x.id!==id);lsSave();render()}}
+async function del(c,id){if(db)await db.collection(c).doc(id).delete();else{S.tomb=[...new Set([...(S.tomb||[]),id])];S[c]=S[c].filter(x=>x.id!==id);lsSave();
+    if(CRM_TOKEN){try{await crmRequest("delete",{collection:c,id});crmDropQueued(c,id)}catch(e){crmEnqueue("delete",{collection:c,id})}}else crmEnqueue("delete",{collection:c,id});
+    render()}}
 const ARCH={"datos/ventas.json":["venta","cli","gasto","repo"],"datos/inventario.json":["prod","mov","compra"],"datos/config.json":["cfg"]};
 const SYNC_KEYS=["venta","cli","prod","mov","compra","cfg","gasto","repo"];
 function mrg(base,over){const m=new Map();(base||[]).forEach(x=>m.set(x.id,x));(over||[]).forEach(x=>{const o=m.get(x.id);if(!o||(x.u||0)>=(o.u||0))m.set(x.id,x)});return[...m.values()]}
 function limpiarBorrados(){S.tomb=S.tomb||[];const t=new Set(S.tomb);SYNC_KEYS.forEach(k=>{S[k]=(S[k]||[]).filter(x=>!t.has(x.id))});asignarCodigos();migrarClas();const nd=dedupe();if(nd)toast("Se unieron "+nd+" registros duplicados",true)}
+function crmReadQueue(){try{const q=JSON.parse(localStorage.getItem(CRM_QUEUE_KEY)||"[]");return Array.isArray(q)?q:[]}catch(e){return[]}}
+function crmWriteQueue(q){try{localStorage.setItem(CRM_QUEUE_KEY,JSON.stringify(q))}catch(e){}}
+function crmDropQueued(c,id){crmWriteQueue(crmReadQueue().filter(x=>!(x.collection===c&&x.id===id)))}
+function crmEnqueue(action,data){const q=crmReadQueue(),c=data.collection,id=action==="delete"?data.id:data.record.id;
+  const next=q.filter(x=>!(x.collection===c&&x.id===id));next.push({action,collection:c,id,record:data.record||null});crmWriteQueue(next)}
+async function crmRequest(action,data={},withSession=true){
+  const headers={"Content-Type":"application/json","apikey":CRM_API_KEY};if(withSession&&CRM_TOKEN)headers.Authorization="Bearer "+CRM_TOKEN;
+  const res=await fetch(CRM_SYNC_URL,{method:"POST",headers,cache:"no-store",body:JSON.stringify({action,...data})});
+  let out={};try{out=await res.json()}catch(e){}if(!res.ok){const err=new Error(out.error||("HTTP "+res.status));err.status=res.status;throw err}return out;
+}
+async function crmFlush(){if(!CRM_TOKEN)return;const q=crmReadQueue();if(!q.length)return;const remaining=[];
+  for(let i=0;i<q.length;i++){const x=q[i];try{if(x.action==="delete")await crmRequest("delete",{collection:x.collection,id:x.id});else await crmRequest("upsert",{collection:x.collection,record:x.record})}
+    catch(e){remaining.push(x,...q.slice(i+1));if(e.status===401){CRM_TOKEN="";try{localStorage.removeItem("crm-cloud-token")}catch(z){}}break}}
+  crmWriteQueue(remaining);
+}
+async function crmPull(){
+  if(!CRM_TOKEN||CRM_SYNC_BUSY)return;CRM_SYNC_BUSY=true;
+  try{await crmFlush();if(!CRM_TOKEN)return;const snap=await crmRequest("snapshot"),remote=snap.collections||{};
+    S.tomb=[...new Set([...(S.tomb||[]),...(snap.tomb||[])])];S.alias=Object.assign({},snap.alias||{},S.alias||{});
+    const deleted=new Set(S.tomb);
+    for(const k of SYNC_KEYS){const local=(S[k]||[]).map(x=>{if(k==="cfg"&&x.id==="users"&&Array.isArray(x.list))return Object.assign({},x,{list:x.list.map(({pw,...u})=>u)});return x});
+      const server=Array.isArray(remote[k])?remote[k]:[],serverMap=new Map(server.map(x=>[x.id,x]));
+      for(const x of local){if(!x||!x.id||deleted.has(x.id))continue;const r=serverMap.get(x.id);if(!r||Number(x.u||0)>Number(r.u||0))crmEnqueue("upsert",{collection:k,record:x})}
+      S[k]=mrg(server,local)}
+    limpiarBorrados();S.pub=snap.published_at||S.pub;lsSave();
+    await crmRequest("merge_state",{tomb:S.tomb||[],alias:S.alias||{}});await crmFlush();if(curUser())render();
+  }finally{CRM_SYNC_BUSY=false}
+}
+async function crmStartSync(){if(!CRM_TOKEN)return;await crmPull();
+  if(!CRM_EVENTS_READY){CRM_EVENTS_READY=true;window.addEventListener("focus",()=>crmPull().catch(()=>{}));document.addEventListener("visibilitychange",()=>{if(!document.hidden)crmPull().catch(()=>{})})}
+  if(!CRM_SYNC_TIMER)CRM_SYNC_TIMER=setInterval(()=>crmPull().catch(()=>{}),5000);
+}
+function crmStopSync(){if(CRM_SYNC_TIMER){clearInterval(CRM_SYNC_TIMER);CRM_SYNC_TIMER=null}CRM_TOKEN="";try{localStorage.removeItem("crm-cloud-token")}catch(e){}}
 function ub64(s){return new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)))}
 async function pullRemote(){for(const f in ARCH){try{const r=await fetch(f+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)continue;const j=await r.json();if(j.pub&&(!S.pub||j.pub>S.pub))S.pub=j.pub;S.tomb=[...new Set([...(S.tomb||[]),...(j.tomb||[])])];S.alias=Object.assign({},S.alias,j.alias||{});ARCH[f].forEach(k=>{if(Array.isArray(j[k]))S[k]=mrg(S[k],j[k])})}catch(e){}}limpiarBorrados()}
 async function init(){
-  try{if(typeof claude!=="undefined")db=await claude.use("db")}catch(e){db=null}
-  if(db){Object.keys(S).forEach(c=>db.collection(c).onSnapshot(sn=>{S[c]=sn.docs.map(d=>Object.assign({id:d.id},d.data()));render()},()=>{}))}
-  else{try{const j=JSON.parse(localStorage.getItem("crm-cig2")||"null");if(j)Object.assign(S,j)}catch(e){}$("#st").textContent="Los datos se guardan solo en este navegador."}
+  try{const j=JSON.parse(localStorage.getItem("crm-cig2")||"null");if(j)Object.assign(S,j)}catch(e){}
+  try{CRM_TOKEN=localStorage.getItem("crm-cloud-token")||""}catch(e){CRM_TOKEN=""}
   SES=sesLoad();try{if(localStorage.getItem("crm-rem")==="1"){G.lg.rem=true;G.lg.u=localStorage.getItem("crm-user")||""}}catch(e){}
   applyTheme();
-  if(!db){await pullRemote();lsSave()}
-  render()}
+  if(CRM_TOKEN){try{await crmStartSync()}catch(e){CRM_TOKEN="";try{localStorage.removeItem("crm-cloud-token")}catch(z){}}}
+  $("#st").textContent="Los datos se sincronizan automáticamente entre dispositivos.";
+  render()
+}
 
 function render(){
   migrarClas();asignarCodigosClientes();const cu=curUser();
@@ -602,7 +645,7 @@ function render(){
   $("#nav").style.display="";$("#rt").style.display="";
   const AT=TABS.filter(t=>!PERM[cu.role]||PERM[cu.role].includes(t[0]));if(!AT.some(t=>t[0]===tab))tab=AT[0][0];
   const r=rates(),tv=tvOf(r);
-  $("#rt").innerHTML=`Oficial <b>${num(r.oficial).toFixed(2)}</b> · Binance <b>${num(r.binance).toFixed(2)}</b> · Tasa de venta <b>${tv.toFixed(2)}</b> Bs/$ ${r.def?"(sin guardar, ve a Tasas)":"(" +esc(r.fecha)+")"} · Última publicación: <b>${S.pub?fd(S.pub):"ninguna aún"}</b> · Usuario: <b>${esc(cu.n)}</b> <button class="s" data-act="logout">Cerrar sesión</button>`;
+  $("#rt").innerHTML=`Oficial <b>${num(r.oficial).toFixed(2)}</b> · Binance <b>${num(r.binance).toFixed(2)}</b> · Tasa de venta <b>${tv.toFixed(2)}</b> Bs/$ ${r.def?"(sin guardar, ve a Tasas)":"(" +esc(r.fecha)+")"} · Sincronización: <b>${CRM_TOKEN?"automática":"local"}</b> · Usuario: <b>${esc(cu.n)}</b> <button class="s" data-act="logout">Cerrar sesión</button>`;
   $("#nav").innerHTML=AT.map(t=>`<button class="${t[0]===tab?"on":""}" data-act="tab" data-id="${t[0]}">${t[1]}</button>`).join("");
   $("#v").innerHTML=({resumen:vRes,vender:vVen,inv:vInv,compras:vCom,clientes:vClientes,fiados:vFia,tesoreria:vTes,hist:vHis,tasas:vTas,admin:vGit})[tab]();drawModal()}
 
@@ -809,16 +852,14 @@ function ghForget(){
   const old=GH.token;GH.token="";if(!ghSave()){GH.token=old;return}
   G.g.token="";toast("Token eliminado de este navegador.",true);render()}
 function vGit(){
-  const g=G.g,sv=GH.token,b=G.busy;
-  const ph=sv?"Guardado ····"+esc(sv.slice(-4))+" · escribe otro para reemplazarlo":"github_pat_…";
-  return `<div class="card"><h2>Publicar en GitHub</h2>
-  <p class="mu">Escribe <b>datos/ventas.json</b>, <b>datos/inventario.json</b> y <b>datos/config.json</b> en el repositorio. GitHub Pages tarda alrededor de un minuto en mostrarlos.</p>
-  <div class="row2">${L("Repositorio",I("g","repo",'placeholder="usuario/repositorio" autocapitalize="off" spellcheck="false"'))}${L("Rama",I("g","branch",'placeholder="main" autocapitalize="off" spellcheck="false"'))}
-  ${L("Carpeta del sitio",I("g","dir",'placeholder="Vacío si está en la raíz" autocapitalize="off" spellcheck="false"')+'<div class="mu">Donde está index.html dentro del repositorio.</div>')}
-  ${L("Token de acceso",I("g","token",'type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+ph+'"')+'<div class="mu">Token de alcance fino solo para este repositorio, con Contents: Read and write. Se guarda en este navegador.</div>')}</div>
-  <p class="mu">${sv?"✅ Token guardado en este navegador (termina en "+esc(sv.slice(-4))+").":"Aún no hay token guardado."}</p>
-  <div class="btns"><button class="s" data-act="gh-test" ${b?"disabled":""}>${b==="test"?"Probando…":"Guardar y probar conexión"}</button><button class="b" data-act="gh-pub" ${b?"disabled":""}>${b==="pub"?"Publicando…":"Publicar cambios"}</button><button class="s d" data-act="gh-forget" ${b?"disabled":""}>Olvidar token</button></div>
-  <p class="mu">Si el repositorio es público, los archivos publicados (ventas, clientes y deudas) los puede ver cualquiera.</p></div>`+usersCard()+negCard()+["lin","sub","mar","tip"].map(clasCard).join("")}
+  const pending=crmReadQueue().length;
+  return '<div class="card"><h2>Sincronización automática</h2>'+
+  '<p>Los cambios se guardan en Supabase y se comparten automáticamente con los demás dispositivos conectados. La aplicación revisa cambios nuevos cada 5 segundos y también sincroniza al volver a abrir o recuperar la conexión.</p>'+
+  '<p class="mu">Estado: <b>'+(CRM_TOKEN?"Conectado":"Sin sesión de sincronización")+'</b> · Cambios pendientes en este dispositivo: <b>'+pending+'</b></p>'+
+  '<div class="btns"><button class="b" data-act="crm-sync-now" '+(!CRM_TOKEN?"disabled":"")+'>Sincronizar ahora</button></div>'+
+  '<p class="mu">Si trabajas sin internet, los cambios se conservan en este dispositivo y se envían al reconectar e iniciar sesión. No borres los datos del navegador mientras existan cambios pendientes.</p>'+
+  '</div>'+usersCard()+negCard()+["lin","sub","mar","tip"].map(clasCard).join("")
+}
 
 document.addEventListener("input",e=>{const t=e.target,g=t.dataset&&t.dataset.g;if(!g)return;G[g][t.dataset.f]=t.type==="checkbox"?t.checked:t.value;if(t.dataset.f==="sp"){const x=$("#dcp");if(x)x.textContent=dcTxt()}if(g==="h"&&t.dataset.f==="q"){const x=$("#hl");if(x)x.innerHTML=hisTable()}if(/^r[vcurpt]$/.test(g)){render();return}if(g==="cq"){const x=$("#cl");if(x)x.innerHTML=comTable()}if(g==="cl"){const x=$("#clientes-list");if(x)x.innerHTML=clientesTable()}if(g==="pq"){const x=$("#pl");if(x)x.innerHTML=prodTable()}});
 document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.pf){G[t.dataset.pf]={k:"ant",mes:t.value};render();return}if(t.dataset&&t.dataset.g&&(t.tagName==="SELECT"||t.dataset.f==="credit"))render()});
@@ -873,11 +914,12 @@ document.addEventListener("click",async e=>{
     for(const q of S.prod.filter(q=>q[k]===old))await put("prod",Object.assign({},q,{[k]:""}));render()}
   else if(a==="theme"){const n=isDark()?"light":"dark";document.documentElement.dataset.theme=n;try{sessionStorage.setItem("crm-theme",n)}catch(e){}drawTheme()}
   else if(a==="login"){await doLogin()}
-  else if(a==="logout"){SES=null;SESEXP=0;try{localStorage.removeItem("crm-ses")}catch(e){}render()}
+  else if(a==="logout"){if(CRM_TOKEN){try{await crmRequest("logout")}catch(e){}}crmStopSync();SES=null;SESEXP=0;try{localStorage.removeItem("crm-ses")}catch(e){}render()}
+  else if(a==="crm-sync-now"){await crmPull();toast("Sincronización completada. Pendientes: "+crmReadQueue().length,true);render()}
   else if(a==="up"){G.up={open:true,u:id,pw:"",pw2:""};drawModal()}
   else if(a==="up-x"){G.up.open=false;drawModal()}
   else if(a==="up-ok"){const g=G.up;if((g.pw||"").length<4){alert("La clave debe tener al menos 4 caracteres.");return}if(g.pw!==g.pw2){alert("Las dos claves no coinciden.");return}
-    const h2=await sha(g.pw);await setUsers(users().map(x=>x.u===g.u?Object.assign({},x,{h:h2,pw:g.pw}):x));G.up={open:false,u:"",pw:"",pw2:""};toast("Clave actualizada",true);render()}
+    const h2=await sha(g.pw);await setUsers(users().map(x=>x.u===g.u?Object.assign({},x,{h:h2}):x));G.up={open:false,u:"",pw:"",pw2:""};toast("Clave actualizada",true);render()}
   else if(a==="utog"){const cu=curUser();if(!cu||cu.role!=="admin"||id===cu.u){alert("No puedes desactivar tu propio usuario.");return}
     await setUsers(users().map(x=>x.u===id?Object.assign({},x,{on:x.on===false}):x));render()}
   else if(a==="gasto"){const g=G.t,mo=num(g.m),c=(g.c||"").trim(),u2=g.src==="efd"||g.src==="dol",rp=g.mov==="repo";
@@ -1170,19 +1212,30 @@ const auditUser=()=>{const u=curUser();return u?{registradoPor:u.n||u.u,registra
 const auditTxt=(name,user)=>name?esc(name)+(user&&user!==name?` (@${esc(user)})`:""):"No registrado en este registro";
 const fechaPagoVenta=s=>{if(!s||!s.cr||bal(s)>.005)return"";let acumulado=0;for(const p of (s.pay||[]).slice().sort((a,b)=>new Date(a.f)-new Date(b.f))){acumulado+=num(p.m);if(acumulado>=num(s.total)-.005)return p.f||""}return (s.pay||[]).length?(s.pay||[]).slice(-1)[0].f||"":""};
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("crm-cig-v1:"+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-const setUsers=l=>put("cfg",{id:"users",list:l});
+const setUsers=l=>put("cfg",{id:"users",list:(l||[]).map(({pw,...x})=>x)});
 function vLogin(){const g=G.lg;return `<form id="lgf" class="card" autocomplete="on" style="max-width:380px;margin:30px auto"><h2>Iniciar sesión</h2>${L("Usuario",I("lg","u",'name="username" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Usuario"'))}<div style="height:8px"></div>${L("Clave",PW("lg","p",'name="password" autocomplete="current-password" placeholder="Clave"'))}<label class="chk" style="margin-top:10px"><input type="checkbox" ${g.rem?"checked":""} data-g="lg" data-f="rem"> Recordar inicio de sesión (hasta 3 días)</label>${g.err?`<p style="color:var(--rd)">${esc(g.err)}</p>`:""}<p><button class="b" type="submit">Entrar</button></p><p class="mu">Sin recordar, la sesión dura hasta el final del día. Tu navegador puede ofrecerte guardar la clave para no escribirla de nuevo.</p></form>`}
-async function doLogin(){const f=document.getElementById("lgf"),el=f&&f.elements,g=G.lg,u=((el&&el.username?el.username.value:g.u)||"").trim().toLowerCase(),pw=(el&&el.password?el.password.value:g.p)||"",rem=!!g.rem,x=users().find(z=>z.u===u);
-  let ok=false;try{ok=!!x&&(await sha(pw))===x.h}catch(e){alert("Este navegador no permite iniciar sesión aquí. Abre la página con https.");return}
-  G.lg.u=u;if(!ok){G.lg.err="Usuario o clave incorrectos.";G.lg.p="";render();return}
-  if(x.on===false){G.lg.err="Este usuario está desactivado. Habla con el administrador.";G.lg.p="";render();return}
-  if(x.pw!==pw)await setUsers(users().map(z=>z.u===x.u?Object.assign({},z,{pw}):z));
+async function doLogin(){
+  const f=document.getElementById("lgf"),el=f&&f.elements,g=G.lg,u=((el&&el.username?el.username.value:g.u)||"").trim().toLowerCase();
+  const pw=(el&&el.password?el.password.value:g.p)||"",rem=!!g.rem;G.lg.u=u;let cloud=null,cloudErr=null;
+  try{cloud=await crmRequest("login",{username:u,password:pw,remember:rem},false)}catch(e){cloudErr=e}
+  let x=null;
+  if(cloud&&cloud.token){CRM_TOKEN=cloud.token;try{localStorage.setItem("crm-cloud-token",CRM_TOKEN)}catch(e){}
+    try{await crmStartSync()}catch(e){toast("Sesión iniciada, pero la primera sincronización no terminó. Se reintentará.",false)}
+    x=users().find(z=>z.u===u)||cloud.user;
+  }else{
+    if(cloudErr&&cloudErr.status===401){G.lg.err="Usuario o clave incorrectos.";G.lg.p="";render();return}
+    x=users().find(z=>z.u===u);let ok=false;try{ok=!!x&&(await sha(pw))===x.h}catch(e){alert("Este navegador no permite iniciar sesión aquí. Abre la página con https.");return}
+    if(!ok){G.lg.err=cloudErr?"No hay conexión con el servidor y los datos locales no permiten validar este acceso.":"Usuario o clave incorrectos.";G.lg.p="";render();return}
+    if(x.on===false){G.lg.err="Este usuario está desactivado. Habla con el administrador.";G.lg.p="";render();return}
+    toast("Acceso local sin conexión. Los cambios quedarán pendientes hasta reconectar y volver a iniciar sesión.",false);
+  }
   const eod=new Date();eod.setHours(24,0,0,0);SES=x.u;SESEXP=rem?Date.now()+3*864e5:+eod;
   try{localStorage.setItem("crm-ses",JSON.stringify({u:x.u,exp:SESEXP,rem}));if(rem){localStorage.setItem("crm-user",x.u);localStorage.setItem("crm-rem","1")}else{localStorage.removeItem("crm-user");localStorage.setItem("crm-rem","0")}}catch(e){}
   try{if(window.PasswordCredential&&navigator.credentials)await navigator.credentials.store(new PasswordCredential({id:x.u,password:pw,name:x.n}))}catch(e){}
-  G.lg={u:rem?x.u:"",p:"",err:"",rem};tab="";render()}
+  G.lg={u:rem?x.u:"",p:"",err:"",rem};tab="";render()
+}
 function usersCard(){const cu=curUser();if(!cu||cu.role!=="admin")return"";
-  return accCard("usr","Usuarios",`<p style="margin:0 0 10px"><button class="s" data-act="un" title="Nuevo usuario" aria-label="Nuevo usuario" style="font-size:18px;line-height:1;padding:4px 12px">+</button> <span class="mu">Nuevo usuario</span></p><div class="t"><table><tr><th>Usuario</th><th>Nombre</th><th>Rol</th><th>Clave actual</th><th>Estado</th><th></th></tr>${users().map(x=>`<tr><td>${esc(x.u)}</td><td class="cap">${esc(x.n)}</td><td>${ROLES[x.role]||esc(x.role)}</td><td style="white-space:nowrap"><span class="pwv">••••••••</span><button type="button" class="eye2" data-act="ueye" data-id="${x.u}" title="Mostrar clave" aria-label="Mostrar clave">${EYE}</button></td><td>${x.on!==false?'<span class="tag">Activo</span>':'<span class="tag f">Inactivo</span>'}</td><td><button class="s" data-act="ue" data-id="${x.u}">Editar usuario</button></td></tr>`).join("")}</table></div><p class="mu">Roles: Administrador (todo), Ventas (Vender, Deudores, Tasas y Admin para publicar), Cobranzas (Deudores, Tesorería y Admin para publicar) y Almacén (Inventario, Compras y Admin para publicar). Toca el ojo para ver la clave. Las claves se guardan junto con los datos publicados, por eso conviene un repositorio privado. Tu propio usuario no se puede desactivar ni cambiar de rol.</p>`)}
+  return accCard("usr","Usuarios",`<p style="margin:0 0 10px"><button class="s" data-act="un" title="Nuevo usuario" aria-label="Nuevo usuario" style="font-size:18px;line-height:1;padding:4px 12px">+</button> <span class="mu">Nuevo usuario</span></p><div class="t"><table><tr><th>Usuario</th><th>Nombre</th><th>Rol</th><th>Clave actual</th><th>Estado</th><th></th></tr>${users().map(x=>`<tr><td>${esc(x.u)}</td><td class="cap">${esc(x.n)}</td><td>${ROLES[x.role]||esc(x.role)}</td><td style="white-space:nowrap"><span class="pwv">Protegida</span></td><td>${x.on!==false?'<span class="tag">Activo</span>':'<span class="tag f">Inactivo</span>'}</td><td><button class="s" data-act="ue" data-id="${x.u}">Editar usuario</button></td></tr>`).join("")}</table></div><p class="mu">Roles: Administrador (todo), Ventas (Vender, Deudores, Tasas y Admin para publicar), Cobranzas (Deudores, Tesorería y Admin para publicar) y Almacén (Inventario, Compras y Admin para publicar). Las claves se guardan como huellas (hash); no se pueden consultar ni recuperar. Para cambiar una clave, utiliza Editar usuario. Tu propio usuario no se puede desactivar ni cambiar de rol.</p>`)}
 /* ---- Código único de venta ---- */
 const pad6=n=>String(n).padStart(6,"0"),codNum=c=>/^V\d{6}$/.test(c||"")?parseInt(c.slice(1),10):-1;
 function nextCod(){let m=-1;S.venta.forEach(s=>{m=Math.max(m,codNum(s.cod))});return "V"+pad6(m+1)}
