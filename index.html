@@ -620,9 +620,11 @@ async function crmPull(){
       S[k]=mrg(server,local)}
     limpiarBorrados();S.pub=snap.published_at||S.pub;lsSave();
     await crmRequest("merge_state",{tomb:S.tomb||[],alias:S.alias||{}});await crmFlush();if(curUser())render();
-  }finally{CRM_SYNC_BUSY=false}
+  }catch(e){if(e.status===401){CRM_TOKEN="";try{localStorage.removeItem("crm-cloud-token")}catch(z){}}throw e}
+  finally{CRM_SYNC_BUSY=false}
 }
-async function crmStartSync(){if(!CRM_TOKEN)return;await crmPull();
+async function crmStartSync(){if(!CRM_TOKEN)return;
+  try{await crmPull()}catch(e){if(e.status===401)throw e}
   if(!CRM_EVENTS_READY){CRM_EVENTS_READY=true;window.addEventListener("focus",()=>crmPull().catch(()=>{}));document.addEventListener("visibilitychange",()=>{if(!document.hidden)crmPull().catch(()=>{})})}
   if(!CRM_SYNC_TIMER)CRM_SYNC_TIMER=setInterval(()=>crmPull().catch(()=>{}),5000);
 }
@@ -1203,7 +1205,7 @@ const PW=(g,k,x)=>`<div class="pw">${I(g,k,'type="password" '+(x||""))}<button t
 let SES=null,SESEXP=0;
 function sesRaw(){let r=null;try{r=localStorage.getItem("crm-ses")}catch(e){return null}if(!r)return null;try{const o=JSON.parse(r);if(o&&o.u&&o.exp)return o}catch(e){}const e=new Date();e.setHours(24,0,0,0);const o={u:r,exp:+e,rem:false};try{localStorage.setItem("crm-ses",JSON.stringify(o))}catch(x){}return o}
 function sesLoad(){const o=sesRaw();if(o&&Date.now()<o.exp){SESEXP=o.exp;return o.u}return null}
-const DEF_USERS=[{u:"administrador",n:"Administrador",role:"admin",h:"883a2966d5840bb708b218481a8d43381832e5c322b29ac66eba12278e498643",pw:"Administrador123.",on:true},{u:"ventas",n:"Ventas",role:"ventas",h:"1b9cd45d56065e4f443c791506ef867cc60e0e8b467b631a421ba8f128595b37",pw:"123456789",on:true}];
+const DEF_USERS=[{u:"administrador",n:"Administrador",role:"admin",h:"883a2966d5840bb708b218481a8d43381832e5c322b29ac66eba12278e498643",on:true},{u:"ventas",n:"Ventas",role:"ventas",h:"1b9cd45d56065e4f443c791506ef867cc60e0e8b467b631a421ba8f128595b37",on:true}];
 const ROLES={admin:"Administrador",ventas:"Ventas",cobranzas:"Cobranzas",almacen:"Almacén"},ROLE_OPTS=Object.entries(ROLES);
 const PERM={admin:null,ventas:["vender","clientes","fiados","tasas","admin"],cobranzas:["clientes","fiados","tesoreria","admin"],almacen:["inv","compras","admin"]};
 const users=()=>{const d=S.cfg.find(x=>x.id==="users");return d&&Array.isArray(d.list)?d.list:DEF_USERS};
