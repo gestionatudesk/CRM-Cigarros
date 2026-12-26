@@ -610,8 +610,32 @@ async function crmFlush(){if(!CRM_TOKEN)return;const q=crmReadQueue();if(!q.leng
     catch(e){remaining.push(x,...q.slice(i+1));if(e.status===401){CRM_TOKEN="";try{localStorage.removeItem("crm-cloud-token")}catch(z){}}break}}
   crmWriteQueue(remaining);
 }
+function crmStateSignature(){return JSON.stringify({data:SYNC_KEYS.map(k=>[k,S[k]||[]]),tomb:S.tomb||[],alias:S.alias||{},pub:S.pub||""})}
+let CRM_RENDER_PENDING=false,CRM_RENDER_LISTENER=false;
+function crmSafeRender(){
+  if(!curUser())return;
+  const active=document.activeElement;
+  if(active&&active.matches&&active.matches("input,textarea,select,[contenteditable=true]")){
+    CRM_RENDER_PENDING=true;
+    if(!CRM_RENDER_LISTENER){CRM_RENDER_LISTENER=true;document.addEventListener("focusout",function onOut(){
+      setTimeout(()=>{const el=document.activeElement;if(el&&el.matches&&el.matches("input,textarea,select,[contenteditable=true]"))return;
+        document.removeEventListener("focusout",onOut);CRM_RENDER_LISTENER=false;
+        if(CRM_RENDER_PENDING){CRM_RENDER_PENDING=false;crmSafeRender()}
+      },80)
+    },true)}
+    return;
+  }
+  const winX=window.scrollX,winY=window.scrollY,navX=$("#nav")?$("#nav").scrollLeft:0;
+  const scrollers=[...document.querySelectorAll(".t")].map(el=>({left:el.scrollLeft,top:el.scrollTop}));
+  render();
+  requestAnimationFrame(()=>{const nav=$("#nav");if(nav)nav.scrollLeft=navX;
+    document.querySelectorAll(".t").forEach((el,i)=>{if(scrollers[i]){el.scrollLeft=scrollers[i].left;el.scrollTop=scrollers[i].top}});
+    window.scrollTo(winX,winY);
+  });
+}
 async function crmPull(){
   if(!CRM_TOKEN||CRM_SYNC_BUSY)return;CRM_SYNC_BUSY=true;
+  const before=crmStateSignature();
   try{await crmFlush();if(!CRM_TOKEN)return;const snap=await crmRequest("snapshot"),remote=snap.collections||{};
     S.tomb=[...new Set([...(S.tomb||[]),...(snap.tomb||[])])];S.alias=Object.assign({},snap.alias||{},S.alias||{});
     const deleted=new Set(S.tomb);
@@ -620,7 +644,7 @@ async function crmPull(){
       for(const x of local){if(!x||!x.id||deleted.has(x.id))continue;const r=serverMap.get(x.id);if(!r||Number(x.u||0)>Number(r.u||0))crmEnqueue("upsert",{collection:k,record:x})}
       S[k]=mrg(server,local)}
     limpiarBorrados();S.pub=snap.published_at||S.pub;lsSave();
-    await crmRequest("merge_state",{tomb:S.tomb||[],alias:S.alias||{}});await crmFlush();if(curUser())render();
+    await crmRequest("merge_state",{tomb:S.tomb||[],alias:S.alias||{}});await crmFlush();if(curUser()&&before!==crmStateSignature())crmSafeRender();
   }catch(e){if(e.status===401){CRM_TOKEN="";try{localStorage.removeItem("crm-cloud-token")}catch(z){}}throw e}
   finally{CRM_SYNC_BUSY=false}
 }
