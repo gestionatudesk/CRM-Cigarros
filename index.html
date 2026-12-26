@@ -925,10 +925,10 @@ document.addEventListener("click",async e=>{
     const h2=await sha(g.pw);await setUsers(users().map(x=>x.u===g.u?Object.assign({},x,{h:h2}):x));G.up={open:false,u:"",pw:"",pw2:""};toast("Clave actualizada",true);render()}
   else if(a==="utog"){const cu=curUser();if(!cu||cu.role!=="admin"||id===cu.u){alert("No puedes desactivar tu propio usuario.");return}
     await setUsers(users().map(x=>x.u===id?Object.assign({},x,{on:x.on===false}):x));render()}
-  else if(a==="gasto"){const g=G.t,mo=num(g.m),c=(g.c||"").trim(),u2=g.src==="efd"||g.src==="dol",rp=g.mov==="repo";
+  else if(a==="gasto"){const g=G.t,mo=num(g.m),c=(g.c||"").trim(),u2=g.src==="efd"||g.src==="dol",rp=g.mov==="repo",monto=tesMoney2(mo);
     if(!g.src){alert(rp?"Elige a qué tipo de pago lo repones.":"Elige de dónde salió el dinero.");return}
     if(mo<=0||(!rp&&!c)){alert(rp?"Escribe un monto mayor a 0.":"Escribe el concepto y un monto mayor a 0.");return}
-    if(!rp){const disponible=tesTypeBalance(g.src),monto=u2?tesMoney2(mo):tesMoney2(mo);if(u2?monto>tesMoney2(disponible):monto>disponible+.000001){alert("No se puede registrar este gasto. El monto ("+(u2?usd(mo):bs(mo))+") supera el saldo disponible en "+TTES[g.src]+" ("+(u2?usd(disponible):bs(disponible))+"). Reduce el monto a uno igual o inferior al saldo disponible.");const inp=document.querySelector('input[data-g="t"][data-f="m"]');if(inp)inp.classList.add("tes-invalid");return}}
+    if(!rp){const disponible=tesTypeBalance(g.src);if(u2?monto>tesMoney2(disponible):monto>disponible+.000001){alert("No se puede registrar este gasto. El monto ("+(u2?usd(mo):bs(mo))+") supera el saldo disponible en "+TTES[g.src]+" ("+(u2?usd(disponible):bs(disponible))+"). Reduce el monto a uno igual o inferior al saldo disponible.");const inp=document.querySelector('input[data-g="t"][data-f="m"]');if(inp)inp.classList.add("tes-invalid");return}}
     await put(rp?"repo":"gasto",Object.assign({f:g.f?new Date(g.f+"T12:00:00").toISOString():new Date().toISOString(),m:u2?tesMoney2(monto*tv):monto,c:c||"Reposición",src:g.src,mon:u2?"USD":"BS"},u2?{mo:monto,tc:tv}:{}));G.t={c:"",m:"",f:"",src:"",mov:g.mov};toast(rp?"Reposición registrada":"Dinero usado registrado",true);render()}
   else if(a==="rdel"){if(!confirm("¿Eliminar esta reposición?"))return;await del("repo",id);render()}
   else if(a==="gdel"){if(!confirm("¿Eliminar este registro de dinero usado?"))return;await del("gasto",id);render()}
@@ -1181,10 +1181,10 @@ function tesoTot(R){const C=cobros().filter(x=>inR(x.f,R)),GS=(S.gasto||[]).filt
 function usosData(T){const o=[];T.GS.forEach(x=>o.push({kind:"g",id:x.id,f:x.f,c:x.c,s:x.src?TTES[x.src]:"—",m:num(x.m),mon:x.mon,mo:x.mo}));
   T.CP.forEach(c=>o.push({kind:"c",id:c.id,f:cdate(c),c:(c.fac?"Fact. "+c.fac+" · ":"")+c.n,s:pgTxt(c),m:num(c.tb),mon:"BS"}));return o.sort((a,b)=>a.f<b.f?1:-1)}
 function usosList(T){const o=[];T.GS.forEach(g=>o.push({f:g.f,m:num(g.m),k:g.src||""}));T.CP.forEach(c=>{if(c.pg&&c.pg.length)c.pg.forEach(q=>o.push({f:cdate(c),m:num(q.m),k:q.src||""}));else o.push({f:cdate(c),m:num(c.tb),k:""})});return o}
-function tesTypeBalance(src){const T=tesoTot(pRange(G.pte||{k:"todo",mes:""})),b=T.B[src];return b?Math.max(0,b.c+b.r-b.u):0}
+function tesTypeBalance(src){const T=tesoTot(pRange(G.pte||{k:"todo",mes:""})),b=T.B[src];return b?Math.max(0,tesMoney2(b.c+b.r-b.u)):0}
  function tesSpendFeedback(){const i=document.querySelector('input[data-g="t"][data-f="m"]'),e=document.getElementById("tes-spend-error");if(!i||!e)return;const g=G.t||{},bad=g.mov!=="repo"&&!!g.src&&(g.src==="efd"||g.src==="dol"?tesMoney2(g.m)>tesMoney2(tesTypeBalance(g.src)):num(g.m)>tesTypeBalance(g.src)+.000001);i.classList.toggle("tes-invalid",bad);i.setAttribute("aria-invalid",bad?"true":"false");e.textContent=bad?"El monto supera el saldo disponible para este tipo de dinero. No podrás registrarlo hasta corregirlo.":""}
  function vTes(){G.t=G.t||{c:"",m:"",f:"",src:"",mov:"uso"};G.pte=G.pte||{k:"todo",mes:""};
-  const pst=G.pte,ofi=num(rates().oficial)||1,T=tesoTot(pRange(pst)),pct=T.gc>0?Math.round(T.gd/T.gc*100):0,isRep=G.t.mov==="repo",spendExceeds=!isRep&&!!G.t.src&&num(G.t.m)>Math.max(0,(T.B[G.t.src]||{c:0,r:0,u:0}).c+(T.B[G.t.src]||{c:0,r:0,u:0}).r-(T.B[G.t.src]||{c:0,r:0,u:0}).u)+.005,
+  const pst=G.pte,ofi=num(rates().oficial)||1,T=tesoTot(pRange(pst)),pct=T.gc>0?Math.round(T.gd/T.gc*100):0,isRep=G.t.mov==="repo",spendExceeds=!isRep&&!!G.t.src&&(G.t.src==="efd"||G.t.src==="dol"?tesMoney2(G.t.m)>tesMoney2(Math.max(0,(T.B[G.t.src]||{c:0,r:0,u:0}).c+(T.B[G.t.src]||{c:0,r:0,u:0}).r-(T.B[G.t.src]||{c:0,r:0,u:0}).u)):num(G.t.m)>Math.max(0,(T.B[G.t.src]||{c:0,r:0,u:0}).c+(T.B[G.t.src]||{c:0,r:0,u:0}).r-(T.B[G.t.src]||{c:0,r:0,u:0}).u)+.000001),
   st=(t,n,c)=>`<div class="stat ${c||""}"><span>${t}</span><b>${bs(n)}</b><i>${usd(n/ofi)}</i></div>`,
   UD=usosData({GS:S.gasto||[],CP:(S.compra||[]).filter(cpaid)}).filter(x=>inRg(x.f,"ru")),RPs=(S.repo||[]).filter(x=>inRg(x.f,"rr")).sort((a,b)=>a.f<b.f?1:-1),
   BT=[["efd","Efectivo en dólares",1],["efb","Efectivo en bolívares",0],["pm","Dinero en cuenta bancaria",0],["dol","Dólares en línea",1]],
