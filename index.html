@@ -1017,11 +1017,14 @@ document.addEventListener("click",async e=>{
       if(ex){cid=ex.id;const up={};[["td",g.newtd],["doc",g.newdoc],["tel",g.newtel],["dir",g.newdir]].forEach(([k,v])=>{if(!ex[k]&&(v||"").trim())up[k]=v.trim()});if(Object.keys(up).length)await put("cli",Object.assign({},ex,up))}
       else cid=await put("cli",Object.assign({n:cn,td:g.newtd||"V",doc:(g.newdoc||"").trim(),tel:(g.newtel||"").trim(),dir:(g.newdir||"").trim(),creadoPor:(curUser()||{}).n||((curUser()||{}).u)||"",creadoPorUsuario:(curUser()||{}).u||""}))}
     else if(cid){cn=(S.cli.find(c=>c.id===cid)||{}).n||""}
+    if(!g.saleMode){alert("Selecciona Contado o A Crédito.");return}
     if(g.credit&&!cid){alert("Para fiar, elige o crea un cliente.");return}
     if(!g.credit&&!g.pt){alert("Elige el tipo de pago.");return}
+    if(!g.credit&&g.pt==="pm"&&(!(g.payBank||"").trim()||!(g.payRef||"").trim())){alert("Registra el banco de origen y el número de referencia.");return}
+    if(!g.credit&&g.pt==="dol"&&(!g.payPlatform||g.payPlatform==="new"||!(g.payRef||"").trim())){alert("Selecciona una plataforma y registra su referencia.");return}
     try{await pullRemote()}catch(e){}
     if(g.credit&&clientIsFinancialRisk(cid)){const days=clientCashFlowDays(cid);if(!confirm(`Advertencia: ${cn} es un cliente catalogado como riesgo financiero. Su flujo de caja promedio es de ${days} días. Se recomienda no venderle a crédito. ¿Confirmas que deseas registrar esta venta fiada?`))return}
-    const cod=nextCod(),total=cart.reduce((s,i)=>s+i.q*i.pr,0),u2=g.pt==="efd"||g.pt==="dol",vid=await put("venta",Object.assign({cod,f:iso,cid:cid||"",cn,items:cart,total,cb:cart.reduce((s,i)=>s+i.cb,0),cr:!!g.credit,pay:[],to:num(r.oficial),tb:num(r.binance),tv,anu:false},auditUser(),g.credit?{}:{pt:g.pt,mon:u2?"USD":"BS",mo:u2?tesMoney2(total/tv):total,tc:tv}));
+    const cod=nextCod(),total=cart.reduce((s,i)=>s+i.q*i.pr,0),u2=g.pt==="efd"||g.pt==="dol",vid=await put("venta",Object.assign({cod,f:iso,cid:cid||"",cn,items:cart,total,cb:cart.reduce((s,i)=>s+i.cb,0),cr:!!g.credit,pay:[],to:num(r.oficial),tb:num(r.binance),tv,anu:false},auditUser(),g.credit?{}:{pt:g.pt,mon:u2?"USD":"BS",mo:u2?tesMoney2(total/tv):total,tc:tv,...(g.pt==="pm"?{payBank:g.payBank,payRef:g.payRef}:{}),...(g.pt==="dol"?{payPlatform:g.payPlatform,payPlatformName:(payPlatforms().find(x=>x.id===g.payPlatform)||{}).name||"",payRef:g.payRef}:{})}));
     for(const l of cart)await put("mov",{pid:l.pid,t:"v",q:-l.units,f:iso,ref:vid});
     cart=[];G.s={pid:"",pres:"u",qty:"1",cust:"",credit:false,saleMode:"",newc:"",pt:"",payBank:"",payRef:"",payPlatform:"",newtd:"V",newdoc:"",newtel:"",newdir:""};toast("Venta registrada: "+cod,true);render()}
   else if(a==="seed"){for(const x of SEED)if(!S.prod.some(p=>p.n.trim().toLowerCase()===x[0]))await put("prod",Object.assign({n:x[0],sz:x[1],upc:x[2],cpb:x[1]==="pequeño"?12:10,cu:x[3],mg:x[4],pm:x[5],min:2,on:true},DEF_P))}
