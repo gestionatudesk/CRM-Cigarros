@@ -713,7 +713,7 @@ function vRes(){
 function payPlatforms(){const x=S.cfg.find(z=>z.id==="payment_platforms");return (x&&Array.isArray(x.list)?x.list:[{id:"zelle",name:"Zelle",kind:"email",on:true},{id:"binance",name:"Binance",kind:"id",on:true},{id:"paypal",name:"PayPal",kind:"email",on:true}]).filter(x=>x.on!==false)}
 function vVen0(){
   const r=rates(),tv=tvOf(r),IV=inv(),g=G.s,total=cart.reduce((a,i)=>a+i.q*i.pr,0),p=S.prod.find(x=>x.id===g.pid),platforms=payPlatforms();
-  const customer=L("Cliente",SE("s","cust",[["","Selecciona cliente"]].concat(S.cli.filter(c=>c.on!==false).map(c=>[c.id,c.n])).concat([["new","+ Cliente nuevo"]])));
+  const customer=L("Cliente",SE("s","cust",[["","Contado (sin cliente)"]].concat(S.cli.filter(c=>c.on!==false).map(c=>[c.id,c.n])).concat([["new","+ Cliente nuevo"]])));
   const newCustomer=g.cust==="new"?L("Nombre del cliente nuevo",I("s","newc"))+L("Tipo de documento",SE("s","newtd",TDOC))+L("Cédula o RIF (números)",I("s","newdoc",'inputmode="numeric" autocomplete="off"'))+L("Teléfono",I("s","newtel",'type="tel" inputmode="tel"'))+L("Dirección corta",I("s","newdir")):"";
   let payment="";
   if(g.saleMode==="cash"){
