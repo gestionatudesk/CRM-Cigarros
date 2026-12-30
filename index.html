@@ -913,7 +913,7 @@ document.addEventListener("click",async e=>{
   const r=rates(),tv=tvOf(r),iso=new Date().toISOString(),IV=inv();
   try{
   if(a==="tab"){tab=id;render()}
-  else if(a==="ueye"){alert("La contraseña está protegida y no se puede recuperar ni revelar. Para establecer una nueva contraseña, utiliza el botón «Editar usuario».");}
+  else if(a==="ueye"){const sp=bt.parentNode.querySelector(".pwv"),x=users().find(z=>z.u===id);if(!sp||!x)return;const sh=sp.dataset.s!=="1";sp.dataset.s=sh?"1":"";sp.textContent=sh?(x.pw||"No disponible"):"••••••••";bt.innerHTML=sh?EYE_OFF:EYE;bt.title=sh?"Ocultar clave":"Mostrar clave";bt.setAttribute("aria-label",bt.title)}
   else if(a==="eye"){const i=bt.parentNode.querySelector("input"),sh=i.type==="password";i.type=sh?"text":"password";bt.innerHTML=sh?EYE_OFF:EYE;bt.title=sh?"Ocultar clave":"Mostrar clave";bt.setAttribute("aria-label",bt.title)}
   else if(a==="cpay"){G.pg={pm:"",efb:"",efd:"",dol:""};G.cp={open:true,k:id};drawModal()}
   else if(a==="cp-x"){G.cp.open=false;drawModal()}
