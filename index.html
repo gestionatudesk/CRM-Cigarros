@@ -1241,7 +1241,7 @@ function sesRaw(){let r=null;try{r=localStorage.getItem("crm-ses")}catch(e){retu
 function sesLoad(){const o=sesRaw();if(o&&Date.now()<o.exp){SESEXP=o.exp;return o.u}return null}
 const DEF_USERS=[{u:"administrador",n:"Administrador",role:"admin",h:"883a2966d5840bb708b218481a8d43381832e5c322b29ac66eba12278e498643",on:true},{u:"ventas",n:"Ventas",role:"ventas",h:"1b9cd45d56065e4f443c791506ef867cc60e0e8b467b631a421ba8f128595b37",on:true}];
 const ROLES={admin:"Administrador",ventas:"Ventas",cobranzas:"Cobranzas",almacen:"Almacén"},ROLE_OPTS=Object.entries(ROLES);
-const PERM={admin:null,ventas:["vender","clientes","fiados","tasas","admin"],cobranzas:["clientes","fiados","tesoreria","admin"],almacen:["inv","compras","admin"]};
+const PERM={admin:null,maestro:null,ventas:["vender","clientes","fiados","soporte"],cobranzas:["clientes","fiados","tesoreria","tasas","soporte"],almacen:["inv","compras","tasas","soporte"]};
 const users=()=>{const d=S.cfg.find(x=>x.id==="users");return d&&Array.isArray(d.list)?d.list:DEF_USERS};
 const curUser=()=>{if(SES&&SESEXP&&Date.now()>=SESEXP){SES=null;SESEXP=0;try{localStorage.removeItem("crm-ses")}catch(e){}}return users().find(x=>x.u===SES&&x.on!==false)||null};
 const auditUser=()=>{const u=curUser();return u?{registradoPor:u.n||u.u,registradoPorUsuario:u.u}:{} };
