@@ -557,7 +557,7 @@ const CRM_QUEUE_KEY="crm-cig-pending-v1";
 let CRM_TOKEN="",CRM_SYNC_TIMER=null,CRM_SYNC_BUSY=false,CRM_EVENTS_READY=false;
 let tab="resumen",db=null,cart=[];
 const S={prod:[],venta:[],mov:[],cli:[],cfg:[],compra:[],gasto:[],repo:[]};
-const G={s:{pid:"",pres:"u",qty:"1",cust:"",credit:false,newc:"",pt:"",newtd:"V",newdoc:"",newtel:"",newdir:""},c:{pid:"",pres:"c",qty:"1",mon:"USD",costo:"",tasa:"",prov:"Bigott",fac:"",items:[],newn:"",newsz:"grande",newupc:"20",newcpb:"10",newmg:"1.4",newpm:"",newiva:false,tipoPres:"Unidad",lin:"TABACOS Y SUCEDANEOS",sub:"CIGARRILLOS",mar:"",tip:"CIGARROS",lin_n:"",sub_n:"",mar_n:"",tip_n:"",cond:"contado",dias:""},a:{pid:"",pres:"u",qty:"",mot:"Conteo inicial"},e:{},r:null,p:{},t:{c:"",m:"",f:"",src:"",mov:"uso"},pg:{pm:"",efb:"",efd:"",dol:""},pge:{open:false,id:""},cv:{open:false,k:""},dd:{open:false,cid:""},mv:{open:false,pid:""},xm:{open:false},xo:{tipo:"inv",filt:"si"},ac:{},m:{open:false,step:"form",cid:"",tipo:"pm",monto:""},h:{q:"",e:""},pch:{k:"mes",mes:""},pte:{k:"todo",mes:""},d:{open:false,sid:""},cq:{q:"",d:""},cl:{q:""},cc:{open:false,id:"",salesLimit:5,payLimit:5},pv:{open:false,rid:""},pq:{q:"",d:"",lin:"",sub:"",mar:"",tip:""},ce:{open:false,id:"",n:"",td:"V",doc:"",tel:"",dir:"",on:"1"},ng:null,cp:{open:false,k:""},rv:{d:"",h:""},rc:{d:"",h:""},ru:{d:"",h:""},rr:{d:"",h:""},rp:{d:"",h:""},rcv:{d:"",h:""},rt:{d:"",h:""},cm:{open:false},an:{open:false,sid:"",mot:""},ca:{open:false,k:"",mot:""},un:{open:false,u:"",pw:"",role:"ventas"},ue:{open:false,u:"",n:"",role:"ventas",on:"1",pw:""},lg:{u:"",p:"",err:""},up:{open:false,u:"",pw:"",pw2:""}};
+const G={s:{pid:"",pres:"u",qty:"1",cust:"",credit:false,saleMode:"",newc:"",pt:"",payBank:"",payRef:"",payPlatform:"",newtd:"V",newdoc:"",newtel:"",newdir:""},c:{pid:"",pres:"c",qty:"1",mon:"USD",costo:"",tasa:"",prov:"Bigott",fac:"",items:[],newn:"",newsz:"grande",newupc:"20",newcpb:"10",newmg:"1.4",newpm:"",newiva:false,tipoPres:"Unidad",lin:"TABACOS Y SUCEDANEOS",sub:"CIGARRILLOS",mar:"",tip:"CIGARROS",lin_n:"",sub_n:"",mar_n:"",tip_n:"",cond:"contado",dias:""},a:{pid:"",pres:"u",qty:"",mot:"Conteo inicial"},e:{},r:null,p:{},t:{c:"",m:"",f:"",src:"",mov:"uso"},pg:{pm:"",efb:"",efd:"",dol:""},pge:{open:false,id:""},cv:{open:false,k:""},dd:{open:false,cid:""},mv:{open:false,pid:""},xm:{open:false},xo:{tipo:"inv",filt:"si"},ac:{},m:{open:false,step:"form",cid:"",tipo:"pm",monto:""},h:{q:"",e:""},pch:{k:"mes",mes:""},pte:{k:"todo",mes:""},d:{open:false,sid:""},cq:{q:"",d:""},cl:{q:""},cc:{open:false,id:"",salesLimit:5,payLimit:5},pv:{open:false,rid:""},pq:{q:"",d:"",lin:"",sub:"",mar:"",tip:""},ce:{open:false,id:"",n:"",td:"V",doc:"",tel:"",dir:"",on:"1"},ng:null,cp:{open:false,k:""},rv:{d:"",h:""},rc:{d:"",h:""},ru:{d:"",h:""},rr:{d:"",h:""},rp:{d:"",h:""},rcv:{d:"",h:""},rt:{d:"",h:""},cm:{open:false},an:{open:false,sid:"",mot:""},ca:{open:false,k:"",mot:""},un:{open:false,u:"",pw:"",role:"ventas"},ue:{open:false,u:"",n:"",role:"ventas",on:"1",pw:""},lg:{u:"",p:"",err:""},up:{open:false,u:"",pw:"",pw2:""}};
 
 function rates(){return S.cfg.find(x=>x.id==="rates")||{oficial:896.12,binance:1011.61,fecha:"2026-11-06",hist:[],def:true}}
 function oficialEnFecha(fecha){const r=rates(),f=String(fecha||new Date().toISOString()).slice(0,10),h=(r.hist||[]).filter(x=>x.f&&x.f<=f&&num(x.oficial)>0).sort((a,b)=>a.f<b.f?1:a.f>b.f?-1:0);if(h.length)return num(h[0].oficial);if(r.fecha&&r.fecha<=f&&num(r.oficial)>0)return num(r.oficial);return num(r.oficial)||1}
@@ -710,21 +710,32 @@ function vRes(){
   <div class="card"><h2>Hay que reponer</h2>${low.length?`<div class="t"><table><tr><th>Producto</th><th>Stock</th><th>Sugerido de compra</th></tr>${low.map(p=>`<tr><td class="cap">${esc(p.n)}</td><td class="${IV[p.id].u<=0?"out":"low"}">${IV[p.id].u} u<br><span class="mu">${cajasTxt(IV[p.id].u,p.upc)}</span></td><td>${sugHtml(p)}</td></tr>`).join("")}</table></div>`:`<p class="mu">Nada con ${UMBRAL_ROJO} unidades o menos.</p>`}</div>
   ${chartCobros()}${chartVentas(V)}`}
 
+function payPlatforms(){const x=S.cfg.find(z=>z.id==="payment_platforms");return (x&&Array.isArray(x.list)?x.list:[{id:"zelle",name:"Zelle",kind:"email",on:true},{id:"binance",name:"Binance",kind:"id",on:true},{id:"paypal",name:"PayPal",kind:"email",on:true}]).filter(x=>x.on!==false)}
 function vVen0(){
-  const r=rates(),tv=tvOf(r),IV=inv(),g=G.s,total=cart.reduce((a,i)=>a+i.q*i.pr,0);
-  const p=S.prod.find(x=>x.id===g.pid);
+  const r=rates(),tv=tvOf(r),IV=inv(),g=G.s,total=cart.reduce((a,i)=>a+i.q*i.pr,0),p=S.prod.find(x=>x.id===g.pid),platforms=payPlatforms();
+  const customer=L("Cliente",SE("s","cust",[["","Selecciona cliente"]].concat(S.cli.filter(c=>c.on!==false).map(c=>[c.id,c.n])).concat([["new","+ Cliente nuevo"]])));
+  const newCustomer=g.cust==="new"?L("Nombre del cliente nuevo",I("s","newc"))+L("Tipo de documento",SE("s","newtd",TDOC))+L("Cédula o RIF (números)",I("s","newdoc",'inputmode="numeric" autocomplete="off"'))+L("Teléfono",I("s","newtel",'type="tel" inputmode="tel"'))+L("Dirección corta",I("s","newdir")):"";
+  let payment="";
+  if(g.saleMode==="cash"){
+    payment='<div class="row">'+L("Tipo de pago",SE("s","pt",[["","Selecciona el tipo de pago"]].concat(TIPOS)))+'</div>';
+    if(g.pt==="pm")payment+='<div class="row">'+L("Banco de origen",I("s","payBank",'placeholder="Nombre del banco"'))+L("Número de referencia",I("s","payRef",'placeholder="Referencia del pago"'))+'</div>';
+    if(g.pt==="dol"){
+      const opts=[["","Selecciona la plataforma"]].concat(platforms.map(x=>[x.id,x.name]),[["new","+ Registrar nueva plataforma"]]);
+      payment+='<div class="row">'+L("Plataforma",SE("s","payPlatform",opts))+'</div>';
+      if(g.payPlatform&&g.payPlatform!=="new"){const x=platforms.find(x=>x.id===g.payPlatform);payment+='<div class="row">'+L(x&&x.kind==="id"?"ID de Binance":"Correo del emisor",I("s","payRef",'placeholder="'+(x&&x.kind==="id"?"ID de pago":"correo@ejemplo.com")+'"'))+'</div>'}
+    }
+  }
   return `<div class="card"><h2>Nueva venta</h2>
-  <div class="row">${L("Producto",SEstock("s","pid"))}${L("Presentación",SE("s","pres",PRES))}${L("Cantidad",I("s","qty",'type="number" min="1" inputmode="numeric"'))}${L("Precio especial por unidad (Bs o %)",I("s","sp",'type="text" inputmode="decimal" placeholder="Ej.: 180 o 5%" autocomplete="off"'))}<div><button class="b" data-act="add">Agregar</button></div></div>
+  <div class="row">${L("Producto",SEstock("s","pid"))}${L("Presentación",SE("s","pres",PRES))}${L("Cantidad",I("s","qty",'type="number" min="1" inputmode="numeric'))}${L("Precio especial por unidad (Bs o %)",I("s","sp",'type="text" inputmode="decimal" placeholder="Ej.: 180 o 5%" autocomplete="off'))}<div><button class="b" data-act="add">Agregar</button></div></div>
   ${p?`<div class="sale-stock-info"><span class="dato">Stock disponible <b class="valor ${IV[p.id].u<=0?"sin":""}">${IV[p.id].u.toLocaleString("es-VE")} unidades</b></span><span class="dato">Precio <b class="valor">${bs(price(p,g.pres,tv))} por ${PL[g.pres].toLowerCase()}</b></span></div>`:""}
   <p class="mu" id="dcp">${dcTxt()}</p>
   ${cart.length?`<div class="t"><table><tr><th>Producto</th><th>Pres.</th><th>Cant.</th><th>Subtotal</th><th></th></tr>${cart.map((i,k)=>`<tr><td class="cap">${esc(i.n)}</td><td>${PL[i.pres]}</td><td>${i.q}</td><td>${bs(i.q*i.pr)}${dcLbl(i)}</td><td><button class="s d" data-act="rm" data-id="${k}">Quitar</button></td></tr>`).join("")}</table></div>`:`<p class="mu">Aún no hay productos en la venta.</p>`}
   <div class="big">Total: ${bs(total)} <span class="mu">(${usd(total/tv)})</span></div>
   ${cart.some(i=>i.dc)?`<p class="mu">Precio normal ${bs(cart.reduce((s,i)=>s+i.q*(i.pn||i.pr),0))} · descuento total ${bs(cart.reduce((s,i)=>s+i.q*((i.pn||i.pr)-i.pr),0))}</p>`:""}
-  <div class="row">${L("Cliente",SE("s","cust",[["","Contado (sin cliente)"]].concat(S.cli.filter(c=>c.on!==false).map(c=>[c.id,c.n])).concat([["new","+ Cliente nuevo"]])))}${g.cust==="new"?L("Nombre del cliente nuevo",I("s","newc"))+L("Tipo de documento",SE("s","newtd",TDOC))+L("Cédula o RIF (números)",I("s","newdoc",'inputmode="numeric" autocomplete="off"'))+L("Teléfono",I("s","newtel",'type="tel" inputmode="tel"'))+L("Dirección corta",I("s","newdir")):""}</div>
-  <label class="chk"><input type="checkbox" ${g.credit?"checked":""} data-g="s" data-f="credit"> Es fiado (queda pendiente de pago)</label>
-  ${g.credit?"":`<div class="row">${L("Tipo de pago",SE("s","pt",[["","Selecciona el tipo de pago"]].concat(TIPOS)))}</div>`}
-  <p><button class="b" data-act="reg">Registrar venta</button> <button class="s" data-act="pdf">Descargar cotización (JPG)</button></p></div>`}
-
+  <div class="btns" style="margin:12px 0"><button class="${g.saleMode==="cash"?"b":"s"}" data-act="sale-mode" data-id="cash">Contado</button><button class="${g.saleMode==="credit"?"b":"s"}" data-act="sale-mode" data-id="credit">A Crédito (Fiado)</button></div>
+  ${g.saleMode?'<div class="row">'+customer+newCustomer+'</div>'+payment:""}
+  ${g.saleMode?'<p><button class="b" data-act="reg">Registrar venta</button> <button class="s" data-act="pdf">Descargar cotización (JPG)</button></p>':""}</div>`;
+}
 function vVen(){return vVen0()+vHis()}
 
 function vInv(){
@@ -989,6 +1000,8 @@ document.addEventListener("click",async e=>{
     const pn=price(p,g.pres,tv),rawSp=String(g.sp||"").trim(),pctMatch=rawSp.match(/^([0-9]+(?:[.,][0-9]+)?)\s*%$/),sp=num(rawSp);let pr=pn,dc=0;if(pctMatch){const pct=num(pctMatch[1]);if(!(pct>0&&pct<=100)){alert("El descuento debe ser mayor que 0 % y no puede superar el 100 %.");return}pr=punit(p,tv)*(1-pct/100)*mult(p,g.pres);dc=pct}else if(rawSp){if(!(sp>0)){alert("Escribe un precio mayor que cero o un porcentaje válido, por ejemplo 5%.");return}pr=sp*(p.iva?1.16:1)*mult(p,g.pres);dc=Math.round((1-pr/pn)*10000)/100}
     cart.push({pid:p.id,n:p.n,pres:g.pres,q,units:u,pr,pn,dc,iva:!!p.iva,cb:u*IV[p.id].avg});g.pid="";g.qty="1";g.sp="";render()}
   else if(a==="rm"){cart.splice(+id,1);render()}
+  else if(a==="sale-mode"){G.s.saleMode=id;G.s.credit=id==="credit";G.s.pt="";G.s.payBank="";G.s.payRef="";G.s.payPlatform="";render()}
+  else if(a==="reg-platform"){const n=(prompt("Nombre de la nueva plataforma:")||"").trim();if(!n)return;const x=payPlatforms();if(x.some(z=>z.name.toLowerCase()===n.toLowerCase())){alert("Esa plataforma ya existe.");return}const list=(S.cfg.find(z=>z.id==="payment_platforms")||{list:[{id:"zelle",name:"Zelle",kind:"email",on:true},{id:"binance",name:"Binance",kind:"id",on:true},{id:"paypal",name:"PayPal",kind:"email",on:true}]}).list.slice();const kind=confirm("¿La referencia será un ID (Aceptar) o un correo electrónico (Cancelar)?")?"id":"email";const item={id:"pl_"+Date.now().toString(36),name:n,kind,on:true};list.push(item);await put("cfg",{id:"payment_platforms",list});G.s.payPlatform=item.id;G.s.payRef="";render()}
   else if(a==="reg"){const g=G.s;if(!cart.length){alert("Agrega al menos un producto.");return}
     let cid=g.cust,cn="";
     if(cid==="new"){cn=(g.newc||"").trim();if(!cn){alert("Escribe el nombre del cliente.");return}const ex=S.cli.find(c=>(c.n||"").trim().toLowerCase()===cn.trim().toLowerCase());
@@ -1001,7 +1014,7 @@ document.addEventListener("click",async e=>{
     if(g.credit&&clientIsFinancialRisk(cid)){const days=clientCashFlowDays(cid);if(!confirm(`Advertencia: ${cn} es un cliente catalogado como riesgo financiero. Su flujo de caja promedio es de ${days} días. Se recomienda no venderle a crédito. ¿Confirmas que deseas registrar esta venta fiada?`))return}
     const cod=nextCod(),total=cart.reduce((s,i)=>s+i.q*i.pr,0),u2=g.pt==="efd"||g.pt==="dol",vid=await put("venta",Object.assign({cod,f:iso,cid:cid||"",cn,items:cart,total,cb:cart.reduce((s,i)=>s+i.cb,0),cr:!!g.credit,pay:[],to:num(r.oficial),tb:num(r.binance),tv,anu:false},auditUser(),g.credit?{}:{pt:g.pt,mon:u2?"USD":"BS",mo:u2?tesMoney2(total/tv):total,tc:tv}));
     for(const l of cart)await put("mov",{pid:l.pid,t:"v",q:-l.units,f:iso,ref:vid});
-    cart=[];G.s={pid:"",pres:"u",qty:"1",cust:"",credit:false,newc:"",pt:"",newtd:"V",newdoc:"",newtel:"",newdir:""};toast("Venta registrada: "+cod,true);render()}
+    cart=[];G.s={pid:"",pres:"u",qty:"1",cust:"",credit:false,saleMode:"",newc:"",pt:"",payBank:"",payRef:"",payPlatform:"",newtd:"V",newdoc:"",newtel:"",newdir:""};toast("Venta registrada: "+cod,true);render()}
   else if(a==="seed"){for(const x of SEED)if(!S.prod.some(p=>p.n.trim().toLowerCase()===x[0]))await put("prod",Object.assign({n:x[0],sz:x[1],upc:x[2],cpb:x[1]==="pequeño"?12:10,cu:x[3],mg:x[4],pm:x[5],min:2,on:true},DEF_P))}
   else if(a==="save"){const e2=G.e;if(!(e2.n||"").trim()||num(e2.upc)<1){alert("Falta el nombre o las unidades por caja.");return}
     const cl=await clasSave(e2);if(cl.err){alert(cl.err);return}
