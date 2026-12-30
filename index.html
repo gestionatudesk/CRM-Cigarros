@@ -901,7 +901,7 @@ function vGit(){
   '<p class="mu">Estado: <b>'+(CRM_TOKEN?"Conectado":"Sin sesión de sincronización")+'</b> · Cambios pendientes en este dispositivo: <b>'+pending+'</b></p>'+
   '<div class="btns"><button class="b" data-act="crm-sync-now" '+(!CRM_TOKEN?"disabled":"")+'>Sincronizar ahora</button></div>'+
   '<p class="mu">Si trabajas sin internet, los cambios se conservan en este dispositivo y se envían al reconectar e iniciar sesión. No borres los datos del navegador mientras existan cambios pendientes.</p>'+
-  '</div>'+usersCard()+negCard()+["lin","sub","mar","tip"].map(clasCard).join("")
+  '</div>'+usersCard()+salesPlatformsAdmin()+negCard()+["lin","sub","mar","tip"].map(clasCard).join("")
 }
 
 document.addEventListener("input",e=>{const t=e.target,g=t.dataset&&t.dataset.g;if(!g)return;G[g][t.dataset.f]=t.type==="checkbox"?t.checked:t.value;if(t.dataset.f==="sp"){const x=$("#dcp");if(x)x.textContent=dcTxt()}if(g==="t"&&t.dataset.f==="m"){tesSpendFeedback();if(G.t.mov==="reconv"){const el=document.querySelector("#tes-conv-value"),a=G.t.src,b=G.t.dst,v=num(G.t.m),rate=num(rates().oficial)||1,au=a==="efd"||a==="dol",bu=b==="efd"||b==="dol";if(el){const cv=a&&b&&a!==b?Math.round(((au?v*rate:v)/(bu?rate:1))*100)/100:"";if(cv!==""){el.value=cv;G.t.dm=String(cv)}else{el.value="";G.t.dm=""}}}}if(g==="h"&&t.dataset.f==="q"){const x=$("#hl");if(x)x.innerHTML=hisTable()}if(/^r[vcurpt]$/.test(g)){render();return}if(g==="cq"){const x=$("#cl");if(x)x.innerHTML=comTable()}if(g==="cl"){const x=$("#clientes-list");if(x)x.innerHTML=clientesTable()}if(g==="pq"){const x=$("#pl");if(x)x.innerHTML=prodTable()}});
