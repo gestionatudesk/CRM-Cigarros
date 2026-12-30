@@ -529,7 +529,7 @@ th{background:#edf3fa;color:#536a83}
  }
 }
 
-</style>
+ .sale-add-action{display:flex;align-items:flex-end;min-width:150px}.sale-add-action .b{width:100%;min-height:42px;font-weight:700}</style>
 </head>
 <body>
 <div id="toast" class="toast" role="alert" hidden></div>
@@ -726,7 +726,7 @@ function vVen0(){
     }
   }
   return `<div class="card"><h2>Nueva venta</h2>
-  <div class="row">${L("Producto",SEstock("s","pid"))}${L("Presentación",SE("s","pres",PRES))}${L("Cantidad",I("s","qty",'type="number" min="1" inputmode="numeric'))}${L("Precio especial por unidad (Bs o %)",I("s","sp",'type="text" inputmode="decimal" placeholder="Ej.: 180 o 5%" autocomplete="off'))}<div><button class="b" data-act="add">Agregar</button></div></div>
+  <div class="row">${L("Producto",SEstock("s","pid"))}${L("Presentación",SE("s","pres",PRES))}${L("Cantidad",I("s","qty",'type="number" min="1" inputmode="numeric'))}${L("Precio especial por unidad (Bs o %)",I("s","sp",'type="text" inputmode="decimal" placeholder="Ej.: 180 o 5%" autocomplete="off'))}<div class="sale-add-action"><button class="b" type="button" data-act="add"><span aria-hidden="true">＋</span> Agregar producto</button></div></div>
   ${p?`<div class="sale-stock-info"><span class="dato">Stock disponible <b class="valor ${IV[p.id].u<=0?"sin":""}">${IV[p.id].u.toLocaleString("es-VE")} unidades</b></span><span class="dato">Precio <b class="valor">${bs(price(p,g.pres,tv))} por ${PL[g.pres].toLowerCase()}</b></span></div>`:""}
   <p class="mu" id="dcp">${dcTxt()}</p>
   ${cart.length?`<div class="t"><table><tr><th>Producto</th><th>Pres.</th><th>Cant.</th><th>Subtotal</th><th></th></tr>${cart.map((i,k)=>`<tr><td class="cap">${esc(i.n)}</td><td>${PL[i.pres]}</td><td>${i.q}</td><td>${bs(i.q*i.pr)}${dcLbl(i)}</td><td><button class="s d" data-act="rm" data-id="${k}">Quitar</button></td></tr>`).join("")}</table></div>`:`<p class="mu">Aún no hay productos en la venta.</p>`}
